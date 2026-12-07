@@ -18,7 +18,7 @@ spec:
         location: home
       containers:
         - name: portfolio
-          image: ghcr.io/34rthy/sakchote-portfolio:a00ed571081d6ee1ab849b28dc8057c7d84ed6d1
+          image: ghcr.io/34rthy/sakchote-portfolio:aaf11a55d239d5aca942e4aae49ad33592d62367
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
