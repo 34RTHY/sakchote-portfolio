@@ -7,6 +7,7 @@ import DetailNav from "@/components/DetailNav";
 import ContentRenderer, { countFigures } from "@/components/ContentRenderer";
 import ImageLightbox from "@/components/ImageLightbox";
 import RelatedLinks from "@/components/RelatedLinks";
+import Arrow from "@/components/Arrow";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -88,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
                         rel="noopener noreferrer"
                         className="font-semibold text-accent"
                       >
-                        {link.label} <span aria-hidden="true">↗</span>
+                        {link.label} <Arrow dir="out" />
                       </a>
                     </li>
                   ))}

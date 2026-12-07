@@ -1,8 +1,9 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/config";
 import { experience } from "@/data/experience";
 
-export const runtime = "edge";
 export const alt = `${siteConfig.fullName} — Datasheet ${siteConfig.partNumber}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -15,16 +16,15 @@ const companies = experience
   .join(" · ");
 
 // Static Archivo instances (OFL), bundled so the image matches the site's type.
-const condensedHeavy = fetch(new URL("./_og-fonts/archivo-xcond-800.ttf", import.meta.url)).then((r) =>
-  r.arrayBuffer()
-);
-const textSemibold = fetch(new URL("./_og-fonts/archivo-600.ttf", import.meta.url)).then((r) =>
-  r.arrayBuffer()
-);
+// next.config.ts traces this folder into the standalone build.
+const fontDir = join(process.cwd(), "app/_og-fonts");
 
 export default async function Image() {
   const [first, ...rest] = siteConfig.fullName.split(" ");
-  const [heavy, semi] = await Promise.all([condensedHeavy, textSemibold]);
+  const [heavy, semi] = await Promise.all([
+    readFile(join(fontDir, "archivo-xcond-800.ttf")),
+    readFile(join(fontDir, "archivo-600.ttf")),
+  ]);
   return new ImageResponse(
     (
       <div

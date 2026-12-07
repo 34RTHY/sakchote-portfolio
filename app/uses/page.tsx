@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { usesCategories } from "@/data/uses";
 import { siteConfig } from "@/data/config";
+import Arrow from "@/components/Arrow";
 
 export function generateMetadata() {
   return {
@@ -14,7 +15,7 @@ export default function UsesPage() {
     <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
         <Link href="/#about" className="hover:text-accent">
-          ← Datasheet {siteConfig.partNumber} / General description
+          <Arrow dir="left" /> Datasheet {siteConfig.partNumber} / General description
         </Link>
       </nav>
 
@@ -51,7 +52,7 @@ export default function UsesPage() {
                           aria-label={`${item.name} website (opens in a new tab)`}
                           className="ml-2 text-accent no-underline hover:underline"
                         >
-                          ↗
+                          <Arrow dir="out" />
                         </a>
                       )}
                     </td>

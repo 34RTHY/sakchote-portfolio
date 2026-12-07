@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import Arrow from "@/components/Arrow";
 
 interface ProjectFigureProps {
   project: Project;
@@ -52,7 +53,7 @@ export default function ProjectFigure({ project, label, priority }: ProjectFigur
           <dd className="py-2">{project.stack.slice(0, 6).join(", ")}</dd>
         </dl>
         <Link href={href} className="inline-block mt-4 font-semibold text-accent">
-          Read the case study →
+          Read the case study <Arrow dir="right" />
         </Link>
       </div>
     </article>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "@/data/config";
 import { experience } from "@/data/experience";
 import { orgName } from "@/lib/org";
+import Arrow from "@/components/Arrow";
 
 export default function HeroSection() {
   return (
@@ -25,28 +26,30 @@ export default function HeroSection() {
           </ul>
           <div className="flex flex-wrap gap-3 mt-8">
             <a href={siteConfig.resumePath} className="btn btn-primary">
-              Resume (PDF) <span aria-hidden="true">↓</span>
+              Resume (PDF) <Arrow dir="down" />
             </a>
             <Link href="/#contact" className="btn btn-ghost">
-              Contact <span aria-hidden="true">→</span>
+              Contact <Arrow dir="right" />
             </Link>
           </div>
         </div>
 
         <div>
           <table className="spec">
-            <caption>Table 1. Work history. Select a row for the case study.</caption>
+            <caption>Table 1. Revision history: each role is one revision of this datasheet. Select a row for the case study.</caption>
             <thead>
               <tr>
+                <th scope="col" className="w-12">Rev</th>
                 <th scope="col" className="w-[7.5rem] sm:w-auto">Period</th>
                 <th scope="col">Organisation and role</th>
               </tr>
             </thead>
             <tbody>
-              {experience.map((e) => {
+              {experience.map((e, i) => {
                 const org = orgName(e.company);
                 return (
                   <tr key={e.slug} className="go">
+                    <td className="cond text-3xl md:text-4xl text-accent">{String.fromCharCode(64 + experience.length - i)}</td>
                     <td className="num text-sm">{e.period.replace(" — ", "–")}</td>
                     <td>
                       <Link href={`/experience/${e.slug}`} className="cond text-3xl md:text-4xl block">

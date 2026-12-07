@@ -1,11 +1,14 @@
 import Image from "next/image";
 import type { ContentBlock, AttachmentKind } from "@/data/content";
 import ImageLightbox from "@/components/ImageLightbox";
+import Arrow from "@/components/Arrow";
 
 interface ContentRendererProps {
   content: ContentBlock[];
   /** Number of the first figure in this content, so captions continue a page's running count. */
   figureStart?: number;
+  /** Number of the first table in this content; detail pages already show Table 1. */
+  tableStart?: number;
 }
 
 const kindIcons: Record<AttachmentKind, { icon: string; label: string }> = {
@@ -35,7 +38,7 @@ function Caption({ n, text }: { n: number; text?: string }) {
   );
 }
 
-export default function ContentRenderer({ content, figureStart = 1 }: ContentRendererProps) {
+export default function ContentRenderer({ content, figureStart = 1, tableStart = 2 }: ContentRendererProps) {
   let figure = figureStart - 1;
 
   return (
@@ -110,7 +113,7 @@ export default function ContentRenderer({ content, figureStart = 1 }: ContentRen
         if (block.type === "attachments") {
           return (
             <table key={i} className="spec">
-              <caption>{block.title ? `${block.title}. ` : ""}Opens in a new tab.</caption>
+              <caption>Table {tableStart + content.slice(0, i).filter((b) => b.type === "attachments").length}. {block.title ? `${block.title}. ` : ""}Opens in a new tab.</caption>
               <thead>
                 <tr>
                   <th scope="col" className="w-24 sm:w-32">Type</th>
@@ -132,7 +135,7 @@ export default function ContentRenderer({ content, figureStart = 1 }: ContentRen
                       </td>
                       <td className="[overflow-wrap:anywhere]">
                         <a href={item.href} target="_blank" rel="noopener noreferrer" className="font-semibold">
-                          {item.label} <span aria-hidden="true">↗</span>
+                          {item.label} <Arrow dir="out" />
                         </a>
                       </td>
                     </tr>

@@ -6,6 +6,8 @@ import SocialIcon from "@/components/SocialIcon";
 import CopyButton from "@/components/CopyButton";
 import { socialLinks } from "@/data/social";
 import { siteConfig } from "@/data/config";
+import { certifications } from "@/data/certifications";
+import Arrow from "@/components/Arrow";
 
 export default function ContactSection() {
   const emailLink = socialLinks.find((l) => l.icon === "email");
@@ -33,7 +35,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-h" className="bg-paper-2 border-t border-hair">
+    <section id="contact" aria-labelledby="contact-h">
       <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
         <SectionHeading n={6} id="contact-h">Contact</SectionHeading>
         <p className="text-[1.0625rem] measure mb-10">
@@ -43,7 +45,7 @@ export default function ContactSection() {
         <div className="grid gap-12 md:grid-cols-2">
           <div>
             <table className="spec">
-              <caption>Table 5. Ordering information.</caption>
+              <caption>Table {certifications.length > 0 ? 5 : 4}. Ordering information.</caption>
               <thead>
                 <tr>
                   <th scope="col">Channel</th>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/config";
+import Arrow from "@/components/Arrow";
 
 export const metadata = {
   title: `Projects — ${siteConfig.fullName}`,
@@ -13,7 +14,7 @@ export default function ProjectsPage() {
     <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
         <Link href="/#projects" className="hover:text-accent">
-          ← Datasheet {siteConfig.partNumber} / Projects
+          <Arrow dir="left" /> Datasheet {siteConfig.partNumber} / Projects
         </Link>
       </nav>
 

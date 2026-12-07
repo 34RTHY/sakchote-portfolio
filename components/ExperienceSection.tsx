@@ -3,6 +3,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { experience } from "@/data/experience";
 import { education } from "@/data/education";
 import { orgName } from "@/lib/org";
+import Arrow from "@/components/Arrow";
 
 const firstText = (blocks: { type: string; value?: string }[]) =>
   blocks.find((b) => b.type === "text")?.value;
@@ -10,7 +11,7 @@ const firstText = (blocks: { type: string; value?: string }[]) =>
 export default function ExperienceSection() {
   return (
     <>
-      <section id="experience" aria-labelledby="experience-h" className="bg-paper-2 border-y border-hair">
+      <section id="experience" aria-labelledby="experience-h">
         <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
           <SectionHeading n={2} id="experience-h">Experience</SectionHeading>
           <ol className="space-y-0">
@@ -35,7 +36,7 @@ export default function ExperienceSection() {
                     <span className="font-semibold text-ink">Technologies:</span> {job.technologies.join(", ")}
                   </p>
                   <Link href={`/experience/${job.slug}`} className="inline-block mt-4 font-semibold text-accent">
-                    Read the case study →
+                    Read the case study <Arrow dir="right" />
                   </Link>
                 </article>
               </li>
@@ -50,7 +51,7 @@ export default function ExperienceSection() {
           <div key={e.slug} className="grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr]">
             <div>
               <p className="num text-sm font-semibold text-accent">{e.period}</p>
-              <p className="cond text-3xl md:text-4xl mt-1 break-words">{e.school}</p>
+              <p className="cond text-[clamp(1.75rem,2.4vw,2rem)] mt-1">{e.school}</p>
             </div>
             <div className="measure">
               <h3 className="semi text-xl md:text-2xl font-bold leading-tight">

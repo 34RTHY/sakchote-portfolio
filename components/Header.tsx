@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { siteConfig, navSections } from "@/data/config";
 import { experience } from "@/data/experience";
+import Arrow from "@/components/Arrow";
 
 const revision = String.fromCharCode(64 + experience.length);
 
@@ -67,7 +68,7 @@ export default function Header() {
             ))}
             <li>
               <a href={siteConfig.resumePath} className="flex gap-3 py-3 font-semibold no-underline">
-                <span className="w-5" aria-hidden="true">↓</span>
+                <span className="w-5"><Arrow dir="down" /></span>
                 Resume (PDF)
               </a>
             </li>

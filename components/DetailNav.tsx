@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Arrow from "@/components/Arrow";
 
 interface NavItem {
   slug: string;
@@ -24,7 +25,7 @@ export default function DetailNav({ prev, next, basePath }: DetailNavProps) {
     >
       {prev ? (
         <Link href={`${basePath}/${prev.slug}`} className={`${cell} group`} rel="prev">
-          <span className="block text-xs font-semibold uppercase tracking-[0.08em]">← Previous</span>
+          <span className="block text-xs font-semibold uppercase tracking-[0.08em]"><Arrow dir="left" /> Previous</span>
           <span className="block semi font-bold text-lg leading-snug mt-1">{prev.title}</span>
         </Link>
       ) : null}
@@ -34,7 +35,7 @@ export default function DetailNav({ prev, next, basePath }: DetailNavProps) {
           className={`${cell} text-right ${prev ? "border-t-[1.5px] sm:border-t-0 sm:border-l-[1.5px] border-rule" : ""}`}
           rel="next"
         >
-          <span className="block text-xs font-semibold uppercase tracking-[0.08em]">Next →</span>
+          <span className="block text-xs font-semibold uppercase tracking-[0.08em]">Next <Arrow dir="right" /></span>
           <span className="block semi font-bold text-lg leading-snug mt-1">{next.title}</span>
         </Link>
       ) : null}

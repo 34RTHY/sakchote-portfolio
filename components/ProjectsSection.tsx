@@ -2,12 +2,13 @@ import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectFigure from "@/components/ProjectFigure";
 import { projects } from "@/data/projects";
+import Arrow from "@/components/Arrow";
 
 export default function ProjectsSection() {
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" aria-labelledby="projects-h" className="bg-paper-2 border-y border-hair">
+    <section id="projects" aria-labelledby="projects-h">
       <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
         <SectionHeading n={4} id="projects-h">Projects</SectionHeading>
         <div>
@@ -25,7 +26,7 @@ export default function ProjectsSection() {
             .
           </p>
           <Link href="/projects" className="btn btn-primary">
-            All projects <span aria-hidden="true">→</span>
+            All projects <Arrow dir="right" />
           </Link>
         </div>
       </div>
