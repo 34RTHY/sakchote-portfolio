@@ -21,3 +21,12 @@ npm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent tooling (project skills, hooks and local settings stay on this machine)
+/.claude/
+
+# Impeccable: keep the shared design records, ignore runtime working files
+/.impeccable/*
+!/.impeccable/config.json
+!/.impeccable/surfaces/
+!/.impeccable/design.json
