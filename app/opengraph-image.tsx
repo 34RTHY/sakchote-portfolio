@@ -1,14 +1,31 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/config";
-import { projects } from "@/data/projects";
-import { awards } from "@/data/awards";
+import { experience } from "@/data/experience";
 
-export const runtime = "edge";
-export const alt = `${siteConfig.name} — ${siteConfig.title}`;
+export const alt = `${siteConfig.fullName} — Datasheet ${siteConfig.partNumber}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const companies = experience
+  .map((e) => {
+    const short = e.company.match(/\(([^)]+)\)$/);
+    return short ? short[1] : e.company;
+  })
+  .join(" · ");
+
+// Static Archivo instances (OFL), bundled so the image matches the site's type.
+// next.config.ts traces this folder into the standalone build.
+const fontDir = join(process.cwd(), "app/_og-fonts");
+
 export default async function Image() {
+  const [first, ...rest] = siteConfig.fullName.split(" ");
+  const [heavy, semi, display] = await Promise.all([
+    readFile(join(fontDir, "archivo-xcond-800.ttf")),
+    readFile(join(fontDir, "archivo-600.ttf")),
+    readFile(join(fontDir, "archivo-display-800.ttf")),
+  ]);
   return new ImageResponse(
     (
       <div
@@ -17,61 +34,59 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          backgroundColor: "#0C0B0A",
-          fontFamily: "sans-serif",
+          backgroundColor: "#ffffff",
+          color: "#141414",
+          fontFamily: "Archivo",
         }}
       >
         <div
           style={{
-            width: 80,
-            height: 4,
-            background: "linear-gradient(to right, #E8C872, transparent)",
-            marginBottom: 40,
-          }}
-        />
-        <div
-          style={{
-            fontSize: 64,
-            fontWeight: 700,
-            color: "#f5f5f5",
-            marginBottom: 16,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {siteConfig.fullName}
-        </div>
-        <div
-          style={{
-            fontSize: 26,
-            color: "#a3a3a3",
-            maxWidth: 800,
-            marginBottom: 40,
-            lineHeight: 1.4,
-          }}
-        >
-          {siteConfig.tagline}
-        </div>
-        <div
-          style={{
             display: "flex",
-            gap: 32,
-            fontSize: 18,
-            color: "#737373",
+            justifyContent: "space-between",
+            alignItems: "center",
+            backgroundColor: "#D0122F",
+            color: "#ffffff",
+            padding: "20px 64px",
+            fontSize: 44,
+            fontFamily: "Archivo Condensed",
+            fontWeight: 800,
           }}
         >
-          <span>
-            <span style={{ color: "#E8C872", fontWeight: 600 }}>{projects.length}</span> Projects
-          </span>
-          <span>
-            <span style={{ color: "#E8C872", fontWeight: 600 }}>{awards.length}</span> Awards
-          </span>
-          <span style={{ color: "#E8C872", fontWeight: 600 }}>IEEE Published</span>
-          <span>{siteConfig.keywords}</span>
+          <span>{siteConfig.partNumber}</span>
+          <span style={{ fontSize: 24, fontFamily: "Archivo", fontWeight: 600 }}>{siteConfig.revisionDate}</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", padding: "34px 64px 0" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 138,
+              fontFamily: "Archivo Display",
+              fontWeight: 800,
+              lineHeight: 1,
+              letterSpacing: -5,
+            }}
+          >
+            <span>{first}</span>
+            <span>{rest.join(" ")}</span>
+          </div>
+          <div style={{ display: "flex", height: 6, backgroundColor: "#141414", marginTop: 24 }} />
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 600, marginTop: 20, maxWidth: 1060 }}>
+            {siteConfig.summary}
+          </div>
+          <div style={{ display: "flex", fontSize: 40, fontFamily: "Archivo Display", fontWeight: 800, color: "#D0122F", marginTop: 14, letterSpacing: -1 }}>
+            {companies}
+          </div>
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: "Archivo Condensed", data: heavy, weight: 800, style: "normal" },
+        { name: "Archivo", data: semi, weight: 600, style: "normal" },
+        { name: "Archivo Display", data: display, weight: 800, style: "normal" },
+      ],
+    }
   );
 }

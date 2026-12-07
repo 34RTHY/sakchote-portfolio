@@ -2,25 +2,26 @@ import Link from "next/link";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/config";
+import Arrow from "@/components/Arrow";
 
 export const metadata = {
-  title: `Projects — ${siteConfig.name}`,
+  title: `Projects — ${siteConfig.fullName}`,
   description: "All projects by Sakchote Khemmarach.",
 };
 
 export default function ProjectsPage() {
   return (
-    <main className="max-w-5xl mx-auto px-6 pt-28 pb-20">
-      <Link
-        href="/#projects"
-        className="text-sm text-warm-500 hover:text-gold-400 transition mb-8 inline-block"
-      >
-        &larr; Back to home
-      </Link>
+    <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
+      <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
+        <Link href="/#projects" className="hover:text-accent">
+          <Arrow dir="left" /> Datasheet {siteConfig.partNumber} / Projects
+        </Link>
+      </nav>
 
-      <h1 className="text-3xl md:text-4xl font-semibold mb-12">All Projects</h1>
+      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)] mt-6">All projects</h1>
+      <div className="draw h-[3px] bg-rule mt-4 mb-8" aria-hidden="true" />
 
       <ProjectsGrid projects={projects} />
-    </main>
+    </div>
   );
 }

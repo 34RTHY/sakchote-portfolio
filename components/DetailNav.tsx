@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Arrow from "@/components/Arrow";
 
 interface NavItem {
   slug: string;
@@ -12,28 +13,32 @@ interface DetailNavProps {
 }
 
 export default function DetailNav({ prev, next, basePath }: DetailNavProps) {
+  if (!prev && !next) return null;
+
+  const cell =
+    "group block p-5 no-underline card transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent hover:text-accent-ink hover:-translate-y-1 focus-visible:bg-accent focus-visible:text-accent-ink";
+
   return (
-    <div className="flex justify-between items-center border-t border-surface-800 pt-8 mt-16">
+    <nav
+      aria-label="Previous and next"
+      className={`mt-16 grid gap-3 ${prev && next ? "sm:grid-cols-2" : ""}`}
+    >
       {prev ? (
-        <Link
-          href={`${basePath}/${prev.slug}`}
-          className="text-sm text-warm-400 hover:text-gold-400 transition"
-        >
-          &larr; {prev.title}
+        <Link href={`${basePath}/${prev.slug}`} className={`${cell} group`} rel="prev">
+          <span className="label !text-current opacity-80 inline-flex items-center gap-1.5"><Arrow dir="left" className="transition-transform group-hover:-translate-x-1" /> Previous</span>
+          <span className="block semi font-bold text-lg leading-snug mt-1">{prev.title}</span>
         </Link>
-      ) : (
-        <span />
-      )}
+      ) : null}
       {next ? (
         <Link
           href={`${basePath}/${next.slug}`}
-          className="text-sm text-warm-400 hover:text-gold-400 transition"
+          className={`${cell} text-right `}
+          rel="next"
         >
-          {next.title} &rarr;
+          <span className="label !text-current opacity-80 inline-flex items-center gap-1.5">Next <Arrow dir="right" className="transition-transform group-hover:translate-x-1" /></span>
+          <span className="block semi font-bold text-lg leading-snug mt-1">{next.title}</span>
         </Link>
-      ) : (
-        <span />
-      )}
-    </div>
+      ) : null}
+    </nav>
   );
 }

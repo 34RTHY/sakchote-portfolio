@@ -1,49 +1,26 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
-import SectionWrapper from "@/components/SectionWrapper";
+import { useState } from "react";
+import SectionHeading from "@/components/SectionHeading";
 import SocialIcon from "@/components/SocialIcon";
 import CopyButton from "@/components/CopyButton";
-import SplitHeading from "@/components/SplitHeading";
-import MagneticButton from "@/components/MagneticButton";
 import { socialLinks } from "@/data/social";
+import { siteConfig } from "@/data/config";
+import { certifications } from "@/data/certifications";
+import Arrow from "@/components/Arrow";
 
 export default function ContactSection() {
   const emailLink = socialLinks.find((l) => l.icon === "email");
-  const otherLinks = socialLinks.filter((l) => l.icon !== "email");
-
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [focused, setFocused] = useState<string | null>(null);
-  const formRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    const el = formRef.current;
-    const glow = glowRef.current;
-    if (!el || !glow) return;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    glow.style.opacity = "0.5";
-    glow.style.background = `radial-gradient(400px circle at ${x}px ${y}px, rgba(232, 200, 114, 0.1), transparent 60%)`;
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    const glow = glowRef.current;
-    if (glow) glow.style.opacity = "0";
-  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
-
     const form = e.currentTarget;
-    const data = new FormData(form);
-
     try {
       const res = await fetch("https://formspree.io/f/mlgwkpkr", {
         method: "POST",
-        body: data,
+        body: new FormData(form),
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
@@ -58,211 +35,104 @@ export default function ContactSection() {
   }
 
   return (
-    <SectionWrapper id="contact" className="max-w-5xl mx-auto px-6 pt-20 pb-32">
-      <p className="text-xs uppercase tracking-[0.2em] text-warm-500 mb-4">05 —</p>
-      <div className="relative">
-        <div className="contact-glow" />
-        <SplitHeading className="text-3xl md:text-4xl font-semibold mb-4 relative">Get in touch</SplitHeading>
-      </div>
-      <p className="text-warm-400 mb-12 max-w-lg">
-        Have a project in mind, an internship opportunity, 
-        or just want to talk? I&apos;d love to hear from you.
-      </p>
+    <section id="contact" aria-labelledby="contact-h">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+        <SectionHeading n={6} id="contact-h">Contact</SectionHeading>
+        <p className="text-[1.0625rem] measure mb-10">
+          Have a project in mind, an internship opportunity, or just want to talk? I&apos;d love to hear from you.
+        </p>
 
-      <div className="grid md:grid-cols-5 gap-12 md:gap-16">
-        {/* ── Form card ── */}
-        <div className="md:col-span-3">
-          <div
-            ref={formRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="relative rounded-2xl border border-surface-800 bg-surface-900/60 backdrop-blur-sm p-6 md:p-8 overflow-hidden"
-          >
-            {/* Cursor-tracking border glow */}
-            <div
-              ref={glowRef}
-              className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-500"
-              style={{ opacity: 0 }}
-            />
+        <div className="grid gap-12 md:grid-cols-2">
+          <div className="reveal">
+            <table className="spec">
+              <caption>Table {certifications.length > 0 ? 5 : 4}. Ordering information.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col">Address</th>
+                </tr>
+              </thead>
+              <tbody>
+                {socialLinks.map((l) => (
+                  <tr key={l.label}>
+                    <th scope="row" className="text-sm">
+                      <span className="inline-flex items-center gap-2">
+                        <SocialIcon type={l.icon} className="w-4 h-4" />
+                        {l.icon === "email" ? "Email" : l.label}
+                      </span>
+                    </th>
+                    <td className="text-sm">
+                      <span className="flex items-center justify-between gap-2">
+                        <a
+                          href={l.href}
+                          className="text-accent font-semibold break-all"
+                          {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          {l.icon === "email" ? l.label : l.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                        </a>
+                        {l.icon === "email" && emailLink && <CopyButton text={emailLink.label} />}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" className="text-sm">Resume</th>
+                  <td className="text-sm">
+                    <a href={siteConfig.resumePath} className="text-accent font-semibold">
+                      resume.pdf
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="text-sm">Status</th>
+                  <td className="text-sm font-semibold">{siteConfig.availability}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-            {/* Corner accent */}
-            <div className="absolute top-0 left-0 w-16 h-px bg-gradient-to-r from-gold-400/50 to-transparent" />
-            <div className="absolute top-0 left-0 w-px h-16 bg-gradient-to-b from-gold-400/50 to-transparent" />
-
+          <div className="card reveal p-5 md:p-7">
             {status === "sent" ? (
-              <div className="relative z-10 flex flex-col items-center justify-center py-12 text-center">
-                <div className="w-14 h-14 rounded-full border border-gold-400/30 flex items-center justify-center mb-5">
-                  <svg className="w-7 h-7 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-                  </svg>
-                </div>
-                <p className="text-warm-100 font-medium text-lg mb-2">Message sent</p>
-                <p className="text-warm-400 text-sm mb-6">Thanks for reaching out. I&apos;ll get back to you soon.</p>
-                <button
-                  onClick={() => setStatus("idle")}
-                  className="text-sm text-gold-400 hover:text-gold-400/80 transition"
-                >
+              <div role="status" className="py-8">
+                <p className="cond text-3xl">Message sent</p>
+                <p className="mt-2 text-ink-2">Thanks for reaching out. I&apos;ll get back to you soon.</p>
+                <button onClick={() => setStatus("idle")} className="btn btn-ghost mt-6">
                   Send another message
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
-                {/* Honeypot */}
-                <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="relative">
-                    <label
-                      htmlFor="name"
-                      className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                        focused === "name"
-                          ? "top-1.5 text-[10px] tracking-wider uppercase text-gold-400"
-                          : "top-4 text-sm text-warm-500"
-                      }`}
-                    >
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      onFocus={() => setFocused("name")}
-                      onBlur={(e) => { if (!e.target.value) setFocused(null); }}
-                      className="w-full bg-surface-950/80 border border-surface-800 rounded-lg px-4 pt-7 pb-2 text-sm text-warm-200 focus:border-gold-500/50 focus:outline-none transition-colors"
-                    />
-                  </div>
-                  <div className="relative">
-                    <label
-                      htmlFor="email"
-                      className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                        focused === "email"
-                          ? "top-1.5 text-[10px] tracking-wider uppercase text-gold-400"
-                          : "top-4 text-sm text-warm-500"
-                      }`}
-                    >
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      onFocus={() => setFocused("email")}
-                      onBlur={(e) => { if (!e.target.value) setFocused(null); }}
-                      className="w-full bg-surface-950/80 border border-surface-800 rounded-lg px-4 pt-7 pb-2 text-sm text-warm-200 focus:border-gold-500/50 focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="relative">
-                  <label
-                    htmlFor="message"
-                    className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                      focused === "message"
-                        ? "top-2 text-[10px] tracking-wider uppercase text-gold-400"
-                        : "top-3.5 text-sm text-warm-500"
-                    }`}
-                  >
-                    Message
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <h3 className="cond text-2xl">Send a message</h3>
+                <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block text-sm font-semibold">
+                    Name
+                    <input type="text" name="name" required autoComplete="name" className="field mt-1 font-normal" />
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    onFocus={() => setFocused("message")}
-                    onBlur={(e) => { if (!e.target.value) setFocused(null); }}
-                    className="w-full bg-surface-950/80 border border-surface-800 rounded-lg px-4 pt-7 pb-3 text-sm text-warm-200 focus:border-gold-500/50 focus:outline-none transition-colors resize-none"
-                  />
+                  <label className="block text-sm font-semibold">
+                    Email
+                    <input type="email" name="email" required autoComplete="email" className="field mt-1 font-normal" />
+                  </label>
                 </div>
-
-                <div className="flex items-center gap-4">
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="group relative px-7 py-3 bg-gold-500 hover:bg-gold-400 disabled:opacity-60 disabled:cursor-not-allowed text-surface-950 rounded-lg font-medium transition-all text-sm overflow-hidden"
-                  >
-                    <span className={`inline-flex items-center gap-2 transition-transform duration-300 ${status === "sending" ? "translate-y-8 opacity-0" : ""}`}>
-                      Send Message
-                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-                      </svg>
-                    </span>
-                    {status === "sending" && (
-                      <span className="absolute inset-0 flex items-center justify-center">
-                        <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                        </svg>
-                      </span>
-                    )}
+                <label className="block text-sm font-semibold">
+                  Message
+                  <textarea name="message" required rows={5} className="field mt-1 font-normal resize-y" />
+                </label>
+                <div className="flex flex-wrap items-center gap-4">
+                  <button type="submit" disabled={status === "sending"} className="btn btn-primary">
+                    {status === "sending" ? "Sending…" : "Send message"}
                   </button>
                   {status === "error" && (
-                    <p className="text-sm text-red-400/80">Failed to send. Try emailing me directly.</p>
+                    <p role="alert" className="text-sm font-semibold text-accent">
+                      The message did not send. Please email me directly instead.
+                    </p>
                   )}
                 </div>
               </form>
             )}
           </div>
         </div>
-
-        {/* ── Sidebar: direct contact ── */}
-        <div className="md:col-span-2 flex flex-col justify-between">
-          <div className="space-y-8">
-            {/* Email */}
-            {emailLink && (
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-warm-500 mb-3">Email</p>
-                <div className="flex items-center gap-1">
-                  <MagneticButton
-                    href={emailLink.href}
-                    className="inline-flex items-center gap-2.5 text-warm-200 hover:text-gold-400 transition text-sm group"
-                  >
-                    <span className="w-9 h-9 rounded-lg border border-surface-800 group-hover:border-gold-500/40 flex items-center justify-center transition-colors">
-                      <SocialIcon type="email" className="w-4 h-4" />
-                    </span>
-                    {emailLink.label}
-                  </MagneticButton>
-                  <CopyButton text={emailLink.label} />
-                </div>
-              </div>
-            )}
-
-            {/* Socials */}
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-warm-500 mb-3">Socials</p>
-              <div className="space-y-2.5">
-                {otherLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 text-warm-400 hover:text-gold-400 transition text-sm group"
-                  >
-                    <span className="w-9 h-9 rounded-lg border border-surface-800 group-hover:border-gold-500/40 flex items-center justify-center transition-colors">
-                      <SocialIcon type={link.icon} className="w-4 h-4" />
-                    </span>
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Availability indicator */}
-          <div className="mt-10 md:mt-0">
-            <div className="flex items-center gap-2.5">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400" />
-              </span>
-              <span className="text-sm text-warm-400">Open to internship and work opportunities</span>
-            </div>
-          </div>
-        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
