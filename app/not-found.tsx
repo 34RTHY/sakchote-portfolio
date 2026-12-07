@@ -2,19 +2,20 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 text-center">
-      <h1 className="text-6xl md:text-8xl font-bold mb-4">
-        4<span className="text-gold-400">0</span>4
-      </h1>
-      <p className="text-warm-400 text-lg mb-8">
-        This page doesn&apos;t exist.
+    <div className="max-w-6xl mx-auto px-5 md:px-8 pt-16 pb-24 min-h-[70vh]">
+      <h1 className="cond text-[clamp(5rem,20vw,6rem)] text-accent num">404</h1>
+      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
+      <p className="semi text-xl md:text-2xl font-semibold mt-4 measure">
+        Page not found. This part number does not exist in the datasheet.
       </p>
-      <Link
-        href="/"
-        className="px-6 py-3 bg-gold-500 hover:bg-gold-400 text-surface-950 rounded-lg font-medium transition text-sm"
-      >
-        Back to home
-      </Link>
+      <div className="flex flex-wrap gap-3 mt-8">
+        <Link href="/" className="btn btn-primary">
+          Back to the datasheet
+        </Link>
+        <Link href="/projects" className="btn btn-ghost">
+          All projects
+        </Link>
+      </div>
     </div>
   );
 }

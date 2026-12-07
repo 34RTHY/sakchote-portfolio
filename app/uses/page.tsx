@@ -4,58 +4,65 @@ import { siteConfig } from "@/data/config";
 
 export function generateMetadata() {
   return {
-    title: `Uses — ${siteConfig.name}`,
+    title: `Uses — ${siteConfig.fullName}`,
     description: "Tools, hardware, and software I use day-to-day.",
   };
 }
 
 export default function UsesPage() {
   return (
-    <article className="max-w-5xl mx-auto px-6 pt-28 pb-20">
-      <Link
-        href="/#about"
-        className="text-sm text-warm-500 hover:text-gold-400 transition mb-8 inline-block"
-      >
-        &larr; Back to about
-      </Link>
+    <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
+      <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
+        <Link href="/#about" className="hover:text-accent">
+          ← Datasheet {siteConfig.partNumber} / General description
+        </Link>
+      </nav>
 
-      <h1 className="text-4xl md:text-5xl font-bold mb-4">Uses</h1>
-      <p className="text-warm-400 mb-12">
-        Tools, hardware, and software I use day-to-day.
-      </p>
+      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)] mt-6">Uses</h1>
+      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
+      <p className="text-ink-2 mt-4 mb-10 measure">Tools, hardware, and software I use day-to-day.</p>
 
       <div className="space-y-12">
-        {usesCategories.map((category) => (
-          <section key={category.name}>
-            <h2 className="text-sm font-medium text-warm-500 uppercase tracking-[0.15em] mb-4">
+        {usesCategories.map((category, i) => (
+          <section key={category.name} aria-labelledby={`uses-${i}`}>
+            <h2 id={`uses-${i}`} className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
               {category.name}
             </h2>
-            <ul className="space-y-3">
-              {category.items.map((item) => (
-                <li key={item.name} className="flex items-start gap-3">
-                  <span className="text-gold-400 mt-1 shrink-0">-</span>
-                  <div>
-                    <span className="text-warm-100 font-medium">
+            <table className="spec">
+              <caption>
+                Table {i + 1}. {category.name}.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="w-1/3">Tool</th>
+                  <th scope="col">What it is for</th>
+                </tr>
+              </thead>
+              <tbody>
+                {category.items.map((item) => (
+                  <tr key={item.name}>
+                    <td className="font-bold">
                       {item.name}
-                    </span>
-                    <span className="text-warm-400"> — {item.description}</span>
-                    {item.link && (
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ml-2 text-gold-400/60 hover:text-gold-400 text-sm transition"
-                      >
-                        &#8599;
-                      </a>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
+                      {item.link && (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${item.name} website (opens in a new tab)`}
+                          className="ml-2 text-accent no-underline hover:underline"
+                        >
+                          ↗
+                        </a>
+                      )}
+                    </td>
+                    <td className="text-ink-2">{item.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </section>
         ))}
       </div>
-    </article>
+    </div>
   );
 }

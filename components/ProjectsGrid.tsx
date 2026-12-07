@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectFigure from "@/components/ProjectFigure";
 import type { Project } from "@/data/projects";
 
 interface ProjectsGridProps {
@@ -18,55 +18,61 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
   }, [projects]);
 
   const filtered = useMemo(() => {
-    if (activeCategory === "All") return projects;
-    return projects.filter((p) => p.categories.includes(activeCategory));
+    const list =
+      activeCategory === "All"
+        ? projects
+        : projects.filter((p) => p.categories.includes(activeCategory));
+    // Featured first, then the rest, keeping data order within each group.
+    return [...list.filter((p) => p.featured), ...list.filter((p) => !p.featured)];
   }, [projects, activeCategory]);
-
-  // Group: featured first, then rest
-  const featured = filtered.filter((p) => p.featured);
-  const rest = filtered.filter((p) => !p.featured);
 
   return (
     <>
-      {/* Category filter tabs */}
-      <div className="flex flex-wrap gap-2 mb-10">
+      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2 mb-10">
         {categories.map((cat) => {
           const isActive = cat === activeCategory;
-          const count = cat === "All"
-            ? projects.length
-            : projects.filter((p) => p.categories.includes(cat)).length;
+          const count =
+            cat === "All"
+              ? projects.length
+              : projects.filter((p) => p.categories.includes(cat)).length;
 
           return (
             <button
               key={cat}
+              type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`text-sm px-4 py-2 rounded-lg border transition-colors ${
+              aria-pressed={isActive}
+              className={`border-2 px-3 py-1.5 text-sm font-semibold semi uppercase tracking-wide transition-colors ${
                 isActive
-                  ? "border-gold-500/50 bg-gold-500/10 text-gold-400"
-                  : "border-surface-800 text-warm-500 hover:border-surface-700 hover:text-warm-300"
+                  ? "bg-accent text-accent-ink border-accent"
+                  : "border-rule hover:text-accent hover:border-accent"
               }`}
             >
               {cat}
-              <span className={`ml-1.5 text-xs ${isActive ? "text-gold-400/60" : "text-warm-600"}`}>
-                {count}
-              </span>
+              <span className="num ml-2 font-normal">{count}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Project grid */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {featured.map((project) => (
-          <ProjectCard key={project.slug} project={project} featured />
-        ))}
-        {rest.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
-
-      {filtered.length === 0 && (
-        <p className="text-warm-500 text-center py-12">No projects match this filter.</p>
+      {filtered.length > 0 ? (
+        <div>
+          {filtered.map((project, i) => (
+            <ProjectFigure
+              key={project.slug}
+              project={project}
+              label={`Figure ${i + 1}`}
+              priority={i === 0}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="border-[1.5px] border-rule p-6 flex flex-wrap items-center justify-between gap-4">
+          <p>No projects in this category.</p>
+          <button type="button" className="btn btn-ghost" onClick={() => setActiveCategory("All")}>
+            Show all projects
+          </button>
+        </div>
       )}
     </>
   );

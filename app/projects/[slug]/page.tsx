@@ -4,7 +4,7 @@ import Image from "next/image";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
-import ContentRenderer from "@/components/ContentRenderer";
+import ContentRenderer, { countFigures } from "@/components/ContentRenderer";
 import ImageLightbox from "@/components/ImageLightbox";
 import RelatedLinks from "@/components/RelatedLinks";
 
@@ -35,57 +35,96 @@ export default async function ProjectPage({ params }: Props) {
   const prev = index > 0 ? projects[index - 1] : null;
   const next = index < projects.length - 1 ? projects[index + 1] : null;
 
-  return (
-    <article className="max-w-5xl mx-auto px-6 pt-28 pb-20">
-      <Link
-        href="/projects"
-        className="text-sm text-warm-500 hover:text-gold-400 transition mb-8 inline-block"
-      >
-        &larr; Back to projects
-      </Link>
+  const heroFigures = project.image ? 1 : 0;
+  const contentStart = heroFigures + 1;
+  const screenshotStart = contentStart + (project.content ? countFigures(project.content) : 0);
 
-      <h1
-        className="text-4xl md:text-5xl font-bold mb-4"
-        style={{ viewTransitionName: `project-title-${slug}` }}
-      >
+  return (
+    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
+      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
+        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <span aria-hidden="true"> / </span>
+        <Link href="/projects" className="hover:text-accent">Projects</Link>
+      </nav>
+
+      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]" style={{ viewTransitionName: `project-title-${slug}` }}>
         {project.title}
       </h1>
-      {project.status && (
-        <span className="inline-block text-sm font-semibold text-gold-400 border border-gold-400/40 rounded-full px-3 py-1 mb-4">
-          {project.status}
-        </span>
+      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
+      <p className="semi text-xl md:text-2xl font-semibold mt-3 max-w-4xl">{project.tagline}</p>
+      {project.metric && <p className="mt-2 font-semibold text-accent">{project.metric}</p>}
+
+      <table className="spec mt-8 max-w-4xl">
+        <caption>Table 1. Project summary.</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Role</th>
+            <td>{project.role}</td>
+          </tr>
+          <tr>
+            <th scope="row">Timeline</th>
+            <td className="num">{project.timeline}</td>
+          </tr>
+          {project.status && (
+            <tr>
+              <th scope="row">Status</th>
+              <td className="font-semibold text-accent">{project.status}</td>
+            </tr>
+          )}
+          <tr>
+            <th scope="row">Stack</th>
+            <td>{project.stack.join(", ")}</td>
+          </tr>
+          {project.links.length > 0 && (
+            <tr>
+              <th scope="row">Links</th>
+              <td>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                  {project.links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-accent"
+                      >
+                        {link.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+
+      {project.image && (
+        <figure className="mt-10" style={{ viewTransitionName: `project-img-${slug}` }}>
+          <div className="plate relative h-64 md:h-[26rem] overflow-hidden">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              className="object-contain p-3"
+              priority
+            />
+          </div>
+          <figcaption className="mt-2 text-sm text-ink-2">
+            <span className="font-semibold text-ink">Figure 1.</span> {project.title}
+          </figcaption>
+        </figure>
       )}
-      <p className="text-lg text-warm-400 mb-8">{project.tagline}</p>
 
-      {/* Hero image */}
-      <div
-        className="bg-surface-900 border border-surface-800 rounded-xl h-64 md:h-96 relative overflow-hidden flex items-center justify-center text-surface-700 mb-12"
-        style={{ viewTransitionName: `project-img-${slug}` }}
-      >
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-contain p-4"
-            priority
-          />
-        ) : (
-          <svg className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
-          </svg>
-        )}
-      </div>
-
-      {/* Two-column: overview + sidebar */}
-      <div className="grid md:grid-cols-3 gap-12 mb-16">
-        <div className="md:col-span-2">
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,68ch)_1fr]">
+        <div className="min-w-0">
           {project.content ? (
-            <ContentRenderer content={project.content} />
+            <ContentRenderer content={project.content} figureStart={contentStart} />
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-6">
               {project.description.map((para, i) => (
-                <p key={i} className="text-warm-300 leading-relaxed">
+                <p key={i} className="text-[1.0625rem] leading-relaxed">
                   {para}
                 </p>
               ))}
@@ -93,89 +132,47 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-6 text-sm">
-          <div>
-            <h3 className="text-warm-500 font-medium mb-1">Role</h3>
-            <p className="text-warm-300">{project.role}</p>
-          </div>
-          <div>
-            <h3 className="text-warm-500 font-medium mb-1">Timeline</h3>
-            <p className="text-warm-300">{project.timeline}</p>
-          </div>
-          <div>
-            <h3 className="text-warm-500 font-medium mb-1">Stack</h3>
-            <div className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="font-mono text-xs text-warm-400 border border-surface-800 rounded px-2 py-1"
-                >
-                  {tech}
-                </span>
+        {project.highlights.length > 0 && (
+          <aside aria-labelledby="highlights-h" className="lg:sticky lg:top-20 self-start">
+            <h2 id="highlights-h" className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+              Technical highlights
+            </h2>
+            <ol className="list-decimal marker:text-accent marker:font-bold pl-6 space-y-2.5 leading-snug">
+              {project.highlights.map((item, i) => (
+                <li key={i}>{item}</li>
               ))}
-            </div>
-          </div>
-          {project.links.length > 0 && (
-            <div>
-              <h3 className="text-warm-500 font-medium mb-1">Links</h3>
-              <div className="space-y-1">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-gold-400 hover:text-gold-400/80 transition"
-                  >
-                    {link.label} &rarr;
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </aside>
+            </ol>
+          </aside>
+        )}
       </div>
 
-      {/* Screenshot gallery */}
       {project.screenshots && project.screenshots.length > 0 && (
-        <div className="mb-16">
-          <h2 className="text-2xl font-semibold mb-6">Screenshots</h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            {project.screenshots.map((src, i) => (
-              <ImageLightbox key={i} src={src} alt={`${project.title} screenshot ${i + 1}`}>
-                <div className="bg-surface-900 border border-surface-800 rounded-xl h-48 md:h-64 relative overflow-hidden">
-                  <Image
-                    src={src}
-                    alt={`${project.title} screenshot ${i + 1}`}
-                    fill
-                    className="object-contain p-3"
-                  />
-                </div>
-              </ImageLightbox>
-            ))}
+        <section aria-labelledby="screens-h" className="mt-16">
+          <h2 id="screens-h" className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+            Screenshots
+          </h2>
+          <div className="grid md:grid-cols-2 gap-x-4 gap-y-6">
+            {project.screenshots.map((src, i) => {
+              const n = screenshotStart + i;
+              const alt = `${project.title}, screenshot ${i + 1}`;
+              return (
+                <figure key={src}>
+                  <ImageLightbox src={src} alt={alt}>
+                    <div className="plate relative h-48 md:h-64 overflow-hidden">
+                      <Image src={src} alt={alt} fill sizes="(min-width: 768px) 540px, 100vw" className="object-contain p-3" />
+                    </div>
+                  </ImageLightbox>
+                  <figcaption className="mt-2 text-sm text-ink-2">
+                    <span className="font-semibold text-ink">Figure {n}.</span> Screenshot {i + 1}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Technical highlights */}
-      <div className="mb-16">
-        <h2 className="text-2xl font-semibold mb-6">
-          Technical Highlights
-        </h2>
-        <ul className="space-y-3">
-          {project.highlights.map((item, i) => (
-            <li key={i} className="flex items-start gap-3 text-warm-300">
-              <span className="text-gold-400 mt-0.5 shrink-0">-</span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <RelatedLinks
-        relatedExperience={project.relatedExperience}
-        relatedAwards={project.relatedAwards}
-      />
+      <RelatedLinks relatedExperience={project.relatedExperience} relatedAwards={project.relatedAwards} />
 
       <DetailNav
         prev={prev ? { slug: prev.slug, title: prev.title } : null}

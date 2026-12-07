@@ -39,48 +39,61 @@ export default async function AwardPage({ params }: Props) {
   const next = index < awards.length - 1 ? awards[index + 1] : null;
 
   return (
-    <article className="max-w-5xl mx-auto px-6 pt-28 pb-20">
-      <Link
-        href="/#awards"
-        className="text-sm text-warm-500 hover:text-gold-400 transition mb-8 inline-block"
-      >
-        &larr; Back to awards
-      </Link>
+    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
+      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
+        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <span aria-hidden="true"> / </span>
+        <Link href="/#awards" className="hover:text-accent">Awards</Link>
+      </nav>
 
-      <h1 className="text-4xl md:text-5xl font-bold mb-4">{award.title}</h1>
+      <h1 className="cond text-[clamp(2.25rem,6vw,4.25rem)]">{award.title}</h1>
+      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
+      <p className="semi text-xl md:text-2xl font-semibold mt-3">
+        {award.event} <span className="text-ink-2 font-normal">·</span>{" "}
+        <span className="num">{award.date}</span>
+      </p>
 
-      <div className="flex items-center gap-3 text-warm-400 mb-12">
-        <span>{award.event}</span>
-        <span className="text-surface-700">/</span>
-        <span>{award.date}</span>
+      <table className="spec mt-8 max-w-4xl">
+        <caption>Table 1. Award summary.</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Event</th>
+            <td>{award.event}</td>
+          </tr>
+          <tr>
+            <th scope="row">Date</th>
+            <td className="num">{award.date}</td>
+          </tr>
+          <tr>
+            <th scope="row">Detail</th>
+            <td>{award.detail}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {award.image && (
+        <figure className="mt-10">
+          <div className="plate relative h-64 md:h-96 overflow-hidden">
+            <Image
+              src={award.image}
+              alt={award.title}
+              fill
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              className="object-contain p-3"
+              priority
+            />
+          </div>
+          <figcaption className="mt-2 text-sm text-ink-2">
+            <span className="font-semibold text-ink">Figure 1.</span> {award.title}
+          </figcaption>
+        </figure>
+      )}
+
+      <div className="mt-12 measure">
+        <ContentRenderer content={award.content} figureStart={award.image ? 2 : 1} />
       </div>
 
-      {/* Hero image */}
-      <div className="bg-surface-900 border border-surface-800 rounded-xl h-64 md:h-80 relative overflow-hidden flex items-center justify-center text-surface-700 mb-12">
-        {award.image ? (
-          <Image
-            src={award.image}
-            alt={award.title}
-            fill
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <svg className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
-          </svg>
-        )}
-      </div>
-
-      {/* Blog-style content */}
-      <div className="mb-16">
-        <ContentRenderer content={award.content} />
-      </div>
-
-      <RelatedLinks
-        relatedProjects={award.relatedProjects}
-        relatedExperience={award.relatedExperience}
-      />
+      <RelatedLinks relatedProjects={award.relatedProjects} relatedExperience={award.relatedExperience} />
 
       <DetailNav
         prev={prev ? { slug: prev.slug, title: prev.title } : null}

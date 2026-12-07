@@ -1,226 +1,308 @@
 @import "tailwindcss";
 
-@theme {
-  --color-gold-400: #E8C872;
-  --color-gold-500: #C4A74E;
-  --color-gold-600: #9A7A34;
-  --color-surface-950: #0C0B0A;
-  --color-surface-900: #141311;
-  --color-surface-800: #1E1C19;
-  --color-surface-700: #2A2824;
-  --color-warm-100: #E8E4DF;
-  --color-warm-300: #B8B2A8;
-  --color-warm-400: #8E8880;
-  --color-warm-500: #6B655D;
-  --font-heading: "Instrument Serif", serif;
-  --font-sans: "DM Sans", sans-serif;
+/* ── Persona themes: every colour in the site comes from these variables ── */
+:root,
+[data-theme="datasheet"] {
+  --paper: #ffffff;
+  --paper-2: #f3f3f1;
+  --ink: #111111;
+  --ink-2: #4a4a48;
+  --rule: #111111;
+  --hair: #d6d6d2;
+  --accent: #c8102e;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe9ec;
+  color-scheme: light;
+}
+
+[data-theme="night-shift"] {
+  --paper: #121416;
+  --paper-2: #1b1e21;
+  --ink: #ecebe6;
+  --ink-2: #a9a8a2;
+  --rule: #ecebe6;
+  --hair: #34383c;
+  --accent: #ff5a66;
+  --accent-ink: #121416;
+  --accent-soft: #3a1d21;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-hair: var(--hair);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
-/* Section backgrounds for visual separation */
-.section-alt {
-  background-color: rgba(20, 19, 17, 0.7);
-  background-image: linear-gradient(to right, rgba(232, 200, 114, 0.03) 0%, transparent 40%);
-  border-top: 1px solid rgba(42, 40, 36, 0.6);
-  border-bottom: 1px solid rgba(42, 40, 36, 0.6);
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "kern", "liga";
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Fade-in animation — triggered once by IntersectionObserver */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+* {
+  caret-color: var(--accent);
+  scrollbar-color: var(--ink-2) var(--paper-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* ── Type: one family, Archivo, using its width axis ── */
+.cond {
+  font-variation-settings: "wdth" 62;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.semi {
+  font-variation-settings: "wdth" 80;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Section heading: number and title on one heavy rule, as in a datasheet */
+.sheet-h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 3px solid var(--rule);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.sheet-h2 .n {
+  color: var(--accent);
+}
+
+.sheet-h3 {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Ruled tables ── */
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid var(--rule);
+}
+
+.spec th,
+.spec td {
+  border: 1px solid var(--rule);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec thead th {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.spec tbody th {
+  background: var(--paper-2);
+  font-weight: 600;
+  width: 34%;
+  max-width: 11rem;
+}
+
+@media (min-width: 768px) {
+  .spec tbody th {
+    width: 11rem;
   }
 }
 
-.fade-in-animate {
-  animation: fadeIn 0.7s ease-out;
+.spec caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
 }
 
-/* ── Staggered child reveal on scroll ── */
-[data-animate] > * {
-  animation: fadeIn 0.6s ease-out both;
+/* Rows that link somewhere invert on hover */
+.spec tr.go {
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-[data-animate] > *:nth-child(1) { animation-delay: 0s; }
-[data-animate] > *:nth-child(2) { animation-delay: 0.08s; }
-[data-animate] > *:nth-child(3) { animation-delay: 0.16s; }
-[data-animate] > *:nth-child(4) { animation-delay: 0.24s; }
-[data-animate] > *:nth-child(5) { animation-delay: 0.32s; }
-[data-animate] > *:nth-child(6) { animation-delay: 0.40s; }
-[data-animate] > *:nth-child(7) { animation-delay: 0.48s; }
-[data-animate] > *:nth-child(8) { animation-delay: 0.56s; }
-
-/* Section divider gradient line */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(232, 200, 114, 0.15), transparent);
+.spec tr.go:hover,
+.spec tr.go:focus-within {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-/* Animated underline for nav links */
-.nav-link {
+.spec tr.go:hover th,
+.spec tr.go:focus-within th {
+  background: var(--ink);
+}
+
+.spec tr.go:hover .text-ink-2,
+.spec tr.go:focus-within .text-ink-2,
+.spec tr.go:hover .text-accent,
+.spec tr.go:focus-within .text-accent {
+  color: var(--paper);
+}
+
+.spec tr.go a {
+  text-decoration: none;
+}
+
+.spec tr.go a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.spec tbody tr.go {
   position: relative;
 }
 
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background-color: var(--color-gold-400);
-  transition: width 0.2s ease-out;
+/* ── Actions ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--accent);
+  padding: 0.65rem 1.1rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ghost {
+  color: var(--accent);
+}
+
+.btn-ghost:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Fields ── */
+.field {
   width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--rule);
+  padding: 0.65rem 0.75rem;
+  font: inherit;
 }
 
-/* Heading font utility */
-.font-heading {
-  font-family: var(--font-heading);
+.field::placeholder {
+  color: var(--ink-2);
 }
 
-/* ── Hero: mask reveal animations ── */
-@keyframes maskReveal {
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* ── Figures ── */
+.plate {
+  border: 1.5px solid var(--rule);
+  background: var(--paper-2);
+}
+
+/* ── The one authored motion: rules draw across once on load ── */
+@keyframes draw {
   from {
+    transform: scaleX(0);
+  }
+}
+
+.draw {
+  transform-origin: left;
+  animation: draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Persona switch: the header band re-prints when the theme changes */
+@keyframes reprint {
+  0% {
     clip-path: inset(0 100% 0 0);
   }
-  to {
+  100% {
     clip-path: inset(0 0 0 0);
   }
 }
 
-@keyframes maskRevealAlt {
-  from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+.reprint {
+  animation: reprint 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mask-reveal {
-  animation: maskReveal 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-.mask-reveal-alt {
-  animation: maskRevealAlt 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-/* ── Hero: staggered fade-in for supporting content ── */
-@keyframes heroFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.hero-stagger {
-  opacity: 0;
-  animation: heroFadeIn 0.6s ease-out both;
-}
-
-/* ── Gradient mesh background for hero ── */
-.hero-gradient-mesh {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(232, 200, 114, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(100, 116, 139, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(196, 167, 78, 0.08) 0%, transparent 60%);
-}
-
-/* ── Dot grid background for hero ── */
-.hero-dot-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(232, 200, 114, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 20%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 20%, transparent 70%);
-}
-
-/* ── Vignette overlay ── */
-.vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 40%, rgba(12, 11, 10, 0.7) 100%);
-  pointer-events: none;
-}
-
-/* ── Soft glow behind title ── */
-.title-glow {
-  position: absolute;
-  width: 800px;
-  height: 400px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, rgba(232, 200, 114, 0.15) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(40px);
-}
-
-/* ── Film grain overlay ── */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* ── Scroll-down indicator bounce ── */
-@keyframes scrollBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-}
-
-.scroll-indicator {
-  animation: scrollBounce 2s ease-in-out infinite;
-}
-
-/* ── View Transitions ── */
-::view-transition-old(root) {
-  animation: 0.2s ease-out both fade-out;
-}
-
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: 0.3s ease-in 0.1s both fade-in;
+  animation-duration: 0.25s;
 }
 
-@keyframes fade-out {
-  to { opacity: 0; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
-/* ── Contact heading glow ── */
-.contact-glow {
-  position: absolute;
-  width: 400px;
-  height: 200px;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  background: radial-gradient(ellipse, rgba(232, 200, 114, 0.1) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(40px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

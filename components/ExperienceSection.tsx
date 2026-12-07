@@ -1,85 +1,68 @@
 import Link from "next/link";
-import SectionWrapper from "@/components/SectionWrapper";
-import SplitHeading from "@/components/SplitHeading";
+import SectionHeading from "@/components/SectionHeading";
 import { experience } from "@/data/experience";
 import { education } from "@/data/education";
+import { orgName } from "@/lib/org";
+
+const firstText = (blocks: { type: string; value?: string }[]) =>
+  blocks.find((b) => b.type === "text")?.value;
 
 export default function ExperienceSection() {
   return (
-    <SectionWrapper id="experience" className="max-w-5xl mx-auto px-6 py-20" alt>
-      <p className="text-xs uppercase tracking-[0.2em] text-warm-500 mb-4">03 —</p>
-      <SplitHeading className="text-3xl md:text-4xl font-semibold mb-12">Experience</SplitHeading>
-      <div className="relative">
-        {/* Timeline bar — gradient from gold to surface */}
-        <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-gold-500/40 to-surface-800" />
-
-        <div className="space-y-10">
-          {experience.map((job, i) => (
-            <Link
-              key={job.slug}
-              href={`/experience/${job.slug}`}
-              className="relative pl-8 block group"
-            >
-              {/* Timeline dot */}
-              <div className={`absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 transition-colors ${
-                i === 0
-                  ? "border-gold-400 bg-gold-400/20"
-                  : "border-surface-700 bg-surface-900"
-              }`} />
-
-              <p className="font-mono text-sm text-warm-500 mb-1">
-                {job.period}
-              </p>
-              <h3 className="text-xl font-semibold group-hover:text-gold-400 transition">
-                {job.role}{" "}
-                <span className="text-warm-400 font-normal group-hover:text-gold-400/70">
-                  at {job.company}
-                </span>
-                <span className="text-warm-600 ml-2 opacity-0 group-hover:opacity-100 transition">
-                  &rarr;
-                </span>
-              </h3>
-              <p className="text-warm-400 mt-2">{job.content.find((b) => b.type === "text")?.value}</p>
-            </Link>
-          ))}
+    <>
+      <section id="experience" aria-labelledby="experience-h" className="bg-paper-2 border-y border-hair">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+          <SectionHeading n={2} id="experience-h">Experience</SectionHeading>
+          <ol className="space-y-0">
+            {experience.map((job, i) => (
+              <li key={job.slug} className={`grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr] py-8 ${i ? "border-t border-rule" : ""}`}>
+                <div>
+                  <p className="num text-sm font-semibold text-accent">{job.period}</p>
+                  <p className="cond text-4xl md:text-5xl mt-1">{orgName(job.company).short}</p>
+                  {orgName(job.company).short !== job.company && (
+                    <p className="text-sm text-ink-2 mt-1">{orgName(job.company).full}</p>
+                  )}
+                </div>
+                <article className="measure">
+                  <h3 className="semi text-xl md:text-2xl font-bold leading-tight">
+                    <Link href={`/experience/${job.slug}`} className="no-underline hover:underline hover:text-accent">
+                      {job.role}
+                      <span className="sr-only">, {job.company}</span>
+                    </Link>
+                  </h3>
+                  <p className="mt-3 leading-relaxed">{firstText(job.content)}</p>
+                  <p className="mt-3 text-sm text-ink-2">
+                    <span className="font-semibold text-ink">Technologies:</span> {job.technologies.join(", ")}
+                  </p>
+                  <Link href={`/experience/${job.slug}`} className="inline-block mt-4 font-semibold text-accent">
+                    Read the case study →
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-      {/* Education */}
-      <p className="text-xs uppercase tracking-[0.2em] text-warm-500 mb-4 mt-20">04 —</p>
-      <SplitHeading className="text-3xl md:text-4xl font-semibold mb-12">Education</SplitHeading>
-      <div className="relative">
-        <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-gold-500/40 to-surface-800" />
+      </section>
 
-        <div className="space-y-10">
-          {education.map((entry, i) => (
-            <Link
-              key={entry.slug}
-              href={`/education/${entry.slug}`}
-              className="relative pl-8 block group"
-            >
-              <div className={`absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 transition-colors ${
-                i === 0
-                  ? "border-gold-400 bg-gold-400/20"
-                  : "border-surface-700 bg-surface-900"
-              }`} />
-
-              <p className="font-mono text-sm text-warm-500 mb-1">
-                {entry.period}
-              </p>
-              <h3 className="text-xl font-semibold group-hover:text-gold-400 transition">
-                {entry.degree}{" "}
-                <span className="text-warm-400 font-normal group-hover:text-gold-400/70">
-                  at {entry.school}
-                </span>
-                <span className="text-warm-600 ml-2 opacity-0 group-hover:opacity-100 transition">
-                  &rarr;
-                </span>
+      <section id="education" aria-labelledby="education-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+        <SectionHeading n={3} id="education-h">Education</SectionHeading>
+        {education.map((e) => (
+          <div key={e.slug} className="grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr]">
+            <div>
+              <p className="num text-sm font-semibold text-accent">{e.period}</p>
+              <p className="cond text-3xl md:text-4xl mt-1 break-words">{e.school}</p>
+            </div>
+            <div className="measure">
+              <h3 className="semi text-xl md:text-2xl font-bold leading-tight">
+                <Link href={`/education/${e.slug}`} className="no-underline hover:underline hover:text-accent">
+                  {e.degree}
+                </Link>
               </h3>
-              <p className="text-warm-400 mt-2">{entry.content.find((b) => b.type === "text")?.value}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </SectionWrapper>
+              <p className="mt-3 leading-relaxed">{firstText(e.content)}</p>
+            </div>
+          </div>
+        ))}
+      </section>
+    </>
   );
 }

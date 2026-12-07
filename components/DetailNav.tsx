@@ -12,28 +12,32 @@ interface DetailNavProps {
 }
 
 export default function DetailNav({ prev, next, basePath }: DetailNavProps) {
+  if (!prev && !next) return null;
+
+  const cell =
+    "block p-4 no-underline transition-colors hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper";
+
   return (
-    <div className="flex justify-between items-center border-t border-surface-800 pt-8 mt-16">
+    <nav
+      aria-label="Previous and next"
+      className={`mt-16 grid border-[1.5px] border-rule ${prev && next ? "sm:grid-cols-2" : ""}`}
+    >
       {prev ? (
-        <Link
-          href={`${basePath}/${prev.slug}`}
-          className="text-sm text-warm-400 hover:text-gold-400 transition"
-        >
-          &larr; {prev.title}
+        <Link href={`${basePath}/${prev.slug}`} className={`${cell} group`} rel="prev">
+          <span className="block text-xs font-semibold uppercase tracking-[0.08em]">← Previous</span>
+          <span className="block semi font-bold text-lg leading-snug mt-1">{prev.title}</span>
         </Link>
-      ) : (
-        <span />
-      )}
+      ) : null}
       {next ? (
         <Link
           href={`${basePath}/${next.slug}`}
-          className="text-sm text-warm-400 hover:text-gold-400 transition"
+          className={`${cell} text-right ${prev ? "border-t-[1.5px] sm:border-t-0 sm:border-l-[1.5px] border-rule" : ""}`}
+          rel="next"
         >
-          {next.title} &rarr;
+          <span className="block text-xs font-semibold uppercase tracking-[0.08em]">Next →</span>
+          <span className="block semi font-bold text-lg leading-snug mt-1">{next.title}</span>
         </Link>
-      ) : (
-        <span />
-      )}
-    </div>
+      ) : null}
+    </nav>
   );
 }
