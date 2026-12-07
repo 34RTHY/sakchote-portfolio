@@ -11,95 +11,62 @@ interface RelatedLinksProps {
   relatedEducation?: string[];
 }
 
+interface Row {
+  type: string;
+  title: string;
+  href: string;
+}
+
 export default function RelatedLinks({
   relatedProjects,
   relatedAwards,
   relatedExperience,
   relatedEducation,
 }: RelatedLinksProps) {
-  const linkedProjects = relatedProjects
-    ?.map((slug) => projects.find((p) => p.slug === slug))
-    .filter(Boolean);
-  const linkedAwards = relatedAwards
-    ?.map((slug) => awards.find((a) => a.slug === slug))
-    .filter(Boolean);
-  const linkedExperience = relatedExperience
-    ?.map((slug) => experience.find((e) => e.slug === slug))
-    .filter(Boolean);
-  const linkedEducation = relatedEducation
-    ?.map((slug) => education.find((e) => e.slug === slug))
-    .filter(Boolean);
+  const rows: Row[] = [
+    ...(relatedExperience ?? []).flatMap((slug) => {
+      const e = experience.find((x) => x.slug === slug);
+      return e ? [{ type: "Work", title: `${e.role} at ${e.company}`, href: `/experience/${e.slug}` }] : [];
+    }),
+    ...(relatedProjects ?? []).flatMap((slug) => {
+      const p = projects.find((x) => x.slug === slug);
+      return p ? [{ type: "Project", title: p.title, href: `/projects/${p.slug}` }] : [];
+    }),
+    ...(relatedAwards ?? []).flatMap((slug) => {
+      const a = awards.find((x) => x.slug === slug);
+      return a ? [{ type: "Award", title: a.title, href: `/awards/${a.slug}` }] : [];
+    }),
+    ...(relatedEducation ?? []).flatMap((slug) => {
+      const e = education.find((x) => x.slug === slug);
+      return e ? [{ type: "Education", title: `${e.degree}, ${e.school}`, href: `/education/${e.slug}` }] : [];
+    }),
+  ];
 
-  const hasAny =
-    (linkedProjects?.length ?? 0) +
-      (linkedAwards?.length ?? 0) +
-      (linkedExperience?.length ?? 0) +
-      (linkedEducation?.length ?? 0) >
-    0;
-
-  if (!hasAny) return null;
+  if (rows.length === 0) return null;
 
   return (
-    <div className="mb-16">
-      <h2 className="text-2xl font-semibold mb-6">Related</h2>
-      <div className="space-y-3">
-        {linkedProjects?.map((p) => (
-          <Link
-            key={p!.slug}
-            href={`/projects/${p!.slug}`}
-            className="flex items-center gap-3 text-warm-300 hover:text-gold-400 transition group"
-          >
-            <span className="text-warm-500 text-xs uppercase tracking-wider w-20 shrink-0">
-              Project
-            </span>
-            <span className="group-hover:underline">{p!.title}</span>
-            <span className="text-warm-600 ml-auto">&rarr;</span>
-          </Link>
-        ))}
-        {linkedAwards?.map((a) => (
-          <Link
-            key={a!.slug}
-            href={`/awards/${a!.slug}`}
-            className="flex items-center gap-3 text-warm-300 hover:text-gold-400 transition group"
-          >
-            <span className="text-warm-500 text-xs uppercase tracking-wider w-20 shrink-0">
-              Award
-            </span>
-            <span className="group-hover:underline">{a!.title}</span>
-            <span className="text-warm-600 ml-auto">&rarr;</span>
-          </Link>
-        ))}
-        {linkedExperience?.map((e) => (
-          <Link
-            key={e!.slug}
-            href={`/experience/${e!.slug}`}
-            className="flex items-center gap-3 text-warm-300 hover:text-gold-400 transition group"
-          >
-            <span className="text-warm-500 text-xs uppercase tracking-wider w-20 shrink-0">
-              Work
-            </span>
-            <span className="group-hover:underline">
-              {e!.role} at {e!.company}
-            </span>
-            <span className="text-warm-600 ml-auto">&rarr;</span>
-          </Link>
-        ))}
-        {linkedEducation?.map((e) => (
-          <Link
-            key={e!.slug}
-            href={`/education/${e!.slug}`}
-            className="flex items-center gap-3 text-warm-300 hover:text-gold-400 transition group"
-          >
-            <span className="text-warm-500 text-xs uppercase tracking-wider w-20 shrink-0">
-              Education
-            </span>
-            <span className="group-hover:underline">
-              {e!.degree} at {e!.school}
-            </span>
-            <span className="text-warm-600 ml-auto">&rarr;</span>
-          </Link>
-        ))}
-      </div>
-    </div>
+    <section aria-labelledby="related-h" className="mt-16">
+      <h2 id="related-h" className="sheet-h3 cond text-2xl">
+        Related
+      </h2>
+      <table className="spec">
+        <thead>
+          <tr>
+            <th scope="col" className="w-24 sm:w-32">Type</th>
+            <th scope="col">Title</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.href} className="go">
+              <td className="text-sm font-semibold">{r.type}</td>
+              <td className="[overflow-wrap:anywhere]">
+                <Link href={r.href}>{r.title}</Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }

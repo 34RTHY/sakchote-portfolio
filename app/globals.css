@@ -1,226 +1,572 @@
 @import "tailwindcss";
 
-@theme {
-  --color-gold-400: #E8C872;
-  --color-gold-500: #C4A74E;
-  --color-gold-600: #9A7A34;
-  --color-surface-950: #0C0B0A;
-  --color-surface-900: #141311;
-  --color-surface-800: #1E1C19;
-  --color-surface-700: #2A2824;
-  --color-warm-100: #E8E4DF;
-  --color-warm-300: #B8B2A8;
-  --color-warm-400: #8E8880;
-  --color-warm-500: #6B655D;
-  --font-heading: "Instrument Serif", serif;
-  --font-sans: "DM Sans", sans-serif;
+/* ── Persona themes: every colour in the site comes from these variables ── */
+:root,
+[data-theme="datasheet"] {
+  --paper: #ffffff;
+  --paper-2: #f4f4f1;
+  --ink: #141414;
+  --ink-2: #4b4b48;
+  --rule: #141414;
+  --hair: #e2e2dd;
+  --accent: #d0122f;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdecee;
+  --pop: #ffd84d;
+  --pop-ink: #141414;
+  --field-line: #8a8a85;
+  --shadow: 20 20 20;
+  color-scheme: light;
+}
+
+[data-theme="night-shift"] {
+  --paper: #111315;
+  --paper-2: #1a1d20;
+  --ink: #eeede8;
+  --ink-2: #aeada7;
+  --rule: #eeede8;
+  --hair: #2d3135;
+  --accent: #ff5d6c;
+  --accent-ink: #111315;
+  --accent-soft: #34191d;
+  --pop: #ffd84d;
+  --pop-ink: #111315;
+  --field-line: #6b7077;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+[data-theme="blueprint"] {
+  --paper: #0f3a8c;
+  --paper-2: #13459f;
+  --ink: #f3f7ff;
+  --ink-2: #c3d3f2;
+  --rule: #f3f7ff;
+  --hair: #3d64ad;
+  --accent: #ffd84d;
+  --accent-ink: #0f3a8c;
+  --accent-soft: #1d4fa8;
+  --pop: #ff8a7a;
+  --pop-ink: #0f3a8c;
+  --field-line: #8fa9dc;
+  --shadow: 4 18 52;
+  color-scheme: dark;
+}
+
+/* Motion tokens: smooth ease-out for hovers; the springy overshoot is kept for the few playful moments */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-hair: var(--hair);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-pop: var(--pop);
+  --color-pop-ink: var(--pop-ink);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
-/* Section backgrounds for visual separation */
-.section-alt {
-  background-color: rgba(20, 19, 17, 0.7);
-  background-image: linear-gradient(to right, rgba(232, 200, 114, 0.03) 0%, transparent 40%);
-  border-top: 1px solid rgba(42, 40, 36, 0.6);
-  border-bottom: 1px solid rgba(42, 40, 36, 0.6);
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-feature-settings: "kern", "liga";
 }
 
-/* Fade-in animation — triggered once by IntersectionObserver */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
+[data-theme="blueprint"] body {
+  /* Blueprint paper: a faint drafting grid */
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.fade-in-animate {
-  animation: fadeIn 0.7s ease-out;
+::selection {
+  background: var(--pop);
+  color: var(--pop-ink);
 }
 
-/* ── Staggered child reveal on scroll ── */
-[data-animate] > * {
-  animation: fadeIn 0.6s ease-out both;
+* {
+  caret-color: var(--accent);
+  scrollbar-color: var(--ink-2) var(--paper-2);
 }
 
-[data-animate] > *:nth-child(1) { animation-delay: 0s; }
-[data-animate] > *:nth-child(2) { animation-delay: 0.08s; }
-[data-animate] > *:nth-child(3) { animation-delay: 0.16s; }
-[data-animate] > *:nth-child(4) { animation-delay: 0.24s; }
-[data-animate] > *:nth-child(5) { animation-delay: 0.32s; }
-[data-animate] > *:nth-child(6) { animation-delay: 0.40s; }
-[data-animate] > *:nth-child(7) { animation-delay: 0.48s; }
-[data-animate] > *:nth-child(8) { animation-delay: 0.56s; }
-
-/* Section divider gradient line */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(232, 200, 114, 0.15), transparent);
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Animated underline for nav links */
-.nav-link {
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ── Type: one family, Archivo, using its width axis ── */
+
+/* Display: heavy, mixed case, tight. Headings, names, numbers that should land. */
+.cond {
+  font-variation-settings: "wdth" 104;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* Stamp: the condensed capitals of the datasheet's printed marks (part number, revision letters). */
+.stamp {
+  font-variation-settings: "wdth" 62;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.semi {
+  font-variation-settings: "wdth" 92;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.measure {
+  max-width: 66ch;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Section heading: number chip and title on a rule that draws itself in */
+.sheet-h2 {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 2.25rem;
 }
 
-.nav-link::after {
+.sheet-h2::after {
   content: "";
   position: absolute;
-  bottom: -2px;
   left: 0;
-  width: 0;
-  height: 1px;
-  background-color: var(--color-gold-400);
-  transition: width 0.2s ease-out;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--rule);
+  transform-origin: left;
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
+.sheet-h2 .n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.sheet-h3 {
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Tables: open, hairline rows, a strong rule under the head ── */
+.spec {
   width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
-/* Heading font utility */
-.font-heading {
-  font-family: var(--font-heading);
+.spec th,
+.spec td {
+  padding: 0.85rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--hair);
 }
 
-/* ── Hero: mask reveal animations ── */
-@keyframes maskReveal {
+.spec thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border-bottom: 2px solid var(--rule);
+  padding-top: 0.4rem;
+  padding-bottom: 0.55rem;
+}
+
+.spec tbody th {
+  font-weight: 700;
+  width: 34%;
+  max-width: 11rem;
+}
+
+@media (min-width: 768px) {
+  .spec tbody th {
+    width: 11rem;
+  }
+}
+
+.spec caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+/* Rows that link somewhere light up and nudge on hover */
+.spec tbody tr.go {
+  position: relative;
+  cursor: pointer;
+}
+
+.spec tr.go > * {
+  transition: background-color 0.25s ease, transform 0.35s var(--ease-out);
+}
+
+.spec tr.go:hover > *,
+.spec tr.go:focus-within > * {
+  background: var(--accent-soft);
+}
+
+.spec tr.go:hover > *:last-child,
+.spec tr.go:focus-within > *:last-child {
+  transform: translateX(6px);
+}
+
+.spec tr.go a {
+  text-decoration: none;
+}
+
+.spec tr.go a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Actions ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+
+.btn svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgb(var(--shadow) / 0.45);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:hover svg.dir-down {
+  transform: translateY(3px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  color: var(--accent);
+}
+
+.btn-ghost:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Inline "read more" links: the arrow travels */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.more svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.more:hover svg {
+  transform: translateX(5px);
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* Highlighter: a marker swipe behind a phrase */
+.mark {
+  background-image: linear-gradient(var(--pop), var(--pop));
+  background-repeat: no-repeat;
+  background-size: 100% 0.42em;
+  background-position: 0 88%;
+  color: inherit;
+  padding: 0 0.08em;
+}
+
+[data-theme="night-shift"] .mark,
+[data-theme="blueprint"] .mark {
+  background-size: 100% 100%;
+  color: var(--pop-ink);
+  border-radius: 0.15em;
+}
+
+/* ── Fields ── */
+.field {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--field-line);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field::placeholder {
+  color: var(--ink-2);
+}
+
+.field:hover {
+  border-color: var(--ink);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* ── Figures and cards ── */
+.plate {
+  border-radius: 16px;
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease;
+}
+
+.plate img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a.plate:hover,
+.lift:hover .plate {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgb(var(--shadow) / 0.45);
+}
+
+a.plate:hover img,
+.lift:hover .plate img {
+  transform: scale(1.04);
+}
+
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+}
+
+/* ── Motion ── */
+
+/* Letters of the name drop into place once, on load */
+.drop > span > span {
+  display: inline-block;
+  animation: drop 0.7s var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 28ms + 80ms);
+}
+
+@keyframes drop {
   from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes maskRevealAlt {
-  from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.mask-reveal {
-  animation: maskReveal 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-.mask-reveal-alt {
-  animation: maskRevealAlt 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-/* ── Hero: staggered fade-in for supporting content ── */
-@keyframes heroFadeIn {
-  from {
+    transform: translateY(-0.6em) rotate(-8deg);
     opacity: 0;
   }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* Rules draw across once */
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.draw {
+  transform-origin: left;
+  animation: draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll-driven motion: only where the browser supports it; everything is visible without it */
+@supports (animation-timeline: view()) {
+  .sheet-h2::after {
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+
+  .sheet-h2 .n {
+    animation: pop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 18%;
+  }
+
+  .scroll-progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12) rotate(4deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
   to {
-    opacity: 1;
+    transform: scaleX(1);
   }
 }
 
-.hero-stagger {
-  opacity: 0;
-  animation: heroFadeIn 0.6s ease-out both;
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
 }
 
-/* ── Gradient mesh background for hero ── */
-.hero-gradient-mesh {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(232, 200, 114, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(100, 116, 139, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(196, 167, 78, 0.08) 0%, transparent 60%);
-}
-
-/* ── Dot grid background for hero ── */
-.hero-dot-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(232, 200, 114, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 20%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 20%, transparent 70%);
-}
-
-/* ── Vignette overlay ── */
-.vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 40%, rgba(12, 11, 10, 0.7) 100%);
-  pointer-events: none;
-}
-
-/* ── Soft glow behind title ── */
-.title-glow {
-  position: absolute;
-  width: 800px;
-  height: 400px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, rgba(232, 200, 114, 0.15) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(40px);
-}
-
-/* ── Film grain overlay ── */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* ── Scroll-down indicator bounce ── */
-@keyframes scrollBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
   }
 }
 
-.scroll-indicator {
-  animation: scrollBounce 2s ease-in-out infinite;
+/* Revision letters flip on row hover */
+.flip {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-spring);
 }
 
-/* ── View Transitions ── */
-::view-transition-old(root) {
-  animation: 0.2s ease-out both fade-out;
+tr.go:hover .flip {
+  transform: rotateY(360deg) scale(1.15);
+}
+
+/* Persona switch: the new theme spreads out from the click point */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-new(root) {
-  animation: 0.3s ease-in 0.1s both fade-in;
+  animation: spread 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@keyframes fade-out {
-  to { opacity: 0; }
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
-/* ── Contact heading glow ── */
-.contact-glow {
-  position: absolute;
-  width: 400px;
-  height: 200px;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  background: radial-gradient(ellipse, rgba(232, 200, 114, 0.1) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(40px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .scroll-progress {
+    display: none;
+  }
 }

@@ -1,24 +1,34 @@
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/config";
+import { themes, defaultTheme } from "@/data/themes";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import StructuredData from "@/components/StructuredData";
 
-const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm-sans" });
-const instrumentSerif = Instrument_Serif({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-instrument-serif",
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: `${siteConfig.name} — ${siteConfig.title}`,
-  description: siteConfig.tagline,
+  title: `${siteConfig.fullName} — ${siteConfig.title}`,
+  description: siteConfig.summary,
   icons: { icon: "/favicon.svg" },
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
+  },
 };
+
+// Applies the saved persona before first paint, so there is no flash of the default theme.
+const themeScript = `try{var t=localStorage.getItem("persona");if(${JSON.stringify(
+  themes.map((t) => t.id)
+)}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -26,27 +36,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${dmSans.variable} ${instrumentSerif.variable} font-sans bg-surface-950 text-warm-100 min-h-screen`}
-      >
+    <html lang="en" data-theme={defaultTheme} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className={`${archivo.variable} font-sans antialiased min-h-screen`}>
         <a
-          href="#about"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-gold-600 focus:rounded-lg focus:text-sm focus:font-medium"
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent focus:text-accent-ink focus:px-4 focus:py-2 focus:font-semibold"
         >
           Skip to content
         </a>
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
-
-        {/* Film grain texture */}
-        <svg className="hidden">
-          <filter id="grain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-          </filter>
-        </svg>
-        <div className="grain-overlay" style={{ filter: "url(#grain)", viewTransitionName: "none" }} />
+        <StructuredData />
       </body>
     </html>
   );

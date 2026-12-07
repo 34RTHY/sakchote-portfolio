@@ -297,7 +297,20 @@ On every push to `main`, the workflow at `.github/workflows/build-push.yml` auto
 2. Pushes to GitHub Container Registry (`ghcr.io/34rthy/sakchote-portfolio`)
 3. Tags with both `latest` and the commit SHA
 
-**Required secret:** `GHCR_PAT` — a GitHub Personal Access Token with `write:packages` scope, configured in the repo's Settings > Secrets.
+Registry login uses the workflow's own `GITHUB_TOKEN` (the job has `packages: write`); no personal access token is needed.
+
+A second workflow, `.github/workflows/ci.yml`, runs on every pull request to `main` or `develop` and on pushes to `develop`: it builds the site and smoke-tests the standalone server (home, projects, uses, `llms.txt`, `llms-full.txt`, sitemap, an experience page, and the structured data).
+
+**Branching:** gitflow. Work happens on `feature/*` branches merged into `develop`; releases go from a `release/*` branch into `main`, which deploys. Never commit directly to `main`.
+
+**If the GitHub runner cannot push the image**, build and push from a machine logged in to GHCR, then update the manifest through a release branch:
+
+```bash
+SHA=$(git rev-parse HEAD)
+docker build --build-arg BUILD_SHA=$SHA -t ghcr.io/34rthy/sakchote-portfolio:$SHA -t ghcr.io/34rthy/sakchote-portfolio:latest .
+docker push ghcr.io/34rthy/sakchote-portfolio:$SHA && docker push ghcr.io/34rthy/sakchote-portfolio:latest
+sed -i "s|image: ghcr.io/34rthy/sakchote-portfolio:.*|image: ghcr.io/34rthy/sakchote-portfolio:$SHA|" k8s/portfolio.yaml
+```
 
 ### Kubernetes
 

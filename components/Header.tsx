@@ -1,97 +1,88 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { siteConfig, navSections } from "@/data/config";
+import { experience } from "@/data/experience";
+import Arrow from "@/components/Arrow";
 
-const links = [
-  ...navSections.map((s) => ({ href: `/#${s.id}`, label: s.label })),
-  { href: siteConfig.resumePath, label: "Resume" },
-];
+const revision = String.fromCharCode(64 + experience.length);
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-shadow ${
-        scrolled
-          ? "bg-surface-950/90 backdrop-blur-md shadow-lg shadow-black/20"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-xl font-semibold tracking-tight text-warm-100"
-        >
-          {siteConfig.name}
+    <header id="doc-band" className="sticky top-0 z-50 bg-accent text-accent-ink">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between gap-4">
+        <Link href="/" className="group flex items-center gap-3 no-underline shrink-0">
+          <span className="stamp text-2xl leading-none transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+            {siteConfig.partNumber}
+          </span>
+          <span className="hidden sm:inline md:hidden lg:inline text-sm font-semibold">{siteConfig.fullName}</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex gap-8 text-sm">
-          {links.map(({ href, label }) => {
-            const isActive = href.startsWith("/#") && active === href.slice(2);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={`nav-link transition ${
-                  isActive ? "text-gold-400 active" : "text-warm-400 hover:text-warm-100"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Contents" className="hidden md:flex items-center gap-1 text-sm font-semibold">
+          {navSections.map((s) => (
+            <Link
+              key={s.id}
+              href={`/#${s.id}`}
+              aria-current={active === s.id ? "true" : undefined}
+              className={`no-underline rounded-full px-3 py-1.5 transition-colors ${
+                active === s.id ? "bg-accent-ink text-accent" : "hover:bg-accent-ink/15"
+              }`}
+            >
+              {s.label}
+            </Link>
+          ))}
+          <a
+            href={siteConfig.resumePath}
+            className="no-underline ml-2 rounded-full border-2 border-accent-ink px-3 py-1 hover:bg-accent-ink hover:text-accent transition-colors inline-flex items-center gap-1.5"
+          >
+            Resume <Arrow dir="down" />
+          </a>
         </nav>
 
-        {/* Mobile hamburger */}
+        <span className="hidden xl:inline num text-xs font-semibold opacity-90 shrink-0">
+          Rev. {revision} · {siteConfig.revisionDate}
+        </span>
+
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          aria-label="Toggle menu"
+          className="md:hidden font-semibold text-sm rounded-full border-2 border-accent-ink px-4 py-1"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-contents"
         >
-          <span
-            className={`block w-5 h-0.5 bg-warm-300 transition-transform ${
-              menuOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-0.5 bg-warm-300 transition-opacity ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-0.5 bg-warm-300 transition-transform ${
-              menuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
+          {menuOpen ? "Close" : "Menu"}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Reading progress: fills as the page scrolls (browsers with scroll-driven animations) */}
+      <div aria-hidden="true" className="scroll-progress absolute left-0 right-0 bottom-0 h-[3px] bg-pop" />
+
       {menuOpen && (
-        <nav className="md:hidden border-t border-surface-800 bg-surface-950/95 backdrop-blur-md px-6 py-4 flex flex-col gap-4">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className="text-warm-400 hover:text-warm-100 transition text-sm"
-            >
-              {label}
-            </Link>
-          ))}
+        <nav id="mobile-contents" aria-label="Contents" className="md:hidden border-t border-accent-ink/30 px-5 pb-4">
+          <ol>
+            {navSections.map((s, i) => (
+              <li key={s.id} className="rise" style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
+                <Link
+                  href={`/#${s.id}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex gap-3 py-3 font-semibold no-underline num border-b border-accent-ink/20"
+                >
+                  <span className="w-5 opacity-70">{i + 1}</span>
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={siteConfig.resumePath} className="flex gap-3 py-3 font-semibold no-underline">
+                <span className="w-5"><Arrow dir="down" /></span>
+                Resume (PDF)
+              </a>
+            </li>
+          </ol>
         </nav>
       )}
     </header>
