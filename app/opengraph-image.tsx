@@ -21,9 +21,10 @@ const fontDir = join(process.cwd(), "app/_og-fonts");
 
 export default async function Image() {
   const [first, ...rest] = siteConfig.fullName.split(" ");
-  const [heavy, semi] = await Promise.all([
+  const [heavy, semi, display] = await Promise.all([
     readFile(join(fontDir, "archivo-xcond-800.ttf")),
     readFile(join(fontDir, "archivo-600.ttf")),
+    readFile(join(fontDir, "archivo-display-800.ttf")),
   ]);
   return new ImageResponse(
     (
@@ -34,7 +35,7 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           backgroundColor: "#ffffff",
-          color: "#111111",
+          color: "#141414",
           fontFamily: "Archivo",
         }}
       >
@@ -43,7 +44,7 @@ export default async function Image() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            backgroundColor: "#C8102E",
+            backgroundColor: "#D0122F",
             color: "#ffffff",
             padding: "20px 64px",
             fontSize: 44,
@@ -59,21 +60,21 @@ export default async function Image() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 164,
-              fontFamily: "Archivo Condensed",
+              fontSize: 138,
+              fontFamily: "Archivo Display",
               fontWeight: 800,
-              lineHeight: 0.9,
-              textTransform: "uppercase",
+              lineHeight: 1,
+              letterSpacing: -5,
             }}
           >
             <span>{first}</span>
             <span>{rest.join(" ")}</span>
           </div>
-          <div style={{ display: "flex", height: 6, backgroundColor: "#111111", marginTop: 24 }} />
+          <div style={{ display: "flex", height: 6, backgroundColor: "#141414", marginTop: 24 }} />
           <div style={{ display: "flex", fontSize: 30, fontWeight: 600, marginTop: 20, maxWidth: 1060 }}>
             {siteConfig.summary}
           </div>
-          <div style={{ display: "flex", fontSize: 40, fontFamily: "Archivo Condensed", fontWeight: 800, color: "#C8102E", marginTop: 14, textTransform: "uppercase" }}>
+          <div style={{ display: "flex", fontSize: 40, fontFamily: "Archivo Display", fontWeight: 800, color: "#D0122F", marginTop: 14, letterSpacing: -1 }}>
             {companies}
           </div>
         </div>
@@ -84,6 +85,7 @@ export default async function Image() {
       fonts: [
         { name: "Archivo Condensed", data: heavy, weight: 800, style: "normal" },
         { name: "Archivo", data: semi, weight: 600, style: "normal" },
+        { name: "Archivo Display", data: display, weight: 800, style: "normal" },
       ],
     }
   );
