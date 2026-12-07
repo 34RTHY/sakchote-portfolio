@@ -26,7 +26,7 @@ export default function UsesPage() {
       <div className="space-y-12">
         {usesCategories.map((category, i) => (
           <section key={category.name} aria-labelledby={`uses-${i}`}>
-            <h2 id={`uses-${i}`} className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+            <h2 id={`uses-${i}`} className="sheet-h3 cond text-2xl">
               {category.name}
             </h2>
             <table className="spec">

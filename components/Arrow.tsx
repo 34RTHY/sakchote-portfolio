@@ -9,7 +9,7 @@ const paths = {
 export default function Arrow({ dir, className = "" }: { dir: keyof typeof paths; className?: string }) {
   return (
     <svg
-      className={`inline-block w-[1em] h-[1em] align-[-0.125em] shrink-0 ${className}`}
+      className={`dir-${dir} inline-block w-[1em] h-[1em] align-[-0.125em] shrink-0 ${className}`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"

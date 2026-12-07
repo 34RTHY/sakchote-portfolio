@@ -15,7 +15,7 @@ interface ProjectFigureProps {
 export default function ProjectFigure({ project, label, priority }: ProjectFigureProps) {
   const href = `/projects/${project.slug}`;
   return (
-    <article className="grid gap-6 md:grid-cols-[7fr_5fr] md:gap-10 py-8 border-t border-rule first:border-t-0 first:pt-0">
+    <article className="lift reveal grid gap-6 md:grid-cols-[7fr_5fr] md:gap-10 py-9 border-t border-hair first:border-t-0 first:pt-0">
       <figure>
         <Link href={href} className="plate block relative aspect-[16/10] overflow-hidden" tabIndex={-1} aria-hidden="true">
           {project.image ? (
@@ -28,7 +28,7 @@ export default function ProjectFigure({ project, label, priority }: ProjectFigur
               priority={priority}
             />
           ) : (
-            <span className="absolute inset-0 grid place-items-center cond text-5xl text-ink-2">{project.title}</span>
+            <span className="absolute inset-0 grid place-items-center cond text-4xl text-ink-2 p-6 text-center">{project.title}</span>
           )}
         </Link>
         <figcaption className="mt-2 text-sm text-ink-2">
@@ -44,7 +44,7 @@ export default function ProjectFigure({ project, label, priority }: ProjectFigur
         </h3>
         {project.metric && <p className="mt-2 font-semibold text-accent">{project.metric}</p>}
         <p className="mt-3 leading-relaxed">{project.tagline}</p>
-        <dl className="mt-4 grid grid-cols-[6.5rem_1fr] border-t border-rule text-sm">
+        <dl className="mt-4 grid grid-cols-[6.5rem_1fr] border-t border-hair text-[0.95rem]">
           <dt className="py-2 font-semibold border-b border-hair">Role</dt>
           <dd className="py-2 border-b border-hair">{project.role}</dd>
           <dt className="py-2 font-semibold border-b border-hair">Timeline</dt>
@@ -52,7 +52,7 @@ export default function ProjectFigure({ project, label, priority }: ProjectFigur
           <dt className="py-2 font-semibold">Stack</dt>
           <dd className="py-2">{project.stack.slice(0, 6).join(", ")}</dd>
         </dl>
-        <Link href={href} className="inline-block mt-4 font-semibold text-accent">
+        <Link href={href} className="more mt-4">
           Read the case study <Arrow dir="right" />
         </Link>
       </div>

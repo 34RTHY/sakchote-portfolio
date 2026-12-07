@@ -16,7 +16,7 @@ export default function ProjectsSection() {
             <ProjectFigure key={project.slug} project={project} label={`Figure ${i + 1}`} />
           ))}
         </div>
-        <div className="mt-10 border-t-[3px] border-rule pt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="reveal mt-10 card p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-ink-2">
             <span className="num font-semibold text-ink">{projects.length}</span> projects in total, including{" "}
             {projects

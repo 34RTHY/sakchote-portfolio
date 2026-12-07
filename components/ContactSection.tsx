@@ -43,7 +43,7 @@ export default function ContactSection() {
         </p>
 
         <div className="grid gap-12 md:grid-cols-2">
-          <div>
+          <div className="reveal">
             <table className="spec">
               <caption>Table {certifications.length > 0 ? 5 : 4}. Ordering information.</caption>
               <thead>
@@ -91,7 +91,7 @@ export default function ContactSection() {
             </table>
           </div>
 
-          <div className="border-[1.5px] border-rule bg-paper p-5 md:p-6">
+          <div className="card reveal p-5 md:p-7">
             {status === "sent" ? (
               <div role="status" className="py-8">
                 <p className="cond text-3xl">Message sent</p>
@@ -102,7 +102,7 @@ export default function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="sheet-h3 semi font-bold uppercase tracking-wide">Send a message</h3>
+                <h3 className="cond text-2xl">Send a message</h3>
                 <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm font-semibold">

@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {project.highlights.length > 0 && (
           <aside aria-labelledby="highlights-h" className="lg:sticky lg:top-20 self-start">
-            <h2 id="highlights-h" className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+            <h2 id="highlights-h" className="sheet-h3 cond text-2xl">
               Technical highlights
             </h2>
             <ol className="list-decimal marker:text-accent marker:font-bold pl-6 space-y-2.5 leading-snug">
@@ -149,7 +149,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {project.screenshots && project.screenshots.length > 0 && (
         <section aria-labelledby="screens-h" className="mt-16">
-          <h2 id="screens-h" className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+          <h2 id="screens-h" className="sheet-h3 cond text-2xl">
             Screenshots
           </h2>
           <div className="grid md:grid-cols-2 gap-x-4 gap-y-6">

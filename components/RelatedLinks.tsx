@@ -46,7 +46,7 @@ export default function RelatedLinks({
 
   return (
     <section aria-labelledby="related-h" className="mt-16">
-      <h2 id="related-h" className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+      <h2 id="related-h" className="sheet-h3 cond text-2xl">
         Related
       </h2>
       <table className="spec">

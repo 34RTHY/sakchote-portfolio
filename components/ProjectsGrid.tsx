@@ -42,7 +42,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
               type="button"
               onClick={() => setActiveCategory(cat)}
               aria-pressed={isActive}
-              className={`border-2 px-3 py-1.5 text-sm font-semibold semi uppercase tracking-wide transition-colors ${
+              className={`rounded-full border-2 px-4 py-1.5 text-sm font-bold transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-95 ${
                 isActive
                   ? "bg-accent text-accent-ink border-accent"
                   : "border-rule hover:text-accent hover:border-accent"
@@ -67,7 +67,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
           ))}
         </div>
       ) : (
-        <div className="border-[1.5px] border-rule p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="card p-6 flex flex-wrap items-center justify-between gap-4">
           <p>No projects in this category.</p>
           <button type="button" className="btn btn-ghost" onClick={() => setActiveCategory("All")}>
             Show all projects

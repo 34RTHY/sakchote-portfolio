@@ -16,26 +16,26 @@ export default function DetailNav({ prev, next, basePath }: DetailNavProps) {
   if (!prev && !next) return null;
 
   const cell =
-    "block p-4 no-underline transition-colors hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper";
+    "group block p-5 no-underline card transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent hover:text-accent-ink hover:-translate-y-1 focus-visible:bg-accent focus-visible:text-accent-ink";
 
   return (
     <nav
       aria-label="Previous and next"
-      className={`mt-16 grid border-[1.5px] border-rule ${prev && next ? "sm:grid-cols-2" : ""}`}
+      className={`mt-16 grid gap-3 ${prev && next ? "sm:grid-cols-2" : ""}`}
     >
       {prev ? (
         <Link href={`${basePath}/${prev.slug}`} className={`${cell} group`} rel="prev">
-          <span className="block text-xs font-semibold uppercase tracking-[0.08em]"><Arrow dir="left" /> Previous</span>
+          <span className="label !text-current opacity-80 inline-flex items-center gap-1.5"><Arrow dir="left" className="transition-transform group-hover:-translate-x-1" /> Previous</span>
           <span className="block semi font-bold text-lg leading-snug mt-1">{prev.title}</span>
         </Link>
       ) : null}
       {next ? (
         <Link
           href={`${basePath}/${next.slug}`}
-          className={`${cell} text-right ${prev ? "border-t-[1.5px] sm:border-t-0 sm:border-l-[1.5px] border-rule" : ""}`}
+          className={`${cell} text-right `}
           rel="next"
         >
-          <span className="block text-xs font-semibold uppercase tracking-[0.08em]">Next <Arrow dir="right" /></span>
+          <span className="label !text-current opacity-80 inline-flex items-center gap-1.5">Next <Arrow dir="right" className="transition-transform group-hover:translate-x-1" /></span>
           <span className="block semi font-bold text-lg leading-snug mt-1">{next.title}</span>
         </Link>
       ) : null}

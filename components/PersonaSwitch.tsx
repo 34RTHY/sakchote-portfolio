@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { themes, defaultTheme } from "@/data/themes";
 
-/** Re-skins the whole document. Themes are listed in data/themes.ts. */
+/** Re-skins the whole document; the new theme spreads out from the click. Themes live in data/themes.ts. */
 export default function PersonaSwitch({ compact = false }: { compact?: boolean }) {
   const [current, setCurrent] = useState(defaultTheme);
 
@@ -11,19 +11,17 @@ export default function PersonaSwitch({ compact = false }: { compact?: boolean }
     setCurrent(document.documentElement.dataset.theme || defaultTheme);
   }, []);
 
-  function choose(id: string) {
+  function choose(id: string, e: React.MouseEvent<HTMLButtonElement>) {
+    if (id === current) return;
+    const root = document.documentElement;
+    root.style.setProperty("--vt-x", `${e.clientX || window.innerWidth / 2}px`);
+    root.style.setProperty("--vt-y", `${e.clientY || window.innerHeight / 2}px`);
     const apply = () => {
-      document.documentElement.dataset.theme = id;
+      root.dataset.theme = id;
       setCurrent(id);
       try {
         localStorage.setItem("persona", id);
       } catch {}
-      const band = document.getElementById("doc-band");
-      if (band) {
-        band.classList.remove("reprint");
-        void band.offsetWidth;
-        band.classList.add("reprint");
-      }
     };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,27 +30,29 @@ export default function PersonaSwitch({ compact = false }: { compact?: boolean }
   }
 
   return (
-    <fieldset className={compact ? "" : "border-[1.5px] border-rule"}>
-      <legend className={compact ? "sr-only" : "px-2 ml-3 text-xs font-semibold uppercase tracking-[0.08em]"}>
-        Persona
-      </legend>
-      <div className={`flex flex-wrap ${compact ? "gap-2" : "gap-3 p-4 pt-2"}`}>
+    <fieldset className={compact ? "" : "card p-5"}>
+      <legend className={compact ? "sr-only" : "label px-2 -ml-2"}>Pick a persona</legend>
+      {!compact && <p className="text-sm text-ink-2 mb-3">Same facts, different sheet. Try one.</p>}
+      <div className="flex flex-wrap gap-2">
         {themes.map((t) => {
           const on = t.id === current;
           return (
             <button
               key={t.id}
               type="button"
-              onClick={() => choose(t.id)}
+              onClick={(e) => choose(t.id, e)}
               aria-pressed={on}
-              className={`text-left border-2 px-3 py-2 transition-colors ${
-                on
-                  ? "border-accent bg-accent text-accent-ink"
-                  : "border-rule hover:border-accent hover:text-accent"
+              title={t.note}
+              className={`group inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-sm font-bold transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:scale-95 ${
+                on ? "border-accent bg-accent text-accent-ink" : "border-hair hover:border-accent"
               }`}
             >
-              <span className="block font-bold semi uppercase text-sm tracking-wide">{t.label}</span>
-              {!compact && <span className={`block text-xs ${on ? "" : "text-ink-2"}`}>{t.note}</span>}
+              <span
+                aria-hidden="true"
+                className="relative w-4 h-4 rounded-full overflow-hidden ring-1 ring-black/15 transition-transform duration-500 group-hover:rotate-180"
+                style={{ background: `conic-gradient(${t.swatch[0]} 0 50%, ${t.swatch[1]} 50% 75%, ${t.swatch[2]} 75%)` }}
+              />
+              {t.label}
             </button>
           );
         })}

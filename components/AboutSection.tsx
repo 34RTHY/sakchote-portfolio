@@ -5,11 +5,11 @@ import { skillCategories } from "@/data/skills";
 export default function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
-      <SectionHeading n={1} id="about-h">General description</SectionHeading>
+      <SectionHeading n={1} id="about-h">About</SectionHeading>
       <div className="grid gap-12 md:grid-cols-2">
-        <div className="space-y-4 text-[1.0625rem] leading-relaxed measure">
+        <div className="space-y-4 text-[1.0625rem] leading-relaxed measure reveal">
           <p>
-            I build backend systems, AI pipelines, and production infrastructure.
+            I build <mark className="mark">backend systems, AI pipelines, and production infrastructure</mark>.
             My work includes an AI exam grading platform processing thousands of
             handwritten exams for Chulalongkorn University, a hybrid Kubernetes
             cluster spanning home servers and cloud edge nodes with zero open ports,
@@ -27,12 +27,12 @@ export default function AboutSection() {
             Second-year Electrical Engineering student at Chulalongkorn University,
             specializing in Communication Engineering.
           </p>
-          <div className="pt-4">
+          <div className="pt-6">
             <PersonaSwitch />
           </div>
         </div>
 
-        <table className="spec self-start">
+        <table className="spec self-start reveal">
           <caption>Table 2. Technical specifications.</caption>
           <thead>
             <tr>
@@ -43,8 +43,8 @@ export default function AboutSection() {
           <tbody>
             {skillCategories.map((c) => (
               <tr key={c.name}>
-                <th scope="row" className="text-sm">{c.name}</th>
-                <td className="text-sm leading-relaxed">{c.skills.join(", ")}</td>
+                <th scope="row" className="text-[0.95rem]">{c.name}</th>
+                <td className="text-[0.95rem] leading-relaxed">{c.skills.join(", ")}</td>
               </tr>
             ))}
           </tbody>

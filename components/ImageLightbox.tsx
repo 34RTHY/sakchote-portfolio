@@ -66,7 +66,7 @@ export default function ImageLightbox({ src, alt, children }: ImageLightboxProps
 
         <button
           onClick={close}
-          className="absolute top-4 right-4 z-10 border-2 border-rule bg-paper text-ink px-3 py-1.5 text-sm font-bold uppercase tracking-wide hover:bg-ink hover:text-paper transition-colors"
+          className="absolute top-4 right-4 z-10 btn btn-primary !py-1.5 !px-4 text-sm"
           aria-label="Close enlarged image"
           tabIndex={isOpen ? 0 : -1}
         >
@@ -74,7 +74,7 @@ export default function ImageLightbox({ src, alt, children }: ImageLightboxProps
         </button>
 
         <div
-          className="relative w-full h-full max-w-6xl max-h-[82vh] border-[1.5px] border-rule bg-paper-2"
+          className="relative w-full h-full max-w-6xl max-h-[82vh] rounded-2xl overflow-hidden border border-hair bg-paper-2"
           onClick={(e) => e.stopPropagation()}
         >
           {isOpen && (

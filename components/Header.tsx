@@ -15,25 +15,32 @@ export default function Header() {
 
   return (
     <header id="doc-band" className="sticky top-0 z-50 bg-accent text-accent-ink">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-baseline gap-3 no-underline shrink-0">
-          <span className="cond text-2xl leading-none">{siteConfig.partNumber}</span>
-          <span className="hidden sm:inline md:hidden lg:inline semi text-sm font-semibold">{siteConfig.fullName}</span>
+      <div className="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between gap-4">
+        <Link href="/" className="group flex items-center gap-3 no-underline shrink-0">
+          <span className="stamp text-2xl leading-none transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+            {siteConfig.partNumber}
+          </span>
+          <span className="hidden sm:inline md:hidden lg:inline text-sm font-semibold">{siteConfig.fullName}</span>
         </Link>
 
-        <nav aria-label="Contents" className="hidden md:flex items-center gap-5 text-sm font-semibold">
-          {navSections.map((s, i) => (
+        <nav aria-label="Contents" className="hidden md:flex items-center gap-1 text-sm font-semibold">
+          {navSections.map((s) => (
             <Link
               key={s.id}
               href={`/#${s.id}`}
               aria-current={active === s.id ? "true" : undefined}
-              className={`no-underline hover:underline num ${active === s.id ? "underline decoration-2" : ""}`}
+              className={`no-underline rounded-full px-3 py-1.5 transition-colors ${
+                active === s.id ? "bg-accent-ink text-accent" : "hover:bg-accent-ink/15"
+              }`}
             >
-              {i + 1} {s.label}
+              {s.label}
             </Link>
           ))}
-          <a href={siteConfig.resumePath} className="no-underline border-l border-accent-ink/40 pl-6 hover:underline">
-            Resume (PDF)
+          <a
+            href={siteConfig.resumePath}
+            className="no-underline ml-2 rounded-full border-2 border-accent-ink px-3 py-1 hover:bg-accent-ink hover:text-accent transition-colors inline-flex items-center gap-1.5"
+          >
+            Resume <Arrow dir="down" />
           </a>
         </nav>
 
@@ -43,25 +50,28 @@ export default function Header() {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden font-semibold text-sm uppercase tracking-wide border-2 border-accent-ink px-3 py-1"
+          className="md:hidden font-semibold text-sm rounded-full border-2 border-accent-ink px-4 py-1"
           aria-expanded={menuOpen}
           aria-controls="mobile-contents"
         >
-          {menuOpen ? "Close" : "Contents"}
+          {menuOpen ? "Close" : "Menu"}
         </button>
       </div>
 
+      {/* Reading progress: fills as the page scrolls (browsers with scroll-driven animations) */}
+      <div aria-hidden="true" className="scroll-progress absolute left-0 right-0 bottom-0 h-[3px] bg-pop" />
+
       {menuOpen && (
-        <nav id="mobile-contents" aria-label="Contents" className="md:hidden border-t border-accent-ink/40 px-5 pb-4">
-          <ol className="divide-y divide-accent-ink/30">
+        <nav id="mobile-contents" aria-label="Contents" className="md:hidden border-t border-accent-ink/30 px-5 pb-4">
+          <ol>
             {navSections.map((s, i) => (
-              <li key={s.id}>
+              <li key={s.id} className="rise" style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
                 <Link
                   href={`/#${s.id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex gap-3 py-3 font-semibold no-underline num"
+                  className="flex gap-3 py-3 font-semibold no-underline num border-b border-accent-ink/20"
                 >
-                  <span className="w-5">{i + 1}</span>
+                  <span className="w-5 opacity-70">{i + 1}</span>
                   {s.label}
                 </Link>
               </li>

@@ -16,7 +16,7 @@ export default function ExperienceSection() {
           <SectionHeading n={2} id="experience-h">Experience</SectionHeading>
           <ol className="space-y-0">
             {experience.map((job, i) => (
-              <li key={job.slug} className={`grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr] py-8 ${i ? "border-t border-rule" : ""}`}>
+              <li key={job.slug} className={`reveal grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr] py-9 ${i ? "border-t border-hair" : ""}`}>
                 <div>
                   <p className="num text-sm font-semibold text-accent">{job.period}</p>
                   <p className="cond text-4xl md:text-5xl mt-1">{orgName(job.company).short}</p>
@@ -32,10 +32,10 @@ export default function ExperienceSection() {
                     </Link>
                   </h3>
                   <p className="mt-3 leading-relaxed">{firstText(job.content)}</p>
-                  <p className="mt-3 text-sm text-ink-2">
+                  <p className="mt-3 text-[0.95rem] text-ink-2">
                     <span className="font-semibold text-ink">Technologies:</span> {job.technologies.join(", ")}
                   </p>
-                  <Link href={`/experience/${job.slug}`} className="inline-block mt-4 font-semibold text-accent">
+                  <Link href={`/experience/${job.slug}`} className="more mt-4">
                     Read the case study <Arrow dir="right" />
                   </Link>
                 </article>
@@ -48,7 +48,7 @@ export default function ExperienceSection() {
       <section id="education" aria-labelledby="education-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
         <SectionHeading n={3} id="education-h">Education</SectionHeading>
         {education.map((e) => (
-          <div key={e.slug} className="grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr]">
+          <div key={e.slug} className="reveal grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr]">
             <div>
               <p className="num text-sm font-semibold text-accent">{e.period}</p>
               <p className="cond text-[clamp(1.75rem,2.4vw,2rem)] mt-1">{e.school}</p>

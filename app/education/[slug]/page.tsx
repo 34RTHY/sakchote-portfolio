@@ -96,7 +96,7 @@ export default async function EducationPage({ params }: Props) {
 
         {entry.highlights.length > 0 && (
           <aside aria-labelledby="highlights-h" className="lg:sticky lg:top-20 self-start">
-            <h2 id="highlights-h" className="sheet-h3 semi font-bold text-lg uppercase tracking-wide">
+            <h2 id="highlights-h" className="sheet-h3 cond text-2xl">
               Highlights
             </h2>
             <ol className="list-decimal marker:text-accent marker:font-bold pl-6 space-y-2.5 leading-snug">

@@ -82,7 +82,7 @@ export default function ContentRenderer({ content, figureStart = 1, tableStart =
           return (
             <div key={i}>
               {block.title && (
-                <h3 className="semi font-bold text-lg uppercase tracking-wide border-b border-rule pb-1 mb-4">
+                <h3 className="cond text-2xl border-b-2 border-rule pb-1 mb-4">
                   {block.title}
                 </h3>
               )}

@@ -11,7 +11,7 @@ export default function AwardsSection() {
       <SectionHeading n={5} id="awards-h">Awards</SectionHeading>
 
       {awards.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto reveal">
           <table className="spec min-w-[40rem]">
             <caption>Table 3. Awards and recognition. Select a row for details.</caption>
             <thead>
@@ -24,7 +24,7 @@ export default function AwardsSection() {
             <tbody>
               {awards.map((a) => (
                 <tr key={a.slug} className="go">
-                  <td className="num text-sm whitespace-nowrap">{a.date}</td>
+                  <td className="num text-sm text-ink-2 whitespace-nowrap">{a.date}</td>
                   <td>
                     <Link href={`/awards/${a.slug}`} className="font-semibold block">
                       {a.title}
