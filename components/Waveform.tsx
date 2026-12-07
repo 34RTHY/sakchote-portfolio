@@ -18,8 +18,8 @@ function trace(freq: number, amp: number, phase: number): string {
 }
 
 /**
- * The hero's signal trace. It runs on its own; move the pointer across the hero to change it:
- * left to right sets the frequency, top to bottom the amplitude.
+ * The hero's signal trace. It plays on load and settles still after a few idle seconds; moving the
+ * pointer across the hero wakes it: left to right sets the frequency, top to bottom the amplitude.
  */
 export default function Waveform() {
   const pathRef = useRef<SVGPathElement>(null);
@@ -37,29 +37,49 @@ export default function Waveform() {
     let phase = 0;
     let raf = 0;
     let frame = 0;
+    let speed = 0.05;
+    // Motion settles a few seconds after the last pointer activity, so nothing moves beside text being read.
+    let lastActive = performance.now();
 
     const loop = () => {
       cur.f += (target.f - cur.f) * 0.07;
       cur.a += (target.a - cur.a) * 0.07;
-      phase -= 0.05;
+      const idle = performance.now() - lastActive > 4000;
+      speed += ((idle ? 0 : 0.05) - speed) * 0.04;
+      phase -= speed;
       pathRef.current?.setAttribute("d", trace(cur.f, cur.a, phase));
       if (++frame % 8 === 0) setReadout({ f: cur.f, a: cur.a });
+      // Fully settled: stop the loop until the pointer wakes it.
+      if (idle && speed < 0.0008 && Math.abs(target.f - cur.f) < 0.01 && Math.abs(target.a - cur.a) < 0.005) {
+        speed = 0;
+        setReadout({ f: target.f, a: target.a });
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(loop);
     };
+    const wake = () => {
+      lastActive = performance.now();
+      if (!raf && visible) raf = requestAnimationFrame(loop);
+    };
+    let visible = false;
 
     const onMove = (e: PointerEvent) => {
+      wake();
       const r = area.getBoundingClientRect();
       target.f = 0.8 + ((e.clientX - r.left) / r.width) * 4.2;
       target.a = 0.95 - ((e.clientY - r.top) / r.height) * 0.8;
     };
     const onLeave = () => {
+      wake();
       target.f = 2;
       target.a = 0.45;
     };
 
     const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
       cancelAnimationFrame(raf);
-      if (entry.isIntersecting) raf = requestAnimationFrame(loop);
+      raf = visible ? requestAnimationFrame(loop) : 0;
     });
     io.observe(box);
     area.addEventListener("pointermove", onMove);

@@ -14,6 +14,7 @@
   --accent-soft: #fdecee;
   --pop: #ffd84d;
   --pop-ink: #141414;
+  --field-line: #8a8a85;
   --shadow: 20 20 20;
   color-scheme: light;
 }
@@ -30,6 +31,7 @@
   --accent-soft: #34191d;
   --pop: #ffd84d;
   --pop-ink: #111315;
+  --field-line: #6b7077;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
@@ -46,6 +48,7 @@
   --accent-soft: #1d4fa8;
   --pop: #ff8a7a;
   --pop-ink: #0f3a8c;
+  --field-line: #8fa9dc;
   --shadow: 4 18 52;
   color-scheme: dark;
 }
@@ -347,44 +350,6 @@ a {
   text-decoration: underline;
 }
 
-/* Status pill with a live dot */
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  border-radius: 999px;
-  padding: 0.3rem 0.85rem 0.3rem 0.7rem;
-  background: var(--accent-soft);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.status .dot {
-  position: relative;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 999px;
-  background: #19a35b;
-}
-
-.status .dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
 /* Highlighter: a marker swipe behind a phrase */
 .mark {
   background-image: linear-gradient(var(--pop), var(--pop));
@@ -395,12 +360,19 @@ a {
   padding: 0 0.08em;
 }
 
+[data-theme="night-shift"] .mark,
+[data-theme="blueprint"] .mark {
+  background-size: 100% 100%;
+  color: var(--pop-ink);
+  border-radius: 0.15em;
+}
+
 /* ── Fields ── */
 .field {
   width: 100%;
   background: var(--paper);
   color: var(--ink);
-  border: 1.5px solid var(--hair);
+  border: 1.5px solid var(--field-line);
   border-radius: 12px;
   padding: 0.7rem 0.85rem;
   font: inherit;
@@ -412,7 +384,7 @@ a {
 }
 
 .field:hover {
-  border-color: var(--ink-2);
+  border-color: var(--ink);
 }
 
 .field:focus {
@@ -435,7 +407,7 @@ a {
 
 a.plate:hover,
 .lift:hover .plate {
-  transform: translateY(-4px) rotate(-0.4deg);
+  transform: translateY(-4px);
   box-shadow: 0 18px 40px -18px rgb(var(--shadow) / 0.45);
 }
 

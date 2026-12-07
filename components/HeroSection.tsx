@@ -14,7 +14,7 @@ function DroppedName({ text }: { text: string }) {
       {text.split(" ").map((word, w) => (
         <Fragment key={w}>
           {w > 0 && " "}
-          <span className="inline-block whitespace-nowrap">
+          <span aria-hidden="true" className="inline-block whitespace-nowrap">
             {[...word].map((ch) => (
               <span key={i} style={{ "--i": i++ } as React.CSSProperties}>
                 {ch}
@@ -30,21 +30,19 @@ function DroppedName({ text }: { text: string }) {
 export default function HeroSection() {
   return (
     <section aria-labelledby="doc-title" className="max-w-6xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-6 md:pb-10">
-      <p className="status rise" style={{ "--d": "0ms" } as React.CSSProperties}>
-        <span className="dot" aria-hidden="true" />
-        {siteConfig.availability}
-      </p>
-      <h1 id="doc-title" className="cond drop text-[clamp(3rem,9vw,5.75rem)] mt-5">
+      <h1 id="doc-title" aria-label={siteConfig.fullName} className="cond drop text-[clamp(3rem,9vw,5.75rem)]">
         <DroppedName text={siteConfig.fullName} />
       </h1>
       <Waveform />
-      <p className="text-xl md:text-2xl font-semibold mt-5 max-w-3xl leading-snug rise" style={{ "--d": "500ms" } as React.CSSProperties}>
+      <p className="text-xl md:text-2xl font-semibold mt-5 max-w-3xl leading-snug rise" style={{ "--d": "150ms" } as React.CSSProperties}>
         {siteConfig.summary}
       </p>
-      <p className="text-ink-2 mt-1 rise" style={{ "--d": "560ms" } as React.CSSProperties}>{siteConfig.location}</p>
+      <p className="text-ink-2 mt-1 rise" style={{ "--d": "200ms" } as React.CSSProperties}>
+        {siteConfig.location} · <span className="text-ink font-semibold">{siteConfig.availability}</span>
+      </p>
 
       <div className="grid gap-10 md:grid-cols-[5fr_7fr] mt-10 md:mt-12">
-        <div className="rise" style={{ "--d": "650ms" } as React.CSSProperties}>
+        <div className="rise" style={{ "--d": "250ms" } as React.CSSProperties}>
           <h2 className="label mb-3">At a glance</h2>
           <ul className="space-y-3 text-[1.0625rem] leading-snug">
             {siteConfig.features.map((f) => (
@@ -64,7 +62,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="rise" style={{ "--d": "750ms" } as React.CSSProperties}>
+        <div className="rise" style={{ "--d": "300ms" } as React.CSSProperties}>
           <table className="spec">
             <caption>Table 1. Revision history: each role is one revision of this datasheet. Select a row for the story.</caption>
             <thead>
