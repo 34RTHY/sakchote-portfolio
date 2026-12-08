@@ -350,23 +350,6 @@ a {
   text-decoration: underline;
 }
 
-/* Highlighter: a marker swipe behind a phrase */
-.mark {
-  background-image: linear-gradient(var(--pop), var(--pop));
-  background-repeat: no-repeat;
-  background-size: 100% 0.42em;
-  background-position: 0 88%;
-  color: inherit;
-  padding: 0 0.08em;
-}
-
-[data-theme="night-shift"] .mark,
-[data-theme="blueprint"] .mark {
-  background-size: 100% 100%;
-  color: var(--pop-ink);
-  border-radius: 0.15em;
-}
-
 /* ── Fields ── */
 .field {
   width: 100%;

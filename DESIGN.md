@@ -173,7 +173,7 @@ Every colour is a CSS variable, and the whole document re-skins in place through
 
 **Key Characteristics:**
 - One manufacturer colour per persona, used for the band, number chips, links, actions and the signal trace.
-- One highlighter colour per persona, used for the reading-progress bar, text selection and a single marker swipe.
+- One highlighter colour per persona, used only for the reading-progress bar and text selection.
 - Numbered everything: sections 1 to n, and "Table n." and "Figure n." captions counted per page.
 - Open tables with hairline rows and a strong rule under the head; no cell boxes.
 - Soft geometry (pills, 16px plates) on a strict document grid.
@@ -181,7 +181,7 @@ Every colour is a CSS variable, and the whole document re-skins in place through
 
 ## Colors
 
-A white sheet, near-black ink and one saturated manufacturer colour, with a highlighter yellow for marking; each persona swaps the values but keeps the roles.
+A white sheet, near-black ink and one saturated manufacturer colour, with a highlighter yellow for the reading-progress bar and selection; each persona swaps the values but keeps the roles.
 
 The roles map to CSS variables in `app/globals.css`: `--paper`, `--paper-2`, `--ink`, `--ink-2`, `--rule`, `--hair`, `--accent`, `--accent-ink`, `--accent-soft`, `--pop`, `--pop-ink`, `--field-line`, plus `--shadow` (an RGB triplet used only inside hover shadows). Components only ever read the variables, never a persona's hex.
 
@@ -190,7 +190,7 @@ The roles map to CSS variables in `app/globals.css`: `--paper`, `--paper-2`, `--
 - **Night Coral** (Night shift `--accent`) and **Blueprint Yellow** (Blueprint `--accent`) fill the same role in the other personas, each with its own ink.
 
 ### Secondary
-- **Highlighter Yellow** (Datasheet and Night shift `--pop`): the reading-progress bar under the band, `::selection`, and the one marker swipe behind a phrase in About. **Blueprint Salmon** takes this role on Blueprint, where yellow is already the accent.
+- **Highlighter Yellow** (Datasheet and Night shift `--pop`): the reading-progress bar under the band, `::selection`. **Blueprint Salmon** takes this role on Blueprint, where yellow is already the accent.
 
 ### Tertiary
 - **Crimson Blush** (Datasheet `--accent-soft`; Night Blush and Blueprint Wash in the others): the quiet tint behind hovered linking table rows and the 4px field focus halo.
@@ -206,7 +206,7 @@ The roles map to CSS variables in `app/globals.css`: `--paper`, `--paper-2`, `--
 ### Named Rules
 **The One Manufacturer Colour Rule.** Each persona has exactly one accent and it does all the signalling: band, chips, actions, trace. Nothing else is saturated except the highlighter.
 
-**The One Swipe Rule.** The highlighter marks one phrase per page plus the progress bar and selection. More swipes and it stops meaning anything. On the light persona it is a low swipe 0.42em tall behind the baseline; on the dark personas it fills the full line height behind pop-ink text so the phrase stays legible.
+**The No Swipe Rule.** The highlighter colours only the reading-progress bar and text selection. No phrase in running text gets a marker swipe; emphasis comes from ink weight and the darker lead paragraph. The user removed the one swipe in About on 2026-12-09 as out of place.
 
 **The Variables Only Rule.** No component carries a hex colour. Add a persona by adding an entry to `data/themes.ts` (id, label, one-line note, and a paper/ink/accent swatch) and a matching `[data-theme="<id>"]` block in `app/globals.css` that sets every role variable, `color-scheme`, and `--shadow`. The pre-paint script in `app/layout.tsx` and the switch pick it up from the themes list.
 
@@ -258,7 +258,7 @@ Flat at rest. Depth is conveyed by rules (3px section and title rules, 2px table
 
 ## Shapes
 
-Soft geometry on a strict sheet. Four radii and nothing between them: fully round pills (999px) for buttons, chips, band links, list bullets and the section number chips; 16px for figure plates, cards, the persona panel, detail-nav cells and the lightbox frame; 12px for text fields; 6px on the focus outline. The one small exception is the full-height marker on dark personas, eased at 0.15em. Borders are 1px hairlines on plates, cards and fields (1.5px on fields), 2px on pill buttons and persona chips. Rules are straight, square-ended bars: 3px under section and page titles and atop the footer, 2px under table heads and h3s.
+Soft geometry on a strict sheet. Four radii and nothing between them: fully round pills (999px) for buttons, chips, band links, list bullets and the section number chips; 16px for figure plates, cards, the persona panel, detail-nav cells and the lightbox frame; 12px for text fields; 6px on the focus outline. Borders are 1px hairlines on plates, cards and fields (1.5px on fields), 2px on pill buttons and persona chips. Rules are straight, square-ended bars: 3px under section and page titles and atop the footer, 2px under table heads and h3s.
 
 Drawn arrows (`components/Arrow.tsx`) are 24px-grid SVG strokes at weight 2 with square caps, sized to 1em of the surrounding text, in four directions: right, left, down, out.
 
