@@ -16,7 +16,8 @@ export default function AboutSection() {
             and a C2C marketplace with custom escrow payments built in Go.
           </p>
           <p className="text-ink-2">
-            In 2026 I interned at Omise and then Agoda. Before that I co-authored a
+            I am a fullstack engineering intern at Agoda, after an internship at Omise
+            earlier in 2026. Before that I co-authored a
             peer-reviewed paper presented at IEEE TALE 2025 in Macao, placed in the top 10
             nationally at Thailand Cyber Top Talent 2025, and placed in several hackathons.
           </p>

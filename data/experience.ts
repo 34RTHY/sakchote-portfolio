@@ -18,7 +18,7 @@ export const experience: ExperienceEntry[] = [
     slug: "agoda-fullstack-intern",
     role: "Fullstack Software Engineer Intern",
     company: "Agoda",
-    period: "Sep 2026 to Dec 2026",
+    period: "Sep 2026 to present",
     content: [
       { type: "text", value: "Built bulk delete, metadata lookup and job monitoring for an internal media back-office tool that Content Operations staff use to manage property images, working across a Kotlin/Ktor backend and a React/TypeScript front end on the Content Enrichment and Media team." },
       { type: "heading", value: "A Postgres-backed batch queue" },
