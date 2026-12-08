@@ -9,7 +9,7 @@ export default function AboutSection() {
       <div className="grid gap-12 md:grid-cols-2">
         <div className="space-y-4 text-[1.0625rem] leading-relaxed measure reveal">
           <p>
-            I build backend systems, AI pipelines, and production infrastructure.
+            I build <strong className="ink-line">backend systems, AI pipelines, and production infrastructure</strong>.
             My work includes an AI exam grading platform processing thousands of
             handwritten exams for Chulalongkorn University, a hybrid Kubernetes
             cluster spanning home servers and cloud edge nodes with zero open ports,

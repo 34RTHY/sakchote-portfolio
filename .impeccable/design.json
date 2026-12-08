@@ -806,8 +806,8 @@
         "section": "colors"
       },
       {
-        "name": "The No Swipe Rule",
-        "body": "The highlighter colours only the reading-progress bar and text selection. No phrase in running text gets a marker swipe; emphasis comes from ink weight and the darker lead paragraph. The user removed the one swipe in About on 2026-12-09 as out of place.",
+        "name": "The Quiet Emphasis Rule",
+        "body": "The highlighter colours only the reading-progress bar and text selection; no phrase in running text gets a marker swipe (the user removed one in About on 2026-12-09 as out of place). To emphasise a phrase, use `.ink-line`: 650 weight in ink with a 2px underline in the accent at 45% strength that draws in once as it scrolls into view, and is simply present without scroll-driven animation or under reduced motion. One phrase per page.",
         "section": "colors"
       },
       {

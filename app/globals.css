@@ -350,6 +350,35 @@ a {
   text-decoration: underline;
 }
 
+/* Quiet emphasis: semibold with a thin accent underline that draws in once as it scrolls into view */
+.ink-line {
+  font-weight: 650;
+  color: var(--ink);
+  /* A softened accent, so the phrase reads as emphasis rather than a link */
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--accent) 45%, transparent),
+    color-mix(in srgb, var(--accent) 45%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  padding-bottom: 2px;
+}
+
+@supports (animation-timeline: view()) {
+  .ink-line {
+    animation: ink-line linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 40%;
+  }
+}
+
+@keyframes ink-line {
+  from {
+    background-size: 0% 2px;
+  }
+}
+
 /* ── Fields ── */
 .field {
   width: 100%;
