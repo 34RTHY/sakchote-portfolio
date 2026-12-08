@@ -6,6 +6,7 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { siteConfig, navSections } from "@/data/config";
 import { experience } from "@/data/experience";
 import Arrow from "@/components/Arrow";
+import NightClock from "@/components/NightClock";
 
 const revision = String.fromCharCode(64 + experience.length);
 
@@ -44,7 +45,8 @@ export default function Header() {
           </a>
         </nav>
 
-        <span className="hidden xl:inline num text-xs font-semibold opacity-90 shrink-0">
+        <NightClock />
+        <span className="rev-mark hidden xl:inline num text-xs font-semibold opacity-90 shrink-0">
           Rev. {revision} · {siteConfig.revisionDate}
         </span>
 

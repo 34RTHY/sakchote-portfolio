@@ -6,6 +6,7 @@ import { orgName } from "@/lib/org";
 import Arrow from "@/components/Arrow";
 import Waveform from "@/components/Waveform";
 import StatHud from "@/components/StatHud";
+import Seal from "@/components/Seal";
 import Ticker from "@/components/Ticker";
 
 /** The name, set letter by letter so each one can drop into place. Reads as plain text to crawlers. */
@@ -45,21 +46,8 @@ export default function HeroSection() {
           >
             <DroppedName text={siteConfig.fullName} />
           </h1>
-          <div aria-hidden="true" className="hidden md:block shrink-0 rise pt-2" style={{ "--d": "500ms" } as React.CSSProperties}>
-            <div className="seal">
-            <span className="only-datasheet stamp text-[0.7rem] leading-tight">
-              Rev
-              <span className="block text-4xl">{revision(0)}</span>
-            </span>
-            <span className="only-night-shift stamp text-[0.62rem] leading-tight">
-              <span className="moon" />
-              On call
-            </span>
-            <span className="only-blueprint stamp text-[0.62rem] leading-tight">
-              Scale
-              <span className="block text-3xl">1:1</span>
-            </span>
-            </div>
+          <div className="relative hidden md:block shrink-0 rise pt-2" style={{ "--d": "500ms" } as React.CSSProperties}>
+            <Seal revision={revision(0)} />
           </div>
         </div>
 
