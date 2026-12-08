@@ -16,12 +16,14 @@ export default function AboutSection() {
             and a C2C marketplace with custom escrow payments built in Go.
           </p>
           <p className="text-ink-2">
-            I co-authored a peer-reviewed paper presented at IEEE TALE 2025 in Macau,
-            placed top 10 nationally in Thailand Cyber Top Talent 2025, and have
-            won multiple hackathon awards. I gravitate toward problems that demand
-            reliability at scale: async job pipelines with retry logic, vector
-            similarity search for few-shot learning, and infrastructure-as-code
-            across Terraform, Ansible, and GitOps.
+            In 2026 I interned at Omise and then Agoda. Before that I co-authored a
+            peer-reviewed paper presented at IEEE TALE 2025 in Macao, placed in the top 10
+            nationally at Thailand Cyber Top Talent 2025, and placed in several hackathons.
+          </p>
+          <p className="text-ink-2">
+            Most of my work is backend: job queues that survive retries and pod restarts,
+            vector search for few-shot grading, and infrastructure managed with Terraform,
+            Ansible and GitOps.
           </p>
           <p className="text-ink-2">
             Second-year Electrical Engineering student at Chulalongkorn University,
