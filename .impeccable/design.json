@@ -793,7 +793,7 @@
     "overview": "The site documents a person the way an engineer documents a part worth specifying: a part number in a crimson document band, a revision history, numbered sections, captioned tables and figures. It is a printed spec sheet that has come alive. The facts sit in open, hairline-ruled tables rather than in slogans, and the play lives in motion and in small touches of colour: the name drops in letter by letter, a live oscilloscope trace runs under it and answers the pointer, section rules draw themselves and number chips pop as they scroll in.\n\nThe geometry is soft and modern against the strict document structure: pill buttons and chips, 16px plates and cards, 12px fields. One family, Archivo, does every job by moving along its width axis: a heavy, wide, mixed-case display for headings, condensed capitals only for printed marks, and a normal-width reading face at 17px with generous leading. Density is relaxed; whitespace and the 3px rules do the separating, not boxes or tinted bands.\n\nEvery colour is a CSS variable, and the whole document re-skins in place through three persona themes (Datasheet, Night shift, Blueprint). The structure, type and motion never change between personas; only the variable values do.",
     "keyCharacteristics": [
       "One manufacturer colour per persona, used for the band, number chips, links, actions and the signal trace.",
-      "One highlighter colour per persona, used for the reading-progress bar, text selection and a single marker swipe.",
+      "One highlighter colour per persona, used only for the reading-progress bar and text selection.",
       "Numbered everything: sections 1 to n, and \"Table n.\" and \"Figure n.\" captions counted per page.",
       "Open tables with hairline rows and a strong rule under the head; no cell boxes.",
       "Soft geometry (pills, 16px plates) on a strict document grid.",
@@ -806,8 +806,8 @@
         "section": "colors"
       },
       {
-        "name": "The One Swipe Rule",
-        "body": "The highlighter marks one phrase per page plus the progress bar and selection. More swipes and it stops meaning anything. On the light persona it is a low swipe 0.42em tall behind the baseline; on the dark personas it fills the full line height behind pop-ink text so the phrase stays legible.",
+        "name": "The No Swipe Rule",
+        "body": "The highlighter colours only the reading-progress bar and text selection. No phrase in running text gets a marker swipe; emphasis comes from ink weight and the darker lead paragraph. The user removed the one swipe in About on 2026-12-09 as out of place.",
         "section": "colors"
       },
       {
