@@ -3,7 +3,7 @@ export const siteConfig = {
   fullName: "Sakchote Khemmarach",
   title: "Software Engineering Intern",
   tagline:
-    "Building production systems — from AI pipelines grading thousands of exams to hybrid Kubernetes clusters with zero open ports.",
+    "Building production systems, from AI pipelines grading thousands of exams to hybrid Kubernetes clusters with zero open ports.",
   location: "Based in Thailand",
   keywords: "Go / TypeScript / React / K8s",
   resumePath: "/resume.pdf",

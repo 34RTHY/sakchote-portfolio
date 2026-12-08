@@ -42,7 +42,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
               type="button"
               onClick={() => setActiveCategory(cat)}
               aria-pressed={isActive}
-              className={`rounded-full border-2 px-4 py-1.5 text-sm font-bold transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-95 ${
+              className={` border-2 px-4 py-1.5 text-sm font-bold transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-95 ${
                 isActive
                   ? "bg-accent text-accent-ink border-accent"
                   : "border-rule hover:text-accent hover:border-accent"

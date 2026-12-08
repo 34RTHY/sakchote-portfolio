@@ -14,10 +14,10 @@ export default function Header() {
   const active = useActiveSection();
 
   return (
-    <header id="doc-band" className="sticky top-0 z-50 bg-accent text-accent-ink">
+    <header id="doc-band" className="flip sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between gap-4">
         <Link href="/" className="group flex items-center gap-3 no-underline shrink-0">
-          <span className="stamp text-2xl leading-none transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+          <span className="stamp slab slab-accent text-lg leading-none !py-1.5 !px-2.5 transition-transform duration-300 group-hover:scale-105">
             {siteConfig.partNumber}
           </span>
           <span className="hidden sm:inline md:hidden lg:inline text-sm font-semibold">{siteConfig.fullName}</span>
@@ -29,8 +29,8 @@ export default function Header() {
               key={s.id}
               href={`/#${s.id}`}
               aria-current={active === s.id ? "true" : undefined}
-              className={`no-underline rounded-full px-3 py-1.5 transition-colors ${
-                active === s.id ? "bg-accent-ink text-accent" : "hover:bg-accent-ink/15"
+              className={`no-underline -skew-x-[7deg] px-3 py-1.5 semi uppercase tracking-wider transition-colors ${
+                active === s.id ? "bg-accent text-accent-ink" : "hover:bg-ink/15"
               }`}
             >
               {s.label}
@@ -38,7 +38,7 @@ export default function Header() {
           ))}
           <a
             href={siteConfig.resumePath}
-            className="no-underline ml-2 rounded-full border-2 border-accent-ink px-3 py-1 hover:bg-accent-ink hover:text-accent transition-colors inline-flex items-center gap-1.5"
+            className="no-underline ml-2 -skew-x-[7deg] border-2 border-accent text-accent px-3 py-1 hover:bg-accent hover:text-accent-ink transition-colors inline-flex items-center gap-1.5"
           >
             Resume <Arrow dir="down" />
           </a>
@@ -50,7 +50,7 @@ export default function Header() {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden font-semibold text-sm rounded-full border-2 border-accent-ink px-4 py-1"
+          className="md:hidden font-semibold text-sm -skew-x-[7deg] border-2 border-accent text-accent px-4 py-1"
           aria-expanded={menuOpen}
           aria-controls="mobile-contents"
         >
@@ -62,14 +62,14 @@ export default function Header() {
       <div aria-hidden="true" className="scroll-progress absolute left-0 right-0 bottom-0 h-[3px] bg-pop" />
 
       {menuOpen && (
-        <nav id="mobile-contents" aria-label="Contents" className="md:hidden border-t border-accent-ink/30 px-5 pb-4">
+        <nav id="mobile-contents" aria-label="Contents" className="md:hidden border-t border-ink/30 px-5 pb-4">
           <ol>
             {navSections.map((s, i) => (
               <li key={s.id} className="rise" style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
                 <Link
                   href={`/#${s.id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex gap-3 py-3 font-semibold no-underline num border-b border-accent-ink/20"
+                  className="flex gap-3 py-3 font-semibold no-underline num border-b border-ink/20"
                 >
                   <span className="w-5 opacity-70">{i + 1}</span>
                   {s.label}

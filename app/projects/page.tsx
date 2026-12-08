@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/config";
 import Arrow from "@/components/Arrow";
 
 export const metadata = {
-  title: `Projects — ${siteConfig.fullName}`,
+  title: `Projects | ${siteConfig.fullName}`,
   description: "All projects by Sakchote Khemmarach.",
 };
 

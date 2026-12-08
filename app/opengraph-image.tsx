@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/config";
 import { experience } from "@/data/experience";
 
-export const alt = `${siteConfig.fullName} — Datasheet ${siteConfig.partNumber}`;
+export const alt = `${siteConfig.fullName}, datasheet ${siteConfig.partNumber}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -20,7 +20,7 @@ export async function generateMetadata({
   const entry = education.find((e) => e.slug === slug);
   if (!entry) return {};
   return {
-    title: `${entry.degree} at ${entry.school} — ${siteConfig.name}`,
+    title: `${entry.degree} at ${entry.school} | ${siteConfig.name}`,
     description: entry.content.find((b) => b.type === "text")?.value,
   };
 }

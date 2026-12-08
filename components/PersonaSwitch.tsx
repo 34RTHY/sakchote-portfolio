@@ -43,13 +43,13 @@ export default function PersonaSwitch({ compact = false }: { compact?: boolean }
               onClick={(e) => choose(t.id, e)}
               aria-pressed={on}
               title={t.note}
-              className={`group inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-sm font-bold transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:scale-95 ${
+              className={`group inline-flex items-center gap-2 border-2 px-3 py-1.5 text-sm font-bold transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:scale-95 ${
                 on ? "border-accent bg-accent text-accent-ink" : "border-hair hover:border-accent"
               }`}
             >
               <span
                 aria-hidden="true"
-                className="relative w-4 h-4 rounded-full overflow-hidden ring-1 ring-black/15 transition-transform duration-500 group-hover:rotate-180"
+                className="relative w-4 h-4 overflow-hidden ring-1 ring-black/15 transition-transform duration-500 group-hover:rotate-180"
                 style={{ background: `conic-gradient(${t.swatch[0]} 0 50%, ${t.swatch[1]} 50% 75%, ${t.swatch[2]} 75%)` }}
               />
               {t.label}

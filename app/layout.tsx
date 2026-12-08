@@ -16,7 +16,7 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: `${siteConfig.fullName} — ${siteConfig.title}`,
+  title: `${siteConfig.fullName} | ${siteConfig.title}`,
   description: siteConfig.summary,
   icons: { icon: "/favicon.svg" },
   alternates: {

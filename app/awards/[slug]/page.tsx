@@ -20,7 +20,7 @@ export async function generateMetadata({
   const award = awards.find((a) => a.slug === slug);
   if (!award) return {};
   return {
-    title: `${award.title} — ${siteConfig.name}`,
+    title: `${award.title} | ${siteConfig.name}`,
     description: award.detail,
   };
 }

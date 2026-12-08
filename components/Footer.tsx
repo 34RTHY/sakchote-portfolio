@@ -5,7 +5,7 @@ import PersonaSwitch from "@/components/PersonaSwitch";
 
 export default function Footer() {
   return (
-    <footer className="border-t-[3px] border-rule mt-8">
+    <footer className="flip border-t border-hair">
       <div className="max-w-6xl mx-auto px-5 md:px-8 py-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end text-sm">
         <div className="space-y-2">
           <p className="font-semibold">

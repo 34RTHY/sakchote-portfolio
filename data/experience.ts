@@ -18,7 +18,7 @@ export const experience: ExperienceEntry[] = [
     slug: "agoda-fullstack-intern",
     role: "Fullstack Software Engineer Intern",
     company: "Agoda",
-    period: "Sep 2026 — Dec 2026",
+    period: "Sep 2026 to Dec 2026",
     content: [
       { type: "text", value: "Built bulk delete, metadata lookup and job monitoring for an internal media back-office tool that Content Operations staff use to manage property images, working across a Kotlin/Ktor backend and a React/TypeScript front end on the Content Enrichment and Media team." },
       { type: "heading", value: "A Postgres-backed batch queue" },
@@ -59,7 +59,7 @@ export const experience: ExperienceEntry[] = [
     slug: "omise-fullstack-ai-intern",
     role: "Fullstack Engineer Intern (AI Project)",
     company: "Omise",
-    period: "Apr 2026 — Aug 2026",
+    period: "Apr 2026 to Aug 2026",
     content: [
       { type: "text", value: "Worked on the AI/Platform team behind an internal LLM agent platform, where teams configure an agent (a system prompt, tools and a model) and call a shared invocation endpoint instead of building their own LLM stack. I owned the evaluation module and worked across the FastAPI backend and the React front end." },
       { type: "heading", value: "Evaluation for agents" },
@@ -96,7 +96,7 @@ export const experience: ExperienceEntry[] = [
     slug: "ezzay-platform",
     role: "Backend Developer (Lead)",
     company: "Chulalongkorn University Language Institute (CULI)",
-    period: "Aug 2024 — Present",
+    period: "Aug 2024 to present",
     content: [
       { type: "text", value: "Architected and deployed the backend infrastructure for an AI-powered exam grading platform at Chulalongkorn University Language Institute (CULI), reducing manual evaluation time by 50%." },
       { type: "text", value: "Presented system architecture and research findings at the IEEE TALE 2025 conference in Macau. Also demonstrated the platform at the \"AI for Smart Admincourt\" roadshow at the Administrative Court of Thailand." },

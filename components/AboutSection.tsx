@@ -19,7 +19,7 @@ export default function AboutSection() {
             I co-authored a peer-reviewed paper presented at IEEE TALE 2025 in Macau,
             placed top 10 nationally in Thailand Cyber Top Talent 2025, and have
             won multiple hackathon awards. I gravitate toward problems that demand
-            reliability at scale — async job pipelines with retry logic, vector
+            reliability at scale: async job pipelines with retry logic, vector
             similarity search for few-shot learning, and infrastructure-as-code
             across Terraform, Ansible, and GitOps.
           </p>

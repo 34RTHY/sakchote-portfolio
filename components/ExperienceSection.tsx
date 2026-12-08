@@ -51,7 +51,7 @@ export default function ExperienceSection() {
           <div key={e.slug} className="reveal grid gap-4 md:gap-10 md:grid-cols-[14rem_1fr]">
             <div>
               <p className="num text-sm font-semibold text-accent">{e.period}</p>
-              <p className="cond text-[clamp(1.75rem,2.4vw,2rem)] mt-1">{e.school}</p>
+              <p className="cond text-[clamp(1.2rem,1.75vw,1.45rem)] mt-1">{e.school}</p>
             </div>
             <div className="measure">
               <h3 className="semi text-xl md:text-2xl font-bold leading-tight">
