@@ -741,6 +741,84 @@ a.plate:hover,
   transform: rotateY(360deg) scale(1.12);
 }
 
+/* ── Persona easter eggs: elements that exist in only one persona ── */
+.only-datasheet,
+.only-night-shift,
+.only-blueprint {
+  display: none;
+}
+
+[data-theme="datasheet"] .only-datasheet,
+[data-theme="night-shift"] .only-night-shift,
+[data-theme="blueprint"] .only-blueprint {
+  display: block;
+}
+
+[data-theme="datasheet"] span.only-datasheet,
+[data-theme="night-shift"] span.only-night-shift,
+[data-theme="blueprint"] span.only-blueprint {
+  display: inline;
+}
+
+[data-theme="night-shift"] .only-night-shift.only-flex,
+[data-theme="blueprint"] .only-blueprint.only-flex {
+  display: inline-flex;
+}
+
+.seal span.only-datasheet,
+.seal span.only-night-shift,
+.seal span.only-blueprint {
+  display: none;
+}
+
+[data-theme="datasheet"] .seal span.only-datasheet,
+[data-theme="night-shift"] .seal span.only-night-shift,
+[data-theme="blueprint"] .seal span.only-blueprint {
+  display: block;
+}
+
+/* Night shift: a crescent moon in the seal */
+.moon {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0 auto 0.3rem;
+  border-radius: 50%;
+  box-shadow: inset -0.55rem 0.1rem 0 0 var(--accent-ink);
+  transform: rotate(-20deg);
+}
+
+/* Blueprint: a drafting dimension line under the name, and a crosshair cursor */
+.dim {
+  position: relative;
+  margin-top: 1.1rem;
+  height: 1.4rem;
+  border-inline: 2px solid var(--accent-text);
+  color: var(--accent-text);
+  text-align: center;
+}
+
+.dim::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background:
+    linear-gradient(var(--accent-text), var(--accent-text)) left / calc(50% - 5rem) 100% no-repeat,
+    linear-gradient(var(--accent-text), var(--accent-text)) right / calc(50% - 5rem) 100% no-repeat;
+}
+
+.dim .label {
+  position: relative;
+  line-height: 1.4rem;
+}
+
+[data-theme="blueprint"] body {
+  cursor: crosshair;
+}
+
 /* ── Game UI layer ── */
 
 /* Ticker: a leaning band of scrolling text */

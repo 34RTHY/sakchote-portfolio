@@ -47,14 +47,25 @@ export default function HeroSection() {
           </h1>
           <div aria-hidden="true" className="hidden md:block shrink-0 rise pt-2" style={{ "--d": "500ms" } as React.CSSProperties}>
             <div className="seal">
-            <span className="stamp text-[0.7rem] leading-tight">
+            <span className="only-datasheet stamp text-[0.7rem] leading-tight">
               Rev
               <span className="block text-4xl">{revision(0)}</span>
+            </span>
+            <span className="only-night-shift stamp text-[0.62rem] leading-tight">
+              <span className="moon" />
+              On call
+            </span>
+            <span className="only-blueprint stamp text-[0.62rem] leading-tight">
+              Scale
+              <span className="block text-3xl">1:1</span>
             </span>
             </div>
           </div>
         </div>
 
+        <div aria-hidden="true" className="only-blueprint dim">
+          <span className="label !text-current">Not to scale</span>
+        </div>
         <Waveform />
         <p className="text-xl md:text-2xl font-semibold mt-5 max-w-3xl leading-snug rise" style={{ "--d": "150ms" } as React.CSSProperties}>
           {siteConfig.summary}
@@ -125,7 +136,17 @@ export default function HeroSection() {
           <StatHud />
         </div>
       </div>
-      <Ticker items={[siteConfig.availability, "Backend systems", "AI pipelines", "Production infrastructure", siteConfig.location]} />
+      <Ticker
+        items={[
+          { text: siteConfig.availability },
+          { text: "Backend systems" },
+          { text: "AI pipelines" },
+          { text: "Production infrastructure" },
+          { text: siteConfig.location },
+          { text: "No incidents tonight", only: "night-shift" },
+          { text: "Measure twice, deploy once", only: "blueprint" },
+        ]}
+      />
     </section>
   );
 }
