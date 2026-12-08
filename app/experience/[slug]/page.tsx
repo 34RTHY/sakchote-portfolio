@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
 
 export function generateStaticParams() {
   return experience.map((e) => ({ slug: e.slug }));
@@ -42,9 +43,9 @@ export default async function ExperiencePage({ params }: Props) {
   return (
     <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
         <span aria-hidden="true"> / </span>
-        <Link href="/#experience" className="hover:text-accent">Experience</Link>
+        <BackLink href="/#experience" className="hover:text-accent">Experience</BackLink>
       </nav>
 
       <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]">{entry.role}</h1>

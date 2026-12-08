@@ -8,6 +8,7 @@ import ContentRenderer, { countFigures } from "@/components/ContentRenderer";
 import ImageLightbox from "@/components/ImageLightbox";
 import RelatedLinks from "@/components/RelatedLinks";
 import Arrow from "@/components/Arrow";
+import BackLink from "@/components/BackLink";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -44,9 +45,9 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
         <span aria-hidden="true"> / </span>
-        <Link href="/projects" className="hover:text-accent">Projects</Link>
+        <BackLink href="/projects" className="hover:text-accent">Projects</BackLink>
       </nav>
 
       <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]" style={{ viewTransitionName: `project-title-${slug}` }}>

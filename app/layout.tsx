@@ -6,6 +6,7 @@ import { themes, defaultTheme } from "@/data/themes";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
+import ScrollMemory from "@/components/ScrollMemory";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <StructuredData />
+        <ScrollMemory />
       </body>
     </html>
   );
