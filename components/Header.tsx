@@ -21,10 +21,10 @@ export default function Header() {
           <span className="stamp slab slab-accent text-lg leading-none !py-1.5 !px-2.5 transition-transform duration-300 group-hover:scale-105">
             {siteConfig.partNumber}
           </span>
-          <span className="hidden sm:inline md:hidden lg:inline text-sm font-semibold">{siteConfig.fullName}</span>
+          <span className="hidden sm:inline text-sm font-semibold">{siteConfig.fullName}</span>
         </Link>
 
-        <nav aria-label="Contents" className="hidden md:flex items-center gap-1 text-sm font-semibold">
+        <nav aria-label="Contents" className="hidden lg:flex items-center gap-1 text-sm font-semibold">
           {navSections.map((s) => (
             <Link
               key={s.id}
@@ -52,7 +52,7 @@ export default function Header() {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden font-semibold text-sm -skew-x-[7deg] border-2 border-accent text-accent px-4 py-1"
+          className="lg:hidden font-semibold text-sm -skew-x-[7deg] border-2 border-accent text-accent px-4 py-1"
           aria-expanded={menuOpen}
           aria-controls="mobile-contents"
         >
@@ -64,7 +64,7 @@ export default function Header() {
       <div aria-hidden="true" className="scroll-progress absolute left-0 right-0 bottom-0 h-[3px] bg-pop" />
 
       {menuOpen && (
-        <nav id="mobile-contents" aria-label="Contents" className="md:hidden border-t border-ink/30 px-5 pb-4">
+        <nav id="mobile-contents" aria-label="Contents" className="lg:hidden border-t border-ink/30 px-5 pb-4">
           <ol>
             {navSections.map((s, i) => (
               <li key={s.id} className="rise" style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>

@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
         <Link href="/projects" className="hover:text-accent">Projects</Link>
       </nav>
 
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]" style={{ viewTransitionName: `project-title-${slug}` }}>
+      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]" style={{ viewTransitionName: `project-title-${slug}` }}>
         {project.title}
       </h1>
       <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />

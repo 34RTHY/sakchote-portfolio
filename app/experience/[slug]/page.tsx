@@ -46,7 +46,7 @@ export default async function ExperiencePage({ params }: Props) {
         <Link href="/#experience" className="hover:text-accent">Experience</Link>
       </nav>
 
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]">{entry.role}</h1>
+      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]">{entry.role}</h1>
       <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
       <p className="semi text-xl md:text-2xl font-semibold mt-3">
         {entry.company} <span className="text-ink-2 font-normal">·</span>{" "}

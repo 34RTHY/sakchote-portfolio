@@ -19,7 +19,7 @@ export default function UsesPage() {
         </Link>
       </nav>
 
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)] mt-6">Uses</h1>
+      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere] mt-6">Uses</h1>
       <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
       <p className="text-ink-2 mt-4 mb-10 measure">Tools, hardware, and software I use day-to-day.</p>
 
