@@ -5,6 +5,8 @@ import { experience } from "@/data/experience";
 import { orgName } from "@/lib/org";
 import Arrow from "@/components/Arrow";
 import Waveform from "@/components/Waveform";
+import StatHud from "@/components/StatHud";
+import Ticker from "@/components/Ticker";
 
 /** The name, set letter by letter so each one can drop into place. Reads as plain text to crawlers. */
 function DroppedName({ text }: { text: string }) {
@@ -31,8 +33,8 @@ export default function HeroSection() {
   const revision = (i: number) => String.fromCharCode(64 + experience.length - i);
   return (
     <section aria-labelledby="doc-title" className="flip relative overflow-hidden">
-      <div aria-hidden="true" className="halftone inset-0" style={{ "--from": "100% 0%" } as React.CSSProperties} />
-      <div aria-hidden="true" className="halftone inset-0" style={{ "--from": "0% 100%" } as React.CSSProperties} />
+      {/* One small patch of halftone behind the seal; never a full-screen texture */}
+      <div aria-hidden="true" className="halftone hidden md:block top-0 right-0 w-[22rem] h-[15rem]" />
 
       <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-14 md:pb-20">
         <div className="flex items-start justify-between gap-6">
@@ -90,7 +92,11 @@ export default function HeroSection() {
                 const org = orgName(e.company);
                 return (
                   <li key={e.slug}>
-                    <Link href={`/experience/${e.slug}`} className={`card-row ${i === 0 ? "hero" : ""}`}>
+                    <Link
+                      href={`/experience/${e.slug}`}
+                      className={`card-row slam-in ${i === 0 ? "hero" : ""}`}
+                      style={{ "--d": `${350 + i * 110}ms` } as React.CSSProperties}
+                    >
                       <span className="tag">
                         <span className="upright stamp flip-letter text-4xl">{revision(i)}</span>
                       </span>
@@ -114,7 +120,12 @@ export default function HeroSection() {
             <p className="text-sm text-ink-2 mt-4">Each role is one revision of this datasheet. Pick a row for the story.</p>
           </div>
         </div>
+
+        <div className="mt-12 md:mt-14">
+          <StatHud />
+        </div>
       </div>
+      <Ticker items={[siteConfig.availability, "Backend systems", "AI pipelines", "Production infrastructure", siteConfig.location]} />
     </section>
   );
 }

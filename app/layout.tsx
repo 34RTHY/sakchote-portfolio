@@ -47,6 +47,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <div aria-hidden="true" className="curtain"><i /><i /><i /></div>
         <Header />
         <main id="main">{children}</main>
         <Footer />

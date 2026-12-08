@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { themes, defaultTheme } from "@/data/themes";
 
 /** Re-skins the whole document; the new theme spreads out from the click. Themes live in data/themes.ts. */
 export default function PersonaSwitch({ compact = false }: { compact?: boolean }) {
   const [current, setCurrent] = useState(defaultTheme);
+  const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     setCurrent(document.documentElement.dataset.theme || defaultTheme);
@@ -16,6 +18,11 @@ export default function PersonaSwitch({ compact = false }: { compact?: boolean }
     const root = document.documentElement;
     root.style.setProperty("--vt-x", `${e.clientX || window.innerWidth / 2}px`);
     root.style.setProperty("--vt-y", `${e.clientY || window.innerHeight / 2}px`);
+    root.dataset.vt = "persona";
+    const label = themes.find((t) => t.id === id)?.label ?? id;
+    setToast(label);
+    window.setTimeout(() => setToast(null), 1900);
+    window.setTimeout(() => delete root.dataset.vt, 900);
     const apply = () => {
       root.dataset.theme = id;
       setCurrent(id);
@@ -57,6 +64,19 @@ export default function PersonaSwitch({ compact = false }: { compact?: boolean }
           );
         })}
       </div>
+      {!compact && (
+        <div aria-live="polite" className="sr-only">
+          {toast ? `Persona equipped: ${toast}` : ""}
+        </div>
+      )}
+      {toast &&
+        createPortal(
+          <div aria-hidden="true" className="toast">
+            <span className="label !text-current opacity-80 block">Persona equipped</span>
+            <span className="cond text-2xl">{toast}</span>
+          </div>,
+          document.body
+        )}
     </fieldset>
   );
 }

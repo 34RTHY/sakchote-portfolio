@@ -578,15 +578,15 @@ a.plate:hover,
 
 /* ── Print textures ── */
 
-/* Halftone: dots that thin out away from their corner */
+/* Halftone: one small patch of dots that thins out from its corner. Never a full-screen texture. */
 .halftone {
   position: absolute;
   pointer-events: none;
-  background-image: radial-gradient(currentColor 1.6px, transparent 1.9px);
-  background-size: 11px 11px;
-  opacity: 0.22;
-  -webkit-mask-image: radial-gradient(ellipse at var(--from, 100% 0%), #000 0%, transparent 70%);
-  mask-image: radial-gradient(ellipse at var(--from, 100% 0%), #000 0%, transparent 70%);
+  background-image: radial-gradient(currentColor 1.7px, transparent 2px);
+  background-size: 12px 12px;
+  opacity: 0.3;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 68%);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 68%);
 }
 
 /* Hatching: marks an intentionally empty slot */
@@ -725,7 +725,8 @@ a.plate:hover,
 }
 
 @supports not (animation-timeline: scroll()) {
-  .scroll-progress {
+  .scroll-progress,
+  .curtain {
     display: none;
   }
 }
@@ -740,7 +741,253 @@ a.plate:hover,
   transform: rotateY(360deg) scale(1.12);
 }
 
-/* Persona switch: the new theme spreads out from the click point */
+/* ── Game UI layer ── */
+
+/* Ticker: a leaning band of scrolling text */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.6rem 0;
+  border-block: 3px solid var(--ink-0);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 26s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-run {
+  display: inline-flex;
+  white-space: nowrap;
+  transform: skewX(var(--slant));
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+/* HUD: stat cells with segmented meters */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 0.9rem;
+  transform: skewX(var(--slant));
+}
+
+@media (min-width: 768px) {
+  .hud {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hud-cell {
+  display: block;
+  padding: 0.7rem 1rem 0.85rem;
+  background: var(--paper-2);
+  color: var(--ink);
+  border-left: 0.4rem solid var(--accent);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out);
+  animation: slam-in 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0ms) + 500ms);
+}
+
+.hud-cell:hover,
+.hud-cell:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-0.25rem);
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin-top: 0.5rem;
+}
+
+.meter i {
+  height: 0.45rem;
+  background: var(--hair);
+}
+
+.meter i.on {
+  background: var(--accent);
+  animation: seg 0.25s steps(1) both;
+  animation-delay: calc(var(--k) * 55ms + 900ms);
+}
+
+.hud-cell:hover .meter i.on,
+.hud-cell:focus-visible .meter i.on {
+  background: var(--accent-ink);
+}
+
+@keyframes seg {
+  from {
+    background: var(--hair);
+  }
+}
+
+/* Rows and cells slam in from the right */
+.slam-in {
+  animation: slam-in 0.5s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes slam-in {
+  from {
+    translate: 3.5rem 0;
+    opacity: 0;
+  }
+  70% {
+    translate: -0.35rem 0;
+  }
+}
+
+/* Select marker: a chevron that appears beside the row under the pointer */
+.card-row::before {
+  content: "";
+  position: absolute;
+  left: -1.6rem;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-block: 0.55rem solid transparent;
+  border-left: 0.9rem solid var(--accent);
+  translate: -0.6rem -50%;
+  opacity: 0;
+  transition: translate 0.25s var(--ease-out), opacity 0.2s ease;
+}
+
+.card-row:hover::before,
+.card-row:focus-visible::before {
+  translate: 0 -50%;
+  opacity: 1;
+  animation: nudge 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes nudge {
+  to {
+    translate: 0.3rem -50%;
+  }
+}
+
+/* Shine: a light stripe crosses the button on hover */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  animation: shine 0.6s var(--ease-out);
+}
+
+@keyframes shine {
+  to {
+    left: 130%;
+  }
+}
+
+/* Tilt: content leans toward the pointer */
+.tilt {
+  perspective: 900px;
+}
+
+.tilt > * {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease-out);
+  will-change: transform;
+}
+
+/* Curtain: three leaning slabs clear the screen on load */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  overflow: hidden;
+}
+
+.curtain i {
+  background: var(--ink-0);
+  margin: 0 -10vw;
+  transform: skewX(var(--slant));
+  animation: curtain 0.55s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.curtain i:nth-child(2) {
+  background: var(--accent);
+  animation-delay: 70ms;
+  animation-direction: normal;
+  --to: -120%;
+}
+
+.curtain i:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+@keyframes curtain {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: var(--to, 120%) 0;
+  }
+}
+
+/* Toast: confirms a persona change */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 80;
+  padding: 0.7rem 1.6rem 0.8rem;
+  background: var(--ink-0);
+  color: var(--paper-0);
+  box-shadow: 0.4rem 0.4rem 0 var(--accent);
+  text-align: center;
+  transform: translateX(-50%) skewX(var(--slant));
+  animation: toast 1.9s var(--ease-out) both;
+}
+
+@keyframes toast {
+  0% {
+    translate: 0 3rem;
+    opacity: 0;
+  }
+  12%,
+  82% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 1rem;
+    opacity: 0;
+  }
+}
+
+/* Page changes: the new page wipes in on the diagonal. Persona changes spread from the click point. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -748,7 +995,20 @@ a.plate:hover,
 }
 
 ::view-transition-new(root) {
+  animation: diagonal 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+html[data-vt="persona"]::view-transition-new(root) {
   animation: spread 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes diagonal {
+  from {
+    clip-path: polygon(0 0, 0 0, -14% 100%, -14% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 114% 0, 100% 100%, -14% 100%);
+  }
 }
 
 @keyframes spread {
@@ -771,7 +1031,8 @@ a.plate:hover,
     animation: none !important;
     transition: none !important;
   }
-  .scroll-progress {
+  .scroll-progress,
+  .curtain {
     display: none;
   }
 }
