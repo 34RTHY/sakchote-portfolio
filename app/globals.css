@@ -987,23 +987,6 @@ button.seal:active {
   cursor: crosshair;
 }
 
-/* The small button beside the signal readout that starts or quits the signal-lock game */
-.readout-btn {
-  padding: 0.1rem 0.6rem;
-  transform: skewX(var(--slant));
-  background: var(--accent);
-  color: var(--accent-ink);
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease-out);
-}
-
-.readout-btn:hover {
-  transform: skewX(var(--slant)) scale(1.08);
-}
-
 /* ── Game UI layer ── */
 
 /* Ticker: a leaning band of scrolling text */
