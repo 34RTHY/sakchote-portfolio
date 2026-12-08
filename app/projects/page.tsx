@@ -6,6 +6,7 @@ import Arrow from "@/components/Arrow";
 
 export const metadata = {
   title: `Projects | ${siteConfig.fullName}`,
+  alternates: { canonical: "/projects" },
   description: "All projects by Sakchote Khemmarach.",
 };
 

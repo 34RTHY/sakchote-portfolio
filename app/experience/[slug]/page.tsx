@@ -20,7 +20,8 @@ export async function generateMetadata({
   const entry = experience.find((e) => e.slug === slug);
   if (!entry) return {};
   return {
-    title: `${entry.role} at ${entry.company} | ${siteConfig.name}`,
+    title: `${entry.role} at ${entry.company} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/experience/${slug}` },
     description: entry.content.find((b) => b.type === "text")?.value,
   };
 }

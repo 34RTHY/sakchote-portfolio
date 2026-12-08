@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const metadata = { title: "Page not found | Sakchote Khemmarach" };
+
 export default function NotFound() {
   return (
     <div className="max-w-6xl mx-auto px-5 md:px-8 pt-16 pb-24 min-h-[70vh]">

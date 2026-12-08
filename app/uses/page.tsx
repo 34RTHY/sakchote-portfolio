@@ -6,6 +6,7 @@ import Arrow from "@/components/Arrow";
 export function generateMetadata() {
   return {
     title: `Uses | ${siteConfig.fullName}`,
+    alternates: { canonical: "/uses" },
     description: "Tools, hardware, and software I use day-to-day.",
   };
 }

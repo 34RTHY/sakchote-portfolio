@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/config";
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
   description: siteConfig.summary,
   icons: { icon: "/favicon.svg" },
   alternates: {
-    canonical: "/",
     types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
   },
 };
+
+export const viewport: Viewport = { themeColor: "#131211" };
 
 // Applies the saved persona before first paint, so there is no flash of the default theme.
 const themeScript = `try{var t=localStorage.getItem("persona");if(${JSON.stringify(
