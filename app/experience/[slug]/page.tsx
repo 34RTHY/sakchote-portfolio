@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
 
 export function generateStaticParams() {
   return experience.map((e) => ({ slug: e.slug }));
@@ -20,7 +21,8 @@ export async function generateMetadata({
   const entry = experience.find((e) => e.slug === slug);
   if (!entry) return {};
   return {
-    title: `${entry.role} at ${entry.company} — ${siteConfig.name}`,
+    title: `${entry.role} at ${entry.company} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/experience/${slug}` },
     description: entry.content.find((b) => b.type === "text")?.value,
   };
 }
@@ -41,12 +43,12 @@ export default async function ExperiencePage({ params }: Props) {
   return (
     <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
         <span aria-hidden="true"> / </span>
-        <Link href="/#experience" className="hover:text-accent">Experience</Link>
+        <BackLink href="/#experience" className="hover:text-accent">Experience</BackLink>
       </nav>
 
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]">{entry.role}</h1>
+      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]">{entry.role}</h1>
       <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
       <p className="semi text-xl md:text-2xl font-semibold mt-3">
         {entry.company} <span className="text-ink-2 font-normal">·</span>{" "}

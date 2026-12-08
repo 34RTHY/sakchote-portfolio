@@ -9,19 +9,22 @@ export default function AboutSection() {
       <div className="grid gap-12 md:grid-cols-2">
         <div className="space-y-4 text-[1.0625rem] leading-relaxed measure reveal">
           <p>
-            I build backend systems, AI pipelines, and production infrastructure.
+            I build <strong className="ink-line">backend systems, AI pipelines, and production infrastructure</strong>.
             My work includes an AI exam grading platform processing thousands of
             handwritten exams for Chulalongkorn University, a hybrid Kubernetes
             cluster spanning home servers and cloud edge nodes with zero open ports,
             and a C2C marketplace with custom escrow payments built in Go.
           </p>
           <p className="text-ink-2">
-            I co-authored a peer-reviewed paper presented at IEEE TALE 2025 in Macau,
-            placed top 10 nationally in Thailand Cyber Top Talent 2025, and have
-            won multiple hackathon awards. I gravitate toward problems that demand
-            reliability at scale — async job pipelines with retry logic, vector
-            similarity search for few-shot learning, and infrastructure-as-code
-            across Terraform, Ansible, and GitOps.
+            I am a fullstack engineering intern at Agoda, after an internship at Omise
+            earlier in 2026. Before that I co-authored a
+            peer-reviewed paper presented at IEEE TALE 2025 in Macao, placed in the top 10
+            nationally at Thailand Cyber Top Talent 2025, and placed in several hackathons.
+          </p>
+          <p className="text-ink-2">
+            Most of my work is backend: job queues that survive retries and pod restarts,
+            vector search for few-shot grading, and infrastructure managed with Terraform,
+            Ansible and GitOps.
           </p>
           <p className="text-ink-2">
             Second-year Electrical Engineering student at Chulalongkorn University,

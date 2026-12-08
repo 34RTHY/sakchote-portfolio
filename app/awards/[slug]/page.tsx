@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
 
 export function generateStaticParams() {
   return awards.map((a) => ({ slug: a.slug }));
@@ -20,7 +21,8 @@ export async function generateMetadata({
   const award = awards.find((a) => a.slug === slug);
   if (!award) return {};
   return {
-    title: `${award.title} — ${siteConfig.name}`,
+    title: `${award.title} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/awards/${slug}` },
     description: award.detail,
   };
 }
@@ -41,9 +43,9 @@ export default async function AwardPage({ params }: Props) {
   return (
     <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
         <span aria-hidden="true"> / </span>
-        <Link href="/#awards" className="hover:text-accent">Awards</Link>
+        <BackLink href="/#awards" className="hover:text-accent">Awards</BackLink>
       </nav>
 
       <h1 className="cond text-[clamp(2.25rem,6vw,4.25rem)]">{award.title}</h1>

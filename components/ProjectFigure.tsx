@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import Tilt from "@/components/Tilt";
 import Arrow from "@/components/Arrow";
 
 interface ProjectFigureProps {
@@ -17,6 +18,7 @@ export default function ProjectFigure({ project, label, priority }: ProjectFigur
   return (
     <article className="lift reveal grid gap-6 md:grid-cols-[7fr_5fr] md:gap-10 py-9 border-t border-hair first:border-t-0 first:pt-0">
       <figure>
+        <Tilt>
         <Link href={href} className="plate block relative aspect-[16/10] overflow-hidden" tabIndex={-1} aria-hidden="true">
           {project.image ? (
             <Image
@@ -31,6 +33,7 @@ export default function ProjectFigure({ project, label, priority }: ProjectFigur
             <span className="absolute inset-0 grid place-items-center cond text-4xl text-ink-2 p-6 text-center">{project.title}</span>
           )}
         </Link>
+        </Tilt>
         <figcaption className="mt-2 text-sm text-ink-2">
           <span className="font-semibold text-ink">{label}.</span> {project.title}
         </figcaption>

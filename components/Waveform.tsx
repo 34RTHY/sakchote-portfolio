@@ -5,17 +5,39 @@ import { useEffect, useRef, useState } from "react";
 const W = 1000;
 const H = 72;
 
-/** One trace of the scope: a tapered sine, so the ends meet the rule. */
-function trace(freq: number, amp: number, phase: number): string {
+type Shape = "sine" | "pulse" | "square";
+
+/** Each persona draws its own signal: a sine, a pager heartbeat, or a clock's square wave. */
+const shapes: Record<string, Shape> = { datasheet: "sine", "night-shift": "pulse", blueprint: "square" };
+
+function wave(shape: Shape, a: number): number {
+  if (shape === "square") return Math.sin(a) >= 0 ? 0.8 : -0.8;
+  if (shape === "pulse") {
+    // a flat line with one sharp beat per cycle
+    const p = (((a / (Math.PI * 2)) % 1) + 1) % 1;
+    if (p < 0.04) return -0.25;
+    if (p < 0.09) return 1.5;
+    if (p < 0.14) return -0.7;
+    if (p < 0.19) return 0.3;
+    return 0;
+  }
+  return Math.sin(a);
+}
+
+/** One trace of the scope, tapered so the ends meet the rule. */
+function trace(freq: number, amp: number, phase: number, shape: Shape = "sine"): string {
   let d = "";
-  for (let x = 0; x <= W; x += 5) {
+  const step = shape === "sine" ? 5 : 2;
+  for (let x = 0; x <= W; x += step) {
     const t = x / W;
     const taper = Math.pow(Math.sin(Math.PI * t), 0.7);
-    const y = H / 2 - Math.sin(t * Math.PI * 2 * freq * 3 + phase) * amp * (H / 2 - 6) * taper;
-    d += `${x ? "L" : "M"}${x} ${y.toFixed(1)}`;
+    const y = H / 2 - wave(shape, t * Math.PI * 2 * freq * 3 + phase) * amp * (H / 2 - 6) * taper;
+    d += `${x ? "L" : "M"}${x} ${Math.max(2, Math.min(H - 2, y)).toFixed(1)}`;
   }
   return d;
 }
+
+const currentShape = (): Shape => shapes[document.documentElement.dataset.theme ?? ""] ?? "sine";
 
 /**
  * The hero's signal trace. It plays on load and settles still after a few idle seconds; moving the
@@ -47,7 +69,7 @@ export default function Waveform() {
       const idle = performance.now() - lastActive > 4000;
       speed += ((idle ? 0 : 0.05) - speed) * 0.04;
       phase -= speed;
-      pathRef.current?.setAttribute("d", trace(cur.f, cur.a, phase));
+      pathRef.current?.setAttribute("d", trace(cur.f, cur.a, phase, currentShape()));
       if (++frame % 8 === 0) setReadout({ f: cur.f, a: cur.a });
       // Fully settled: stop the loop until the pointer wakes it.
       if (idle && speed < 0.0008 && Math.abs(target.f - cur.f) < 0.01 && Math.abs(target.a - cur.a) < 0.005) {
@@ -58,6 +80,13 @@ export default function Waveform() {
       }
       raf = requestAnimationFrame(loop);
     };
+    // A persona change redraws the trace in its new shape, even when settled
+    const themeWatch = new MutationObserver(() => {
+      lastActive = performance.now();
+      if (!raf && visible) raf = requestAnimationFrame(loop);
+      else pathRef.current?.setAttribute("d", trace(cur.f, cur.a, phase, currentShape()));
+    });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const wake = () => {
       lastActive = performance.now();
       if (!raf && visible) raf = requestAnimationFrame(loop);
@@ -86,6 +115,7 @@ export default function Waveform() {
     area.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      themeWatch.disconnect();
       io.disconnect();
       area.removeEventListener("pointermove", onMove);
       area.removeEventListener("pointerleave", onLeave);
@@ -109,7 +139,11 @@ export default function Waveform() {
       </svg>
       <div className="h-[3px] bg-rule draw" />
       <p className="absolute right-0 -top-1 label num !text-[0.7rem]">
-        CH1 · {readout.f.toFixed(1)} Hz · {readout.a.toFixed(2)} V
+        <span className="only-datasheet">
+          CH1 · {readout.f.toFixed(1)} Hz · {readout.a.toFixed(2)} V
+        </span>
+        <span className="only-night-shift">Pager · {Math.round(readout.f * 30)} bpm · all quiet</span>
+        <span className="only-blueprint">CLK · {readout.f.toFixed(1)} Hz · 5.00 V</span>
       </p>
     </div>
   );

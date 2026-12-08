@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/config";
@@ -6,6 +6,7 @@ import { themes, defaultTheme } from "@/data/themes";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
+import ScrollMemory from "@/components/ScrollMemory";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -16,14 +17,15 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: `${siteConfig.fullName} — ${siteConfig.title}`,
+  title: `${siteConfig.fullName} | ${siteConfig.title}`,
   description: siteConfig.summary,
   icons: { icon: "/favicon.svg" },
   alternates: {
-    canonical: "/",
     types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
   },
 };
+
+export const viewport: Viewport = { themeColor: "#131211" };
 
 // Applies the saved persona before first paint, so there is no flash of the default theme.
 const themeScript = `try{var t=localStorage.getItem("persona");if(${JSON.stringify(
@@ -47,10 +49,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <div aria-hidden="true" className="curtain"><i /><i /><i /></div>
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <StructuredData />
+        <ScrollMemory />
       </body>
     </html>
   );

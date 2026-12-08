@@ -206,7 +206,7 @@ The roles map to CSS variables in `app/globals.css`: `--paper`, `--paper-2`, `--
 ### Named Rules
 **The One Manufacturer Colour Rule.** Each persona has exactly one accent and it does all the signalling: band, chips, actions, trace. Nothing else is saturated except the highlighter.
 
-**The No Swipe Rule.** The highlighter colours only the reading-progress bar and text selection. No phrase in running text gets a marker swipe; emphasis comes from ink weight and the darker lead paragraph. The user removed the one swipe in About on 2026-12-09 as out of place.
+**The Quiet Emphasis Rule.** The highlighter colours only the reading-progress bar and text selection; no phrase in running text gets a marker swipe (the user removed one in About on 2026-12-09 as out of place). To emphasise a phrase, use `.ink-line`: 650 weight in ink with a 2px underline in the accent at 45% strength that draws in once as it scrolls into view, and is simply present without scroll-driven animation or under reduced motion. One phrase per page.
 
 **The Variables Only Rule.** No component carries a hex colour. Add a persona by adding an entry to `data/themes.ts` (id, label, one-line note, and a paper/ink/accent swatch) and a matching `[data-theme="<id>"]` block in `app/globals.css` that sets every role variable, `color-scheme`, and `--shadow`. The pre-paint script in `app/layout.tsx` and the switch pick it up from the themes list.
 

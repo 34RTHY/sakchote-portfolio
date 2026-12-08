@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
 
 export function generateStaticParams() {
   return education.map((e) => ({ slug: e.slug }));
@@ -20,7 +21,8 @@ export async function generateMetadata({
   const entry = education.find((e) => e.slug === slug);
   if (!entry) return {};
   return {
-    title: `${entry.degree} at ${entry.school} — ${siteConfig.name}`,
+    title: `${entry.degree} at ${entry.school} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/education/${slug}` },
     description: entry.content.find((b) => b.type === "text")?.value,
   };
 }
@@ -41,12 +43,12 @@ export default async function EducationPage({ params }: Props) {
   return (
     <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
+        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
         <span aria-hidden="true"> / </span>
-        <Link href="/#education" className="hover:text-accent">Education</Link>
+        <BackLink href="/#education" className="hover:text-accent">Education</BackLink>
       </nav>
 
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]">{entry.degree}</h1>
+      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]">{entry.degree}</h1>
       <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
       <p className="semi text-xl md:text-2xl font-semibold mt-3">
         {entry.school} <span className="text-ink-2 font-normal">·</span>{" "}
