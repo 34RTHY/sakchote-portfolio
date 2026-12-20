@@ -23,17 +23,16 @@ export default function AboutSection() {
           <p className="text-ink-2">
             I am a fullstack engineering intern at Agoda, after an internship at Omise
             earlier in 2026. Before that I co-authored a
-            peer-reviewed paper presented at IEEE TALE 2025 in Macao, placed in the top 10
-            nationally at Thailand Cyber Top Talent 2025, and placed in several hackathons.
+            peer-reviewed paper presented at IEEE TALE 2025 in Macao and placed in several
+            hackathons.
           </p>
           <p className="text-ink-2">
             Most of my work is backend: job queues that survive retries and pod restarts,
-            vector search for few-shot grading, and infrastructure managed with Terraform,
-            Ansible and GitOps.
+            AI pipelines that can change models without a code change, and infrastructure
+            managed with Terraform, Ansible and GitOps.
           </p>
           <p className="text-ink-2">
-            Second-year Electrical Engineering student at Chulalongkorn University,
-            specializing in Communication Engineering.
+            Third-year Electrical Engineering student at Chulalongkorn University.
           </p>
           <div className="pt-6">
             <PersonaSwitch />
