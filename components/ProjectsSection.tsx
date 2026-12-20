@@ -16,17 +16,10 @@ export default function ProjectsSection() {
             <ProjectFigure key={project.slug} project={project} label={`Figure ${i + 1}`} flip={i % 2 === 1} />
           ))}
         </div>
-        <div className="reveal mt-10 card p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-ink-2">
-            <span className="num font-semibold text-ink">{projects.length}</span> projects in total, including{" "}
-            {projects
-              .filter((p) => !p.featured)
-              .map((p) => p.title)
-              .join(", ")}
-            .
-          </p>
-          <Link href="/projects" className="btn btn-primary">
-            All projects <Arrow dir="right" />
+        {/* One clear way on to the rest */}
+        <div className="reveal mt-10 md:mt-12 flex justify-center">
+          <Link href="/projects" className="btn btn-primary btn-lg">
+            View all {projects.length} projects <Arrow dir="right" />
           </Link>
         </div>
       </div>

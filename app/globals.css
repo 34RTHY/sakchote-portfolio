@@ -404,7 +404,7 @@ a {
   }
 }
 
-/* ── Slashes: a strip of leaning strokes between items, with a short vermilion run at the start ── */
+/* ── Slashes: a strip of leaning grey strokes between items ── */
 .project-item {
   position: relative;
 }
@@ -416,9 +416,7 @@ a {
   left: 0;
   right: 0;
   height: 0.8rem;
-  background:
-    repeating-linear-gradient(105deg, var(--accent) 0 3px, transparent 3px 12px) left / 7rem 100% no-repeat,
-    repeating-linear-gradient(105deg, color-mix(in srgb, var(--ink) 22%, transparent) 0 3px, transparent 3px 12px);
+  background: repeating-linear-gradient(105deg, color-mix(in srgb, var(--ink) 22%, transparent) 0 3px, transparent 3px 12px);
 }
 
 .ground-2 .plate,
@@ -736,6 +734,13 @@ a {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+/* The one big action at the end of a section */
+.btn-lg {
+  padding: 1rem 2.2rem;
+  font-size: 1.2rem;
+  box-shadow: 0.45rem 0.45rem 0 var(--ink);
 }
 
 .btn-ghost {
