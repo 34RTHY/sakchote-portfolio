@@ -8,7 +8,7 @@ export default function AwardsSection() {
   if (awards.length === 0 && certifications.length === 0) return null;
 
   return (
-    <section id="awards" aria-labelledby="awards-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+    <section id="awards" aria-labelledby="awards-h" className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
       <SectionHeading n={5} id="awards-h">Awards</SectionHeading>
 
       {awards.length > 0 && (

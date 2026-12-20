@@ -8,8 +8,8 @@ export default function ProjectsSection() {
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" aria-labelledby="projects-h">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+    <section id="projects" aria-labelledby="projects-h" className="ground-2">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
         <SectionHeading n={4} id="projects-h">Projects</SectionHeading>
         <div>
           {featured.map((project, i) => (

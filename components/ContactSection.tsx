@@ -35,9 +35,9 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-h" className="flip relative overflow-hidden mt-10">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
-        <SectionHeading n={6} id="contact-h">Contact</SectionHeading>
+    <section id="contact" aria-labelledby="contact-h" className="flip relative overflow-hidden">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
+        <SectionHeading n={6} id="contact-h" tone="accent">Contact</SectionHeading>
         <p className="text-[1.0625rem] measure mb-10">
           Have a project in mind, an internship opportunity, or just want to talk? I&apos;d love to hear from you.
         </p>

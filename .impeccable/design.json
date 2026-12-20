@@ -626,6 +626,10 @@
         "name": "The One Lean Rule",
         "body": "The only angle is 7 degrees, taken from `--slant` and `--unslant`. No second skew, no rounding, no circles as containers.",
         "section": "shapes"
+      },
+      {
+        "name": "The Section Band Rule",
+        "body": "Every home-page section opens with a full-width band holding its number tag and title slab (`SectionHeading`, `.sheet-h2`): black on paper sections, vermilion (`tone=\"accent\"`) on a section that is itself a black field. Section grounds alternate between paper and the darker paper tone (`.ground-2`). The user asked for this on 2026-12-20: on one flat paper ground the sections were \"very hard to distinct\". Do not go back to a single uniform ground below the first screen."
       }
     ],
     "dos": [

@@ -268,12 +268,40 @@ a {
 }
 
 /* Section heading: a number tag and a title slab on an offset vermilion slab */
+/* It sits in a full-width black band, so the start of every section is unmistakable.
+   The band breaks out of the centred column to both screen edges. */
 .sheet-h2 {
   display: flex;
   align-items: stretch;
   gap: 0.6rem;
-  margin-bottom: 2.5rem;
-  margin-left: 0.4rem;
+  margin: 0 calc(50% - 50vw) 3.25rem;
+  padding: 1.5rem calc(50vw - 50% + 0.4rem) 1.6rem;
+  border-bottom: 0.5rem solid var(--accent);
+}
+
+/* On a section that is already a black field, the band turns vermilion instead */
+.sheet-h2.band-accent {
+  background: var(--accent);
+  border-bottom-color: var(--ink);
+}
+
+.sheet-h2.band-accent .n {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sheet-h2.band-accent .t {
+  box-shadow: 0.45rem 0.45rem 0 var(--paper);
+}
+
+/* Section grounds alternate between two paper tones */
+.ground-2 {
+  background: var(--paper-2);
+}
+
+.ground-2 .plate,
+.ground-2 .card-row {
+  background: var(--paper);
 }
 
 .sheet-h2 .n {

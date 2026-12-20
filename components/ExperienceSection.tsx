@@ -11,8 +11,8 @@ const firstText = (blocks: { type: string; value?: string }[]) =>
 export default function ExperienceSection() {
   return (
     <>
-      <section id="experience" aria-labelledby="experience-h">
-        <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+      <section id="experience" aria-labelledby="experience-h" className="ground-2">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
           <SectionHeading n={2} id="experience-h">Experience</SectionHeading>
           <ol>
             {experience.map((job, i) => {
@@ -57,7 +57,7 @@ export default function ExperienceSection() {
         </div>
       </section>
 
-      <section id="education" aria-labelledby="education-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+      <section id="education" aria-labelledby="education-h" className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
         <SectionHeading n={3} id="education-h">Education</SectionHeading>
         {education.map((e) => (
           <div key={e.slug} className="reveal grid gap-5 md:gap-12 md:grid-cols-[17rem_1fr] pt-2">

@@ -261,6 +261,8 @@ No blurred shadows. Depth is a second solid block: an element sits on a hard off
 
 Every corner is square. Frames are 2px ink lines; entry dividers are 3px; table lines are 1px hairlines. The recurring silhouette is the parallelogram: `skewX(-7deg)` on slabs, number tags, buttons, rows, stat cells, nav items, the small square separators between tags, and the ticker text. The seal is the one rotated square (7 degrees the other way). Hatching (`repeating-linear-gradient`) marks empty or failed states in plates and diagrams.
 
+**The Section Band Rule.** Every home-page section opens with a full-width band holding its number tag and title slab (`SectionHeading`, `.sheet-h2`): black on paper sections, vermilion (`tone="accent"`) on a section that is itself a black field. Section grounds alternate between paper and the darker paper tone (`.ground-2`). The user asked for this on 2026-12-20: on one flat paper ground the sections were "very hard to distinct". Do not go back to a single uniform ground below the first screen.
+
 **The One Lean Rule.** The only angle is 7 degrees, taken from `--slant` and `--unslant`. No second skew, no rounding, no circles as containers.
 
 ## Components
