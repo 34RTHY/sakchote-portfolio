@@ -1,31 +1,38 @@
 import SectionHeading from "@/components/SectionHeading";
+import StatHud from "@/components/StatHud";
 import PersonaSwitch from "@/components/PersonaSwitch";
 import { skillCategories } from "@/data/skills";
 
 export default function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
-      <SectionHeading n={1} id="about-h">About</SectionHeading>
+    <section id="about" aria-labelledby="about-h" className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
+      <SectionHeading n={1} id="about-h" inset>About</SectionHeading>
+      {/* Counts taken from the data files; each cell jumps to its section */}
+      <div className="reveal mb-12">
+        <StatHud />
+      </div>
       <div className="grid gap-12 md:grid-cols-2">
         <div className="space-y-4 text-[1.0625rem] leading-relaxed measure reveal">
           <p>
-            I build backend systems, AI pipelines, and production infrastructure.
+            I build <strong className="ink-line">backend systems, AI pipelines, and production infrastructure</strong>.
             My work includes an AI exam grading platform processing thousands of
             handwritten exams for Chulalongkorn University, a hybrid Kubernetes
             cluster spanning home servers and cloud edge nodes with zero open ports,
             and a C2C marketplace with custom escrow payments built in Go.
           </p>
           <p className="text-ink-2">
-            I co-authored a peer-reviewed paper presented at IEEE TALE 2025 in Macau,
-            placed top 10 nationally in Thailand Cyber Top Talent 2025, and have
-            won multiple hackathon awards. I gravitate toward problems that demand
-            reliability at scale — async job pipelines with retry logic, vector
-            similarity search for few-shot learning, and infrastructure-as-code
-            across Terraform, Ansible, and GitOps.
+            I am a fullstack engineering intern at Agoda, after an internship at Omise
+            earlier in 2026. Before that I co-authored a
+            peer-reviewed paper presented at IEEE TALE 2025 in Macao and placed in several
+            hackathons.
           </p>
           <p className="text-ink-2">
-            Second-year Electrical Engineering student at Chulalongkorn University,
-            specializing in Communication Engineering.
+            Most of my work is backend: job queues that survive retries and pod restarts,
+            AI pipelines that can change models without a code change, and infrastructure
+            managed with Terraform, Ansible and GitOps.
+          </p>
+          <p className="text-ink-2">
+            Third-year Electrical Engineering student at Chulalongkorn University.
           </p>
           <div className="pt-6">
             <PersonaSwitch />
@@ -33,7 +40,7 @@ export default function AboutSection() {
         </div>
 
         <table className="spec self-start reveal">
-          <caption>Table 2. Technical specifications.</caption>
+          <caption>Table 1. Technical specifications.</caption>
           <thead>
             <tr>
               <th scope="col">Area</th>

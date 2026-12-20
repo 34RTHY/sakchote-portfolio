@@ -2,26 +2,29 @@ import Link from "next/link";
 import { usesCategories } from "@/data/uses";
 import { siteConfig } from "@/data/config";
 import Arrow from "@/components/Arrow";
+import BackLink from "@/components/BackLink";
+import DetailHero from "@/components/DetailHero";
 
 export function generateMetadata() {
   return {
-    title: `Uses — ${siteConfig.fullName}`,
+    title: `Uses | ${siteConfig.fullName}`,
+    alternates: { canonical: "/uses" },
     description: "Tools, hardware, and software I use day-to-day.",
   };
 }
 
 export default function UsesPage() {
   return (
-    <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
-        <Link href="/#about" className="hover:text-accent">
-          <Arrow dir="left" /> Datasheet {siteConfig.partNumber} / General description
-        </Link>
-      </nav>
-
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)] mt-6">Uses</h1>
-      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
-      <p className="text-ink-2 mt-4 mb-10 measure">Tools, hardware, and software I use day-to-day.</p>
+    <>
+      <DetailHero
+        crumbs={[
+          { label: siteConfig.partNumber, href: "/" },
+          { label: "About", href: "/#about" },
+        ]}
+        title="Uses"
+        lead="Tools, hardware, and software I use day-to-day."
+      />
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-12 pb-16">
 
       <div className="space-y-12">
         {usesCategories.map((category, i) => (
@@ -64,6 +67,7 @@ export default function UsesPage() {
           </section>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   );
 }

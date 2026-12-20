@@ -1,329 +1,361 @@
 ---
-name: Sakchote Khemmarach, Datasheet
-description: A personal portfolio written up as a modern electronic component datasheet, with three persona themes.
+name: Sakchote Khemmarach, Fight Card Datasheet
+description: A personal portfolio set as a datasheet crossed with a fight card. Three colours, one 7 degree lean, hard-edged slabs, three personas.
 colors:
-  signal-crimson: "#d0122f"
-  crimson-ink: "#ffffff"
-  crimson-blush: "#fdecee"
-  highlighter-yellow: "#ffd84d"
-  highlighter-ink: "#141414"
-  sheet-white: "#ffffff"
-  plate-grey: "#f4f4f1"
-  press-black: "#141414"
-  graphite: "#4b4b48"
-  rule-black: "#141414"
-  hairline: "#e2e2dd"
-  field-line: "#8a8a85"
-  night-coral: "#ff5d6c"
-  night-coral-ink: "#111315"
-  night-blush: "#34191d"
-  night-highlighter: "#ffd84d"
-  night-highlighter-ink: "#111315"
-  night-sheet: "#111315"
-  night-plate: "#1a1d20"
+  vermilion: "#ff4a1f"
+  vermilion-ink: "#131211"
+  vermilion-text: "#c22d0a"
+  vermilion-wash: "#ffe2d6"
+  marker-yellow: "#ffd84d"
+  sumi-black: "#131211"
+  paper: "#f4f0e6"
+  paper-shade: "#e9e4d6"
+  graphite: "#55524a"
+  hairline: "#d5cfbf"
+  field-line: "#8a8577"
+  flip-shade: "#23211e"
+  flip-graphite: "#b9b4a6"
+  flip-hairline: "#3a3732"
+  flip-vermilion-text: "#ff6a45"
+  night-paper: "#111315"
   night-ink: "#eeede8"
-  night-graphite: "#aeada7"
-  night-rule: "#eeede8"
-  night-hairline: "#2d3135"
-  night-field-line: "#6b7077"
+  night-coral: "#ff5d6c"
+  blueprint-blue: "#0f3a8c"
+  blueprint-white: "#f3f7ff"
   blueprint-yellow: "#ffd84d"
-  blueprint-yellow-ink: "#0f3a8c"
-  blueprint-wash: "#1d4fa8"
-  blueprint-salmon: "#ff8a7a"
-  blueprint-salmon-ink: "#0f3a8c"
-  blueprint-sheet: "#0f3a8c"
-  blueprint-plate: "#13459f"
-  blueprint-ink: "#f3f7ff"
-  blueprint-graphite: "#c3d3f2"
-  blueprint-rule: "#f3f7ff"
-  blueprint-hairline: "#3d64ad"
-  blueprint-field-line: "#8fa9dc"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 9vw, 5.75rem)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
-    fontVariation: "\"wdth\" 104"
+    fontFamily: "Saira, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, min(7.6vw, 10.5svh), 6rem)"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 125"
   headline:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 7vw, 5rem)"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
-    fontVariation: "\"wdth\" 104"
-  section:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Saira, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3rem"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
-    fontVariation: "\"wdth\" 104"
-  stamp:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "0"
-    fontVariation: "\"wdth\" 62"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 125"
   title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "Saira, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.75rem"
     fontWeight: 700
     lineHeight: 1.25
-    fontVariation: "\"wdth\" 92"
-  lede:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 600
-    lineHeight: 1.375
+    fontVariation: "'wdth' 75"
   body:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Saira, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.65
-    fontFeature: "\"kern\", \"liga\""
-  caption:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.5
   label:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
+    fontFamily: "Saira, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 700
-    letterSpacing: "0.08em"
+    letterSpacing: "0.14em"
+    fontVariation: "'wdth' 62"
+  button:
+    fontFamily: "Saira, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 800
+    letterSpacing: "0.02em"
+    fontVariation: "'wdth' 112"
 rounded:
-  focus: "6px"
-  field: "12px"
-  plate: "16px"
-  pill: "999px"
+  none: "0"
 spacing:
+  slab-offset: "0.4rem"
   gutter: "1.25rem"
   gutter-md: "2rem"
   section: "3rem"
   section-md: "4rem"
-  heading-gap: "2.25rem"
-  cell: "0.85rem 0.9rem"
+  band: "3.5rem"
+  frame: "72rem"
 components:
   button-primary:
-    backgroundColor: "{colors.signal-crimson}"
-    textColor: "{colors.crimson-ink}"
-    rounded: "{rounded.pill}"
-    padding: "0.7rem 1.35rem"
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.vermilion-ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    padding: "0.7rem 1.3rem"
   button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.signal-crimson}"
-    rounded: "{rounded.pill}"
-    padding: "0.7rem 1.35rem"
-  button-ghost-hover:
-    backgroundColor: "{colors.signal-crimson}"
-    textColor: "{colors.crimson-ink}"
-  section-number-chip:
-    backgroundColor: "{colors.signal-crimson}"
-    textColor: "{colors.crimson-ink}"
-    rounded: "{rounded.pill}"
-    height: "2.6rem"
-    padding: "0 0.5rem"
-  spec-row-hover:
-    backgroundColor: "{colors.crimson-blush}"
-  field:
-    backgroundColor: "{colors.sheet-white}"
-    textColor: "{colors.press-black}"
-    rounded: "{rounded.field}"
-    padding: "0.7rem 0.85rem"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.sumi-black}"
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    padding: "0.7rem 1.3rem"
+  slab:
+    backgroundColor: "{colors.sumi-black}"
+    textColor: "{colors.paper}"
+    typography: "{typography.display}"
+    rounded: "{rounded.none}"
+    padding: "0.3em 0.7em"
+  slab-accent:
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.vermilion-ink}"
+    rounded: "{rounded.none}"
+    padding: "0.3em 0.7em"
+  section-heading-number:
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.vermilion-ink}"
+    rounded: "{rounded.none}"
+    padding: "0 0.6rem"
+    width: "3.4rem"
+  section-heading-title:
+    backgroundColor: "{colors.sumi-black}"
+    textColor: "{colors.paper}"
+    typography: "{typography.headline}"
+    rounded: "{rounded.none}"
+    padding: "0.35rem 1.4rem 0.4rem 1rem"
+  card-row:
+    backgroundColor: "{colors.paper-shade}"
+    textColor: "{colors.sumi-black}"
+    rounded: "{rounded.none}"
+    padding: "0.8rem 1.1rem 0.9rem"
+  card-row-hero:
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.vermilion-ink}"
+  card-row-tag:
+    backgroundColor: "{colors.sumi-black}"
+    textColor: "{colors.paper}"
+    width: "5.5rem"
+  hud-cell:
+    backgroundColor: "{colors.paper-shade}"
+    textColor: "{colors.sumi-black}"
+    rounded: "{rounded.none}"
+    padding: "0.7rem 1rem 0.85rem"
+  hud-cell-hover:
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.vermilion-ink}"
+  facts-cell:
+    backgroundColor: "{colors.paper-shade}"
+    textColor: "{colors.sumi-black}"
+    rounded: "{rounded.none}"
+    padding: "0.65rem 1rem 0.8rem"
   plate:
-    backgroundColor: "{colors.plate-grey}"
-    rounded: "{rounded.plate}"
+    backgroundColor: "{colors.paper-shade}"
+    rounded: "{rounded.none}"
   card:
-    backgroundColor: "{colors.sheet-white}"
-    rounded: "{rounded.plate}"
-    padding: "1.25rem"
-  document-band:
-    backgroundColor: "{colors.signal-crimson}"
-    textColor: "{colors.crimson-ink}"
-    height: "3.5rem"
-  band-nav-link-active:
-    backgroundColor: "{colors.crimson-ink}"
-    textColor: "{colors.signal-crimson}"
-    rounded: "{rounded.pill}"
-    padding: "0.375rem 0.75rem"
-  persona-chip:
-    backgroundColor: "transparent"
-    textColor: "{colors.press-black}"
-    rounded: "{rounded.pill}"
-    padding: "0.375rem 0.75rem"
-  persona-chip-active:
-    backgroundColor: "{colors.signal-crimson}"
-    textColor: "{colors.crimson-ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.sumi-black}"
+    rounded: "{rounded.none}"
+  field:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.sumi-black}"
+    rounded: "{rounded.none}"
+    padding: "0.7rem 0.85rem"
+  ticker:
+    backgroundColor: "{colors.vermilion}"
+    textColor: "{colors.vermilion-ink}"
+    padding: "0.6rem 0"
 ---
 
-# Design System: Sakchote Khemmarach, Datasheet
+# Design System: Sakchote Khemmarach, Fight Card Datasheet
 
 ## Overview
 
-**Creative North Star: "The Living Datasheet"**
+**Creative North Star: "The Fight Card Datasheet"**
 
-The site documents a person the way an engineer documents a part worth specifying: a part number in a crimson document band, a revision history, numbered sections, captioned tables and figures. It is a printed spec sheet that has come alive. The facts sit in open, hairline-ruled tables rather than in slogans, and the play lives in motion and in small touches of colour: the name drops in letter by letter, a live oscilloscope trace runs under it and answers the pointer, section rules draw themselves and number chips pop as they scroll in.
+The site reads like a component datasheet that was typeset by whoever prints fight posters. The facts stay sober and exact (revision letters, figure numbers, spec tables, a signal trace), while the layout is loud: heavy wide capitals on black slabs, every slab leaning the same 7 degrees, each one sitting on a hard offset block of vermilion. The ground is warm paper in the default persona, and the first screen and the contact block flip to sumi black.
 
-The geometry is soft and modern against the strict document structure: pill buttons and chips, 16px plates and cards, 12px fields. One family, Archivo, does every job by moving along its width axis: a heavy, wide, mixed-case display for headings, condensed capitals only for printed marks, and a normal-width reading face at 17px with generous leading. Density is relaxed; whitespace and the 3px rules do the separating, not boxes or tinted bands.
+It is bold without being busy. Three colours do all the work, corners are never rounded, and depth comes from stacked blocks, never from blur. A light game-UI layer (ticker, stat cells with meters, a select chevron, a load curtain) gives the page a pulse, and every one of those effects runs once or only under the pointer.
 
-Every colour is a CSS variable, and the whole document re-skins in place through three persona themes (Datasheet, Night shift, Blueprint). The structure, type and motion never change between personas; only the variable values do.
+Three personas re-skin the same sheet through CSS variables: Datasheet (default), Night shift and Blueprint. Each carries a small easter egg that exists only in that persona.
 
 **Key Characteristics:**
-- One manufacturer colour per persona, used for the band, number chips, links, actions and the signal trace.
-- One highlighter colour per persona, used only for the reading-progress bar and text selection.
-- Numbered everything: sections 1 to n, and "Table n." and "Figure n." captions counted per page.
-- Open tables with hairline rows and a strong rule under the head; no cell boxes.
-- Soft geometry (pills, 16px plates) on a strict document grid.
-- Playful motion with a spring reserved for named moments; all of it off under reduced motion.
+- Three colours per persona: ink, paper, one accent. Components only use role variables.
+- One lean: every slab skews 7 degrees (`--slant: -7deg`); long text inside is counter-skewed upright.
+- Hard edges everywhere; depth is a solid offset block (0.3rem to 0.6rem), never a blur.
+- One type family, Saira, at three widths: wide and heavy for display, normal for reading, condensed for labels.
+- An inverted `.flip` field for the header band, the first screen, inner page heroes, the contact block and the footer.
+- Motion plays once on entry or answers the pointer; all of it stops under reduced motion.
 
 ## Colors
 
-A white sheet, near-black ink and one saturated manufacturer colour, with a highlighter yellow for the reading-progress bar and selection; each persona swaps the values but keeps the roles.
-
-The roles map to CSS variables in `app/globals.css`: `--paper`, `--paper-2`, `--ink`, `--ink-2`, `--rule`, `--hair`, `--accent`, `--accent-ink`, `--accent-soft`, `--pop`, `--pop-ink`, `--field-line`, plus `--shadow` (an RGB triplet used only inside hover shadows). Components only ever read the variables, never a persona's hex.
+Sumi black, warm paper and vermilion. Values live in `app/globals.css` under `:root, [data-theme="datasheet"]`; the other two personas replace the same variables.
 
 ### Primary
-- **Signal Crimson** (Datasheet `--accent`): the manufacturer colour. The sticky document band, section number chips, primary and ghost buttons, inline "more" links, the oscilloscope trace, focus rings, field focus borders, the active persona chip. **Crimson Ink** is the text on it.
-- **Night Coral** (Night shift `--accent`) and **Blueprint Yellow** (Blueprint `--accent`) fill the same role in the other personas, each with its own ink.
+- **Vermilion** (`--accent`): the accent as a fill. Offset blocks, number tags, the current role row, the ticker band, primary buttons, meter segments, focus outline, the left bar on stat and fact cells.
+- **Vermilion Ink** (`--accent-ink`): type on a vermilion fill. It is the sumi black, so vermilion blocks carry dark type.
+- **Vermilion Text** (`--accent-text`): the darker tone for accent-coloured text and links on paper, where full vermilion would be too light to read. `.text-accent` maps here.
+- **Vermilion Wash** (`--accent-soft`): a pale tint available as a quiet accent ground.
 
 ### Secondary
-- **Highlighter Yellow** (Datasheet and Night shift `--pop`): the reading-progress bar under the band, `::selection`. **Blueprint Salmon** takes this role on Blueprint, where yellow is already the accent.
-
-### Tertiary
-- **Crimson Blush** (Datasheet `--accent-soft`; Night Blush and Blueprint Wash in the others): the quiet tint behind hovered linking table rows and the 4px field focus halo.
+- **Marker Yellow** (`--pop`): a utility highlight only. Text selection and the scroll progress line under the header band. It is not a fourth brand colour and never fills a component.
 
 ### Neutral
-- **Sheet White / Night Sheet / Blueprint Sheet** (`--paper`): the page, cards and fields.
-- **Plate Grey / Night Plate / Blueprint Plate** (`--paper-2`): figure plates, the lightbox frame, the scrollbar track.
-- **Press Black / Night Ink / Blueprint Ink** (`--ink`, also `--rule`): body text, headings, and the 3px section rules and 2px table-head rules.
-- **Graphite** (`--ink-2`): secondary text, captions, labels, table-head text, placeholders.
-- **Hairline** (`--hair`): table row dividers, card and plate borders, the scope's dashed baseline.
-- **Field Line / Night Field Line / Blueprint Field Line** (`--field-line`): the resting stroke of text fields, darker than the hairline so an empty field reads as a control.
+- **Paper** (`--paper`): the page ground and ghost button fill.
+- **Sumi Black** (`--ink`, `--rule`): type, slab fills, 2px frames, 3px rules between entries.
+- **Paper Shade** (`--paper-2`): row, cell and plate grounds, one step off the page.
+- **Graphite** (`--ink-2`): secondary text, labels, meta lines.
+- **Hairline** (`--hair`): 1px table lines, empty meter segments, diagram dividers.
+- **Field Line** (`--field-line`): input borders at rest.
+- **Flip Shade, Flip Graphite, Flip Hairline, Flip Vermilion Text** (`--f-*`): the same roles inside a `.flip` field, where ink is the ground and paper is the type.
+
+### Personas
+- **Datasheet** (default): paper, sumi black, vermilion.
+- **Night shift**: Night Paper ground, Night Ink type, Night Coral accent. Dark scheme.
+- **Blueprint**: Blueprint Blue ground, Blueprint White type, Blueprint Yellow accent. Dark scheme; its highlight colour becomes a coral.
 
 ### Named Rules
-**The One Manufacturer Colour Rule.** Each persona has exactly one accent and it does all the signalling: band, chips, actions, trace. Nothing else is saturated except the highlighter.
+**The Three Colours Rule.** A persona is ink, paper and one accent. Shades of those three (`paper-2`, `ink-2`, `hair`) are allowed; a second hue is not.
 
-**The No Swipe Rule.** The highlighter colours only the reading-progress bar and text selection. No phrase in running text gets a marker swipe; emphasis comes from ink weight and the darker lead paragraph. The user removed the one swipe in About on 2026-12-09 as out of place.
+**The Role Variable Rule.** Components use `--paper`, `--ink`, `--accent` and friends, never a hex. That is what lets `.flip` and the personas re-skin everything for free.
 
-**The Variables Only Rule.** No component carries a hex colour. Add a persona by adding an entry to `data/themes.ts` (id, label, one-line note, and a paper/ink/accent swatch) and a matching `[data-theme="<id>"]` block in `app/globals.css` that sets every role variable, `color-scheme`, and `--shadow`. The pre-paint script in `app/layout.tsx` and the switch pick it up from the themes list.
+**The Two Vermilions Rule.** Accent as a fill is `--accent`; accent as text is `--accent-text`. Do not set small text in the fill tone.
 
 ## Typography
 
-**Display Font:** Archivo (variable, `wdth` axis loaded) with ui-sans-serif, system-ui fallback
-**Body Font:** Archivo
-**Label/Mono Font:** Archivo; there is no second family
+**Display Font:** Saira, width 125, weight 900 (with ui-sans-serif, system-ui, sans-serif)
+**Body Font:** Saira, normal width, weight 400
+**Label Font:** Saira, width 62, weight 700
 
-**Character:** One grotesque stretched along its width axis. Wide and heavy (wdth 104, weight 800, tight tracking) it is the confident, friendly display; squeezed to wdth 62 in capitals it becomes the printed part-number stamp; at normal width it is an easy 17px reading face.
+**Character:** One variable family pushed to both ends of its width axis. Wide and heavy for names and titles, plain for reading, tightly condensed and tracked for labels, so the contrast comes from width instead of from a second typeface. Loaded once through `next/font` with the `wdth` axis in `app/layout.tsx`; roles are set by `--f-*` (family), `--fv-*` (width) and `--fw-*` (weight).
 
 ### Hierarchy
-- **Display** (800, clamp(3rem, 9vw, 5.75rem), 1.02, wdth 104, -0.035em, mixed case): the person's name in the hero only, set letter by letter so each letter can drop in.
-- **Headline** (800, clamp(2.5rem, 7vw, 5rem), 1.02, wdth 104): detail-page and index-page titles, always followed by a drawn 3px rule. The 404 numeral uses the same face in crimson.
-- **Section** (800, 2.25rem rising to 3rem from 768px, wdth 104): numbered section titles beside their number chip. Organisation names in linking tables use the same face at 1.5rem to 1.875rem.
-- **Stamp** (800, wdth 62, uppercase, 0.9 line-height, no tracking): printed marks only: the part number in the band (1.5rem) and the revision letters in Table 1 (1.875rem to 2.25rem, crimson).
-- **Title** (700, 1.5rem, wdth 92): project titles beside figures; detail-nav titles at 1.125rem.
-- **Lede** (600, 1.25rem rising to 1.5rem, snug leading): the one-line summary under the hero name and the company line under detail titles.
-- **Body** (400, 1.0625rem, 1.65, max 66ch; detail prose column 68ch): all reading text. Kerning and ligatures on. Numbers in tables use tabular lining figures.
-- **Caption** (400, 0.8125rem, graphite, under the table): "Table n." captions; figure captions at 0.875rem with "Figure n." in semibold ink.
-- **Label** (700, 0.75rem, 0.08em tracking, uppercase, graphite): table column heads, the persona legend, "At a glance", detail-nav direction, the scope readout.
+- **Display** (900, width 125, `clamp(1.5rem, min(7.6vw, 10.5svh), 6rem)`, line-height 1, tracking -0.02em, uppercase): the name on the first screen. It scales with window height as well as width. Inner page titles use the same role at `clamp(1.35rem, 4.9vw, 3.5rem)`.
+- **Headline** (900, width 125, `clamp(1.2rem, 5.6vw, 1.875rem)` rising to 3rem from 768px, uppercase): section titles on their slab. Row and block names use it at 1.5rem to 2.25rem.
+- **Stamp** (900, width 125, tracking 0, line-height 0.95, uppercase): revision letters, plate numbers, the ticker, the header mark.
+- **Title** (700, width 75, 1.5rem rising to 1.75rem, tight leading): role and degree headings inside an entry.
+- **Body** (400, 1.0625rem, line-height 1.65): running text, capped at 66ch by `.measure`. Lead lines are 600 at 1.25rem to 1.5rem.
+- **Button** (800, width 112, 1rem, tracking 0.02em, uppercase): buttons and the inline "read more" link (0.9375rem).
+- **Label** (700, width 62, 0.875rem, tracking 0.14em, uppercase, graphite): table heads, dates, breadcrumbs, tag runs (tracking 0.1em). Small notes and captions are 0.875rem at normal width.
+- Numbers use tabular lining figures (`.num`).
 
 ### Named Rules
-**The Width Axis Rule.** Hierarchy comes from Archivo's width and weight, never from a second family. Wide (104) for headings, condensed (62) for stamps, 92 for titles, normal for reading.
+**The One Family Rule.** Saira only. Hierarchy is made with width and weight, never with a second typeface.
 
-**The Stamp Is A Mark Rule.** Condensed capitals are reserved for printed marks (part number, revision letters). Headings stay mixed case.
-
-**The Numbered Document Rule.** Home sections are numbered 1 to n in chips. Every table carries a bottom caption beginning "Table n." and every figure a caption beginning "Figure n.", numbered in reading order per page, restarting at 1 on each detail page.
+**The Upright Rule.** Display capitals may lean with their slab. Anything longer than a name sits in `.upright` so it reads straight.
 
 ## Layout
 
-A single centred column, max 72rem (`max-w-6xl`), with 1.25rem gutters that open to 2rem from 768px. Home sections stack in a fixed order with 3rem vertical padding, 4rem from 768px; each opens with its numbered heading and 2.25rem of space below the rule. Sections sit directly on the page colour, separated by space and their own 3px rule, never by background bands.
+A single centred frame, 72rem wide, with 1.25rem gutters (2rem from 768px). Sections stack with 3rem of vertical padding (4rem from 768px). Entries inside a section are two columns from 768px, a 17rem identity column beside the text; project blocks use a 7 to 5 split on a 12 column grid and alternate sides. Entries are separated by a 3px ink rule, not by boxes.
 
-Inside a section the common split is two columns from 768px (`md:grid-cols-2`, or 5fr/7fr in the hero, 7fr/5fr for project figures) collapsing to one. Detail pages put a 68ch prose column beside a side column from 1024px. Tables run full width of their column with 0.85rem by 0.9rem cells; their row-header column is 34%, fixed at 11rem from 768px. The sticky band is 3.5rem tall and `scroll-padding-top` is 5rem so anchors land clear of it.
+The header band is sticky, 3.5rem tall, on a `.flip` field, with a 3px scroll progress line on its bottom edge.
 
-Breakpoints are Tailwind's defaults: 640px, 768px, 1024px, 1280px. The band's contents links appear from 768px; below that a Menu pill opens a numbered contents list.
+**The first screen.** One window tall (`100svh` minus the band): name slab, signal trace, summary with two actions beside the revision history rows, ticker on the bottom edge. Its type and spacing clamp against `svh` so it fits short laptops, and rows tighten below 840px of height. From 1100px wide and 740px tall it is pinned (`position: sticky`) while the rest of the page, `.after-hero`, slides over it with a vermilion top edge and the hero recedes (scale 0.92, fades to 0.25). Below that size it scrolls normally. There is no scroll snapping anywhere.
+
+A leaning container moves its top right and its bottom left, so leaning groups carry side margin (`.card-rows` 1.6rem, `.hud` 0.6rem). Long lists lean row by row (`.card-rows.each`) instead of as one block.
+
+Breakpoints in use: 640px, 768px, 1024px, 1280px, plus the pin condition above.
+
+**The check after layout work.** Scan every page from 360px to 1920px wide for clipped text and sideways scroll, and confirm the first screen fits at 1366x768 with nothing cut off.
 
 ## Elevation & Depth
 
-Flat at rest. Depth is conveyed by rules (3px section and title rules, 2px table-head rules, 1px hairlines) and by the plate-grey fill of figures. Shadows appear only as a response to hover, are soft and dark (never coloured, never glowing), and are tinted per persona through the `--shadow` triplet.
+No blurred shadows. Depth is a second solid block: an element sits on a hard offset copy of itself in the accent (or in ink when the element is already accent).
 
 ### Shadow Vocabulary
-- **Button lift** (`box-shadow: 0 8px 20px -8px rgb(var(--shadow) / 0.45)`): under a hovered button as it rises 2px.
-- **Plate lift** (`box-shadow: 0 18px 40px -18px rgb(var(--shadow) / 0.45)`): under a hovered figure plate as it rises 4px.
-- **Field halo** (`box-shadow: 0 0 0 4px var(--accent-soft)`): the focus ring of a text field; a flat blush halo, not a blur.
+- **Slab stack** (`box-shadow: 0.4rem 0.4rem 0 var(--accent)`): title slabs, cards, the toast. `0.45rem` on section titles.
+- **Ink stack** (`box-shadow: 0.35rem 0.35rem 0 var(--ink)`): buttons at rest; ghost buttons use the accent instead.
+- **Lift** (`translate -0.3rem -0.3rem` with `0.45rem` to `0.6rem` accent block): rows and plates under the pointer.
+- **Diagram frame** (`box-shadow: 0.5rem 0.5rem 0 var(--accent)`).
+- **Focus field** (`box-shadow: 0.3rem 0.3rem 0 var(--accent)`): inputs on focus.
 
 ### Named Rules
-**The Flat Until Touched Rule.** Nothing casts a shadow at rest. A shadow is the visible half of a hover lift and leaves with it.
+**The Closing Block Rule.** A button moves toward its offset block on hover (0.15rem) and lands on it when pressed (0.35rem, shadow 0). Rows and plates do the opposite and lift away. Pressing closes, pointing lifts.
+
+**The Solid Block Rule.** Offsets are always solid, zero blur, and always down and to the right.
 
 ## Shapes
 
-Soft geometry on a strict sheet. Four radii and nothing between them: fully round pills (999px) for buttons, chips, band links, list bullets and the section number chips; 16px for figure plates, cards, the persona panel, detail-nav cells and the lightbox frame; 12px for text fields; 6px on the focus outline. Borders are 1px hairlines on plates, cards and fields (1.5px on fields), 2px on pill buttons and persona chips. Rules are straight, square-ended bars: 3px under section and page titles and atop the footer, 2px under table heads and h3s.
+Every corner is square. Frames are 2px ink lines; entry dividers are 3px; table lines are 1px hairlines. The recurring silhouette is the parallelogram: `skewX(-7deg)` on slabs, number tags, buttons, rows, stat cells, nav items, the small square separators between tags, and the ticker text. The seal is the one rotated square (7 degrees the other way). Hatching (`repeating-linear-gradient`) marks empty or failed states in plates and diagrams.
 
-Drawn arrows (`components/Arrow.tsx`) are 24px-grid SVG strokes at weight 2 with square caps, sized to 1em of the surrounding text, in four directions: right, left, down, out.
+**The Section Seam Rule.** Sections are told apart quietly. Section grounds alternate between paper and the darker paper tone (`.ground-2`); the change of tone is the divider. Each title card sits exactly centred on that seam, half above and half below at any width (`.sheet-h2`, `translate: 0 -50%`). Two exceptions: About follows the ticker, so its title stays inside (`inset`); Contact is a black field, so its card is vermilion (`tone="accent"`). Inside a section, items are separated by a graphic, never a plain rule: Experience is a timeline (`.timeline`, `.tl-item`, `.tl-node`) with an arrowhead at "now" and a node per role carrying its revision letter, filled when the role is still running; projects are separated by a strip of leaning grey slashes (`.project-item`), each project is an image and a text column of equal height with the link pinned to the bottom, and the section ends on one large button to all projects (`.btn-lg`) with no list of names. The user arrived here on 2026-12-20 after rejecting, in order: one flat ground ("very hard to distinct"), full-width black title bands ("too obvious"), titles with a gap below the seam ("looks bad"), and black rules between items. They also had the pinned first screen with the page sliding over it removed. Do not bring any of those back.
+
+**The Return Rule.** Coming back to a page is instant and exact. `components/ScrollMemory.tsx` saves the scroll position in session storage while scrolling, at the moment of any click on a link, button or clickable block, and when the page is hidden; it keys each position to the browser history entry (Navigation API, with the page address as fallback), so two visits to the same page keep separate positions. Scrolling is instant by default; only the header section links turn smooth scrolling on for one jump (`smoothOnce` in `components/Header.tsx`). Every role, project, award and school entry has its own anchor id (`role-`, `project-`, `award-`, `school-` plus the slug), and a case study breadcrumb points at that anchor, acting as Back when the visitor came from there (`components/BackLink.tsx`). Hover-lift (`.lift`) is applied only by `components/CardLink.tsx`, which also makes the block clickable, so a hover never promises a click that does nothing. Do not add global `scroll-behavior: smooth`.
+
+**The One Lean Rule.** The only angle is 7 degrees, taken from `--slant` and `--unslant`. No second skew, no rounding, no circles as containers.
 
 ## Components
 
 ### Buttons
-Confident pills that rise to meet the pointer.
-- **Shape:** pill (999px), 2px crimson border, 0.7rem by 1.35rem, 700 weight at 1rem; navigating buttons end in a drawn arrow.
-- **Primary:** crimson fill, crimson-ink text. Used for the resume download and form submit.
-- **Ghost:** transparent with crimson text and border; fills crimson on hover.
-- **Hover / Active:** rises 2px with the button-lift shadow; the arrow travels 3px in its direction (down for downloads). Press settles to scale 0.97. Disabled is 55% opacity with no motion. Focus uses the global 2.5px crimson outline, 3px offset, 6px radius.
+- **Shape:** leaning slab, 2px ink border, square corners, padding 0.7rem 1.3rem, wide heavy capitals.
+- **Primary:** vermilion fill, dark type, ink offset block.
+- **Ghost:** paper fill, ink type, vermilion offset block.
+- **Hover / Active:** slides toward the block, then closes onto it; the arrow icon travels 3px; a light stripe crosses once.
+- **Focus:** 3px vermilion outline, 3px offset (global).
+- **Inline link (`.more`):** button type in vermilion text with an arrow that travels 6px; underlines on hover.
 
-### More links
-Inline "Read the case study" style links: crimson 700 text with a right arrow that travels 5px on hover while the text underlines.
+### Section heading (`SectionHeading`, `.sheet-h2`)
+A vermilion number tag beside a black title slab on a vermilion offset block. Both slam in from the left as they scroll into view. Sub-headings (`.sheet-h3`) are plain with a 3px rule beneath.
 
-### Chips
-- **Section number chip:** crimson pill at least 2.6rem square, 1.15rem 800 tabular numeral. Pops in with a spring when its heading scrolls into view.
-- **Persona chip:** pill with a 2px hairline border, 0.875rem bold label, and a 16px conic swatch (paper, ink, accent) that turns 180deg on hover. Hover lifts 2px and borders crimson on the spring; active is filled crimson with `aria-pressed`.
+### Title slab (`.title-slab slab stack`)
+The page title as one whole leaning slab on its vermilion offset block; every edge of both is visible, nothing runs off the frame. Used for the name on the first screen and for inner page titles in `DetailHero`.
 
-### Cards / Containers
-- **Corner Style:** 16px.
-- **Background:** card on the page colour; plate on plate grey.
-- **Shadow Strategy:** flat; plates lift on hover (see Elevation).
-- **Border:** 1px hairline.
-- **Internal Padding:** 1.25rem for cards and detail-nav cells; images inside plates are contained with 0.75rem inset and zoom to 1.04 on hover.
+### Fight card rows (`.card-rows`, `.card-row`)
+A stack of leaning rows: a black tag cell with a vermilion right edge, then the body. `.hero` inverts one row to vermilion (the current role). `.minor` gives a quieter outlined tag for lesser results. `.each` leans rows one by one for long or two-column lists (awards). On hover a row lifts onto a vermilion block and a chevron appears at its left.
 
-### Inputs / Fields
-- **Style:** page-colour fill, 1.5px field-line stroke, 12px radius, 0.7rem by 0.85rem, inherits the body font.
-- **Hover:** stroke darkens to ink.
-- **Focus:** stroke turns crimson with the 4px blush halo; no outline.
+### Stat cells (`StatHud`, `.hud`, `.meter`)
+Four leaning cells with a vermilion left bar, a label, a counted-up number and a ten-segment meter. Counts come from the data files. Hover fills the cell with vermilion.
 
-### Spec tables
-The core of the sheet. Open rows with 1px hairline dividers, a 2px ink rule under an uppercase label head, bold row headers, a bottom caption. Rows that link somewhere (the whole row is the hit area) tint to blush and nudge their last cell 6px right on hover; in Table 1 the revision letter spins once on its Y axis with the spring.
+### Facts (`.facts`)
+The status bar under an inner page title: labelled cells on paper shade with a vermilion left bar. This is the one place role, timeline and stack are stated.
 
-### Navigation
-- **Document band:** sticky, 3.5rem, solid crimson. Part-number stamp (tilts -3deg and grows on hover) and name on the left; contents links as pills that tint on hover and fill crimson-ink when their section is active; a ringed Resume pill; the revision and date from 1280px. A 3px highlighter progress bar fills along its bottom edge as the page scrolls.
-- **Mobile:** a Menu pill opens a numbered contents list whose items rise in with a 40ms stagger.
-- **Detail nav:** previous/next as 16px cards that fill crimson and rise 4px on hover, arrows nudging outward.
-- **Breadcrumb:** small graphite text with a slash separator, crimson on hover.
+### Project block (`ProjectFigure`, `.plate`, `.plate-no`)
+A framed image plate with a stamped index number on its corner, a title, one optional metric slab, a tagline and a "read more" link. No tag rows.
 
-### Signal Trace (signature)
-A live oscilloscope trace under the hero name: a 3px crimson tapered sine over a dashed hairline baseline, ending on a 3px rule that draws in on load. It plays on load, then eases to a stop four seconds after the last pointer activity so nothing moves beside text being read; pointer movement over the hero wakes it, x setting frequency and y amplitude, eased toward the target each frame, with a "CH1 · f Hz · a V" label readout. Decorative (`aria-hidden`), paused off screen, static under reduced motion.
+### Card (`.card`)
+A 2px ink frame on paper with a vermilion offset block. Used for the persona picker and the project count strip.
 
-### Persona Switch (signature)
-A 16px card closing section 1 ("Pick a persona") and a compact copy in the footer. Choosing a persona sets `data-theme`, saves it, and, where view transitions exist, spreads the new theme out as a circle from the click point over 0.7s.
+### Spec table (`.spec`)
+Label-style heads over a 3px rule, hairline rows, bold row headers. Clickable rows (`.go`) invert to ink with a vermilion bar drawing in from the left.
+
+### Tags (`.tags`)
+A single inline run of condensed uppercase labels separated by small leaning vermilion squares. Not chips: no fill, no border, no pill.
+
+### Fields (`.field`)
+Square, 2px field-line border, paper ground. Border goes to ink on hover; on focus it gains a vermilion offset block.
+
+### Navigation (`Header`)
+A flipped sticky band: the initials on a vermilion slab, leaning condensed uppercase links, a bordered resume link, and a numbered list on small screens. `ScrollMemory` and `BackLink` return the reader to the exact scroll position when they go back.
+
+### Ticker, signal and seal
+`Ticker` is a vermilion band of stamp capitals scrolling along the bottom of the first screen; it pauses under the pointer. `Waveform` draws a live signal under the name, and its shape changes with the persona. `Seal` is a rotated square stamp and a button; what it does depends on the persona.
+
+### Background art (`.art-chip`, `.art-circuit`)
+A faint line drawing of a chip package, lower right of the first screen, 13 percent opacity, rotated 7 degrees, shown from 1024px. It never crosses the name or the signal. From 1680px a second, smaller drawing (a filter and a buffer amplifier) sits in the left margin beside the signal, drawn the same way; its width follows the margin so it never reaches the text column.
+
+### Emphasis (`.ink-line`)
+Semibold text with a 2px vermilion underline that draws in once as it scrolls into view.
+
+### Diagrams (`components/diagrams`, `.qd-*`)
+Interactive figures inside case studies, built from the same parts: a card frame on an offset block, leaning label-type controls, square cells, hatching for failed states, a note line. To add one: write a client component in `components/diagrams/`, add its id to `DiagramId` in `data/content.ts`, register it in the `diagrams` map in `components/ContentRenderer.tsx`, then place a `{ type: "diagram", id, caption, steps? }` block in the content. The caption must explain the figure in words, and the diagram must hold a meaningful still state under reduced motion.
+
+### Personas and easter eggs
+A persona is an entry in `data/themes.ts` plus a `[data-theme="<id>"]` block of the same variables in `app/globals.css`, including the `--f-*` values for flipped fields. `PersonaSwitch` applies it and the saved choice is restored before first paint. To add one: add the theme entry (id, label, note, egg, swatch), add the variable block, add the `.only-<id>` display rules, and give `Waveform` a signal shape for it.
+
+An easter egg is something that exists in one persona only, described in that theme's `egg` field and built with `.only-<id>` elements or `[data-theme]` rules. Datasheet: sine signal, a REV seal that stamps APPROVED. Night shift: heartbeat signal, crescent seal, live clock in the band, blinking caret after the name, an extra ticker line. Blueprint: drafting grid, square signal, a seal that toggles rulers, a dimension line under the name, dashed frames, centre lines after section titles, a title block in the footer, crosshair cursor. An egg is a reward for switching, never a fix for a plain default.
+
+### Motion
+- **On load, once:** three leaning slabs clear the screen (0.55s); the name's letters drop in (0.55s, spring, 26ms apart); slabs wipe in from the left (0.7s); blocks rise 14px (0.7s); rows slam in from the right (0.5s).
+- **On scroll, once per element, only where scroll timelines are supported:** section headings slam in, `.reveal` blocks rise 26px, the ink line draws, the progress line grows, the pinned hero recedes. Without support everything is simply visible.
+- **Under the pointer:** rows and plates lift, buttons close, a stripe crosses the button, the select chevron nudges, revision letters flip, `Tilt` leans content toward the pointer.
+- **Continuous:** only the ticker (26s loop, pauses on hover), the signal trace (stops when off screen) and the night caret.
+- **Between states:** page changes wipe in on the diagonal (0.5s); a persona change spreads from the click point (0.7s) and a toast confirms it (1.9s).
+- **Easing:** `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)` for movement, `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` for impacts.
+- **Reduced motion:** all animations and transitions are off, the curtain and progress line are removed, smooth scrolling is off, and the script-driven pieces (signal, count-up, tilt, view transitions) do not start.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for every hover, lift, nudge, reveal and draw, at 0.2s to 0.9s.
-- **Do** keep `--ease-spring` (cubic-bezier(0.34, 1.56, 0.64, 1)) for the named playful moments only: the name drop, the number-chip pop, the revision-letter flip and the persona chips.
-- **Do** put scroll-driven motion (section rules, chip pops, `.reveal`, the progress bar) inside `@supports (animation-timeline: view())` so content is fully visible where it is unsupported.
-- **Do** switch every animation and transition off under `prefers-reduced-motion: reduce`, including the view transition, the progress bar and the signal trace's loop.
-- **Do** caption every table "Table n." below it and every figure "Figure n.", numbered in reading order on each page.
-- **Do** set numbers in tables with tabular lining figures.
-- **Do** read every colour from the persona variables, and add a persona through `data/themes.ts` plus a `[data-theme]` block.
-- **Do** use the four radii only: 999px pills, 16px plates and cards, 12px fields, 6px focus outline.
-- **Do** let continuous motion settle: anything that loops beside reading text (the signal trace) comes to rest when the pointer is idle.
+- **Do** build with the three role colours and their shades through the CSS variables, so `.flip` and every persona keep working.
+- **Do** take every angle from `--slant` (7 degrees) and put long text in `.upright`.
+- **Do** keep corners square and make depth with a solid offset block, down and to the right.
+- **Do** set titles in wide heavy Saira capitals, body at normal width, labels condensed and tracked.
+- **Do** use `--accent-text` for accent-coloured text and `--accent` for fills.
+- **Do** make entry motion play once and give every animated piece a complete still state.
+- **Do** state a project's role, timeline and stack once, in the facts bar on its own page.
+- **Do** scan pages from 360px to 1920px wide for clipped text and sideways scroll after layout work, and confirm the first screen fits at 1366x768.
+- **Do** make the default persona stronger when it feels plain.
 
 ### Don't:
-- **Don't** use gradient text.
-- **Don't** add glow, glassmorphism or backdrop blur; hover shadows are soft, dark and drop away with the hover.
-- **Don't** type Unicode arrows in UI; use the drawn `Arrow` component.
-- **Don't** use a monospace face or code styling as costume; data reads in Archivo with tabular figures.
-- **Don't** tint section backgrounds into bands; the crimson document band is the only filled band.
-- **Don't** set headings in condensed capitals; the stamp face is for printed marks.
-- **Don't** put a spring on ordinary hovers.
-- **Don't** box table cells; rows are separated by hairlines only.
+- **Don't** use pills or rounded cards. No border radius on any container, button, tag or field.
+- **Don't** lay a full-screen dot or grid texture over the default persona. The drafting grid belongs to Blueprint only; the default gets one piece of corner art at most.
+- **Don't** use em dashes or typed arrows in copy. Use commas, full stops and the arrow icon.
+- **Don't** repeat metadata tag rows (role, timeline, stack) on project blocks.
+- **Don't** add scroll snapping. The first screen is pinned and covered; the scroll stays free.
+- **Don't** add another persona to fix a plain default.
+- **Don't** introduce a second typeface, a second accent hue, a second angle or a blurred shadow.
+- **Don't** set small text in full vermilion on paper.
+- **Don't** let anything loop forever besides the ticker, the signal and the night caret.

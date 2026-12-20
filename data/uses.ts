@@ -45,7 +45,7 @@ export const usesCategories: UsesCategory[] = [
     items: [
       {
         name: "Arch Linux",
-        description: "Main daily-driver — btw.",
+        description: "Main daily driver, btw.",
       },
       {
         name: "Windows",
@@ -77,7 +77,7 @@ export const usesCategories: UsesCategory[] = [
       },
       {
         name: "GitKraken",
-        description: "Visual git client — used occasionally.",
+        description: "Visual git client, used occasionally.",
         link: "https://www.gitkraken.com",
       },
     ],
@@ -112,7 +112,7 @@ export const usesCategories: UsesCategory[] = [
     items: [
       {
         name: "Floorp",
-        description: "Primary browser — Firefox-based.",
+        description: "Primary browser, Firefox-based.",
       },
       {
         name: "Discord",
@@ -124,7 +124,7 @@ export const usesCategories: UsesCategory[] = [
       },
       {
         name: "Slack",
-        description: "Work chat — rarely.",
+        description: "Work chat, rarely.",
       },
       {
         name: "ClickUp",

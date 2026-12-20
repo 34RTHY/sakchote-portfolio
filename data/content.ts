@@ -18,4 +18,8 @@ export type ContentBlock =
   | { type: "heading"; value: string }
   | { type: "image"; src: string; caption?: string }
   | { type: "gallery"; title?: string; images: { src: string; caption?: string }[] }
-  | { type: "attachments"; title?: string; items: Attachment[] };
+  | { type: "attachments"; title?: string; items: Attachment[] }
+  /** An interactive diagram from components/diagrams, named by id, with a caption that also explains it in words. */
+  | { type: "diagram"; id: DiagramId; caption: string; steps?: string[] };
+
+export type DiagramId = "batch-queue";

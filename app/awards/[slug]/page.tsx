@@ -6,6 +6,8 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
+import DetailHero from "@/components/DetailHero";
 
 export function generateStaticParams() {
   return awards.map((a) => ({ slug: a.slug }));
@@ -20,7 +22,8 @@ export async function generateMetadata({
   const award = awards.find((a) => a.slug === slug);
   if (!award) return {};
   return {
-    title: `${award.title} — ${siteConfig.name}`,
+    title: `${award.title} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/awards/${slug}` },
     description: award.detail,
   };
 }
@@ -39,40 +42,22 @@ export default async function AwardPage({ params }: Props) {
   const next = index < awards.length - 1 ? awards[index + 1] : null;
 
   return (
-    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
-        <span aria-hidden="true"> / </span>
-        <Link href="/#awards" className="hover:text-accent">Awards</Link>
-      </nav>
-
-      <h1 className="cond text-[clamp(2.25rem,6vw,4.25rem)]">{award.title}</h1>
-      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
-      <p className="semi text-xl md:text-2xl font-semibold mt-3">
-        {award.event} <span className="text-ink-2 font-normal">·</span>{" "}
-        <span className="num">{award.date}</span>
-      </p>
-
-      <table className="spec mt-8 max-w-4xl">
-        <caption>Table 1. Award summary.</caption>
-        <tbody>
-          <tr>
-            <th scope="row">Event</th>
-            <td>{award.event}</td>
-          </tr>
-          <tr>
-            <th scope="row">Date</th>
-            <td className="num">{award.date}</td>
-          </tr>
-          <tr>
-            <th scope="row">Detail</th>
-            <td>{award.detail}</td>
-          </tr>
-        </tbody>
-      </table>
-
+    <article>
+      <DetailHero
+        crumbs={[
+          { label: siteConfig.partNumber, href: "/" },
+          { label: "Awards", href: `/#award-${slug}` },
+        ]}
+        title={award.title}
+        lead={award.detail}
+        facts={[
+          { label: "Organiser", value: award.event },
+          { label: "Date", value: <span className="num">{award.date}</span> },
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-2 pb-16">
       {award.image && (
-        <figure className="mt-10">
+        <figure className="mt-12">
           <div className="plate relative h-64 md:h-96 overflow-hidden">
             <Image
               src={award.image}
@@ -100,6 +85,7 @@ export default async function AwardPage({ params }: Props) {
         next={next ? { slug: next.slug, title: next.title } : null}
         basePath="/awards"
       />
+      </div>
     </article>
   );
 }

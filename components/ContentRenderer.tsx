@@ -1,13 +1,16 @@
 import Image from "next/image";
-import type { ContentBlock, AttachmentKind } from "@/data/content";
+import type { ContentBlock, AttachmentKind, DiagramId } from "@/data/content";
 import ImageLightbox from "@/components/ImageLightbox";
+import BatchQueue from "@/components/diagrams/BatchQueue";
+
+const diagrams: Record<DiagramId, React.ComponentType> = { "batch-queue": BatchQueue };
 import Arrow from "@/components/Arrow";
 
 interface ContentRendererProps {
   content: ContentBlock[];
   /** Number of the first figure in this content, so captions continue a page's running count. */
   figureStart?: number;
-  /** Number of the first table in this content; detail pages already show Table 1. */
+  /** Number of the first table in this content; captions count from here. */
   tableStart?: number;
 }
 
@@ -24,7 +27,7 @@ const kindIcons: Record<AttachmentKind, { icon: string; label: string }> = {
 /** Count the figures a content list will render, so later figures on the page can continue the numbering. */
 export function countFigures(content: ContentBlock[] = []): number {
   return content.reduce(
-    (n, b) => n + (b.type === "image" ? 1 : b.type === "gallery" ? b.images.length : 0),
+    (n, b) => n + (b.type === "image" || b.type === "diagram" ? 1 : b.type === "gallery" ? b.images.length : 0),
     0
   );
 }
@@ -38,7 +41,7 @@ function Caption({ n, text }: { n: number; text?: string }) {
   );
 }
 
-export default function ContentRenderer({ content, figureStart = 1, tableStart = 2 }: ContentRendererProps) {
+export default function ContentRenderer({ content, figureStart = 1, tableStart = 1 }: ContentRendererProps) {
   let figure = figureStart - 1;
 
   return (
@@ -108,6 +111,25 @@ export default function ContentRenderer({ content, figureStart = 1, tableStart =
                 })}
               </div>
             </div>
+          );
+        }
+        if (block.type === "diagram") {
+          const Diagram = diagrams[block.id];
+          const n = ++figure;
+          return (
+            <figure key={i} className="diagram-figure">
+              <Diagram />
+              <figcaption className="mt-3 text-sm text-ink-2">
+                <span className="font-semibold text-ink">Figure {n}.</span> {block.caption}
+              </figcaption>
+              {block.steps && (
+                <ol className="list-decimal marker:text-accent marker:font-bold pl-6 mt-3 space-y-1 text-[0.95rem] leading-snug">
+                  {block.steps.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ol>
+              )}
+            </figure>
           );
         }
         if (block.type === "attachments") {

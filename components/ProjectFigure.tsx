@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import Tilt from "@/components/Tilt";
+import CardLink from "@/components/CardLink";
 import Arrow from "@/components/Arrow";
 
 interface ProjectFigureProps {
@@ -9,53 +11,61 @@ interface ProjectFigureProps {
   label: string;
   /** Load the image eagerly (first figure on a page). */
   priority?: boolean;
+  /** Put the plate on the right, so a list of projects alternates sides. */
+  flip?: boolean;
 }
 
-/** A project shown as a datasheet figure: a plate with caption beside a short spec. */
-export default function ProjectFigure({ project, label, priority }: ProjectFigureProps) {
+/** A project: a numbered image beside its result and summary, the two the same height. Role, timeline and stack live on the case-study page. */
+export default function ProjectFigure({ project, label, priority, flip }: ProjectFigureProps) {
   const href = `/projects/${project.slug}`;
+  const no = (label.match(/\d+/)?.[0] ?? "").padStart(2, "0");
   return (
-    <article className="lift reveal grid gap-6 md:grid-cols-[7fr_5fr] md:gap-10 py-9 border-t border-hair first:border-t-0 first:pt-0">
-      <figure>
-        <Link href={href} className="plate block relative aspect-[16/10] overflow-hidden" tabIndex={-1} aria-hidden="true">
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 640px, 100vw"
-              className="object-contain p-3"
-              priority={priority}
-            />
-          ) : (
-            <span className="absolute inset-0 grid place-items-center cond text-4xl text-ink-2 p-6 text-center">{project.title}</span>
+    <CardLink href={href} id={`project-${project.slug}`} className="project-item reveal grid gap-6 md:grid-cols-2 md:gap-10 items-stretch py-8 md:py-10 first:pt-2 last:pb-2">
+      <figure className={flip ? "md:order-2" : ""}>
+        <div className="relative">
+          {no && (
+            <span aria-hidden="true" className="plate-no stamp text-2xl md:text-3xl num">
+              {no}
+            </span>
           )}
-        </Link>
-        <figcaption className="mt-2 text-sm text-ink-2">
-          <span className="font-semibold text-ink">{label}.</span> {project.title}
-        </figcaption>
+          <Tilt>
+            <Link href={href} className="plate block relative aspect-[16/9] overflow-hidden" tabIndex={-1} aria-hidden="true">
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 640px, 100vw"
+                  className="object-contain p-3"
+                  priority={priority}
+                />
+              ) : (
+                <span className="absolute inset-0 grid place-items-center cond text-4xl text-ink-2 p-6 text-center">{project.title}</span>
+              )}
+            </Link>
+          </Tilt>
+        </div>
       </figure>
 
-      <div>
-        <h3 className="semi text-2xl font-bold leading-tight">
-          <Link href={href} className="no-underline hover:underline hover:text-accent">
-            {project.title}
-          </Link>
-        </h3>
-        {project.metric && <p className="mt-2 font-semibold text-accent">{project.metric}</p>}
-        <p className="mt-3 leading-relaxed">{project.tagline}</p>
-        <dl className="mt-4 grid grid-cols-[6.5rem_1fr] border-t border-hair text-[0.95rem]">
-          <dt className="py-2 font-semibold border-b border-hair">Role</dt>
-          <dd className="py-2 border-b border-hair">{project.role}</dd>
-          <dt className="py-2 font-semibold border-b border-hair">Timeline</dt>
-          <dd className="py-2 border-b border-hair num">{project.timeline}</dd>
-          <dt className="py-2 font-semibold">Stack</dt>
-          <dd className="py-2">{project.stack.slice(0, 6).join(", ")}</dd>
-        </dl>
-        <Link href={href} className="more mt-4">
+      {/* The text column is as tall as the image: title at its top edge, link at its bottom edge */}
+      <div className="flex flex-col justify-between gap-5">
+        <div>
+          <h3 className="cond text-2xl md:text-3xl leading-[1.05] [overflow-wrap:anywhere]">
+            <Link href={href} className="no-underline hover:text-accent">
+              {project.title}
+            </Link>
+          </h3>
+          {project.metric && (
+            <p className="mt-4 ml-1">
+              <span className="slab slab-accent semi font-bold uppercase tracking-wider text-[0.8rem] leading-snug">{project.metric}</span>
+            </p>
+          )}
+          <p className="mt-4 leading-relaxed">{project.tagline}</p>
+        </div>
+        <Link href={href} className="more self-start">
           Read the case study <Arrow dir="right" />
         </Link>
       </div>
-    </article>
+    </CardLink>
   );
 }
