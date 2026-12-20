@@ -248,23 +248,13 @@ a {
   box-shadow: 0.4rem 0.4rem 0 var(--ink);
 }
 
-/* The title slab bleeds off the left edge of the frame */
+/* The title slab: the page title as one whole leaning card on its offset block. Nothing runs off
+   the frame, so every edge of the card and of the block behind it is visible. */
 .title-slab {
   position: relative;
   /* a little room on the left so the lean never clips the first letter at the screen edge */
   padding: 0.16em 0.45em 0.2em 0.22em;
   margin-left: -0.22em;
-}
-
-.title-slab::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: calc(100% - 1px);
-  width: 50vw;
-  background: inherit;
-  box-shadow: 0.4rem 0.4rem 0 var(--accent);
 }
 
 /* Keep long text upright inside a leaning parent */
@@ -1105,6 +1095,25 @@ a.plate:hover,
   }
 }
 
+/* A second, smaller drawing in the left margin of a wide screen, so the chip is not the only thing
+   off the column. Its width follows the margin, so it never reaches the text. */
+.art-circuit {
+  display: none;
+  position: absolute;
+  left: -4rem;
+  top: 38%;
+  width: min(34rem, calc((100vw - 72rem) / 2 + 4rem));
+  rotate: -7deg;
+  opacity: 0.13;
+}
+
+/* Below this the margin is too narrow for the drawing to read as more than a smudge */
+@media (min-width: 1680px) {
+  .art-circuit {
+    display: block;
+  }
+}
+
 .first-body,
 .first-screen .ticker {
   position: relative;
@@ -1352,6 +1361,14 @@ button.seal:active {
 .dim .label {
   position: relative;
   line-height: 1.4rem;
+}
+
+/* The dimension line adds 2.5rem under the name. On a desktop first screen that height comes back
+   out of the padding, so the ticker stays on the fold as it does in the other personas. */
+@media (min-width: 1024px) {
+  [data-theme="blueprint"] .first-body {
+    padding-block: clamp(0.75rem, calc(4svh - 1.25rem), 2.25rem);
+  }
 }
 
 [data-theme="blueprint"] body {

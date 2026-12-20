@@ -50,6 +50,17 @@ export default function HeroSection() {
           })}
           <path d="M150 180h100M150 200h100M150 220h60" strokeWidth="6" />
         </svg>
+        {/* The counterweight on the left of a wide screen: a filter and a buffer, drawn the same way */}
+        <svg className="art-circuit" viewBox="-40 100 440 230" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M-40 150H60l8-16 16 32 16-32 16 32 16-32 16 32 8-16H230" />
+          <circle cx="190" cy="150" r="5" fill="currentColor" />
+          <path d="M190 150v50M166 200h48M166 214h48M190 214v48M164 262h52M174 274h32M184 286h12" />
+          <path d="M230 110v140l110-70Z" />
+          <path d="M244 150h14M251 143v14M244 212h14" strokeWidth="3" />
+          <path d="M340 180h60" />
+          <path d="M230 212h-18v106h160V180" strokeDasharray="3 7" />
+          <circle cx="372" cy="180" r="5" fill="currentColor" />
+        </svg>
       </div>
 
       <div className="first-body relative w-full max-w-6xl mx-auto px-5 md:px-8">

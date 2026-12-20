@@ -281,7 +281,7 @@ Every corner is square. Frames are 2px ink lines; entry dividers are 3px; table 
 A vermilion number tag beside a black title slab on a vermilion offset block. Both slam in from the left as they scroll into view. Sub-headings (`.sheet-h3`) are plain with a 3px rule beneath.
 
 ### Title slab (`.title-slab slab stack`)
-The page title on a black slab that bleeds off the left edge of the frame. Used for the name on the first screen and for inner page titles in `DetailHero`.
+The page title as one whole leaning slab on its vermilion offset block; every edge of both is visible, nothing runs off the frame. Used for the name on the first screen and for inner page titles in `DetailHero`.
 
 ### Fight card rows (`.card-rows`, `.card-row`)
 A stack of leaning rows: a black tag cell with a vermilion right edge, then the body. `.hero` inverts one row to vermilion (the current role). `.minor` gives a quieter outlined tag for lesser results. `.each` leans rows one by one for long or two-column lists (awards). On hover a row lifts onto a vermilion block and a chevron appears at its left.
@@ -313,8 +313,8 @@ A flipped sticky band: the initials on a vermilion slab, leaning condensed upper
 ### Ticker, signal and seal
 `Ticker` is a vermilion band of stamp capitals scrolling along the bottom of the first screen; it pauses under the pointer. `Waveform` draws a live signal under the name, and its shape changes with the persona. `Seal` is a rotated square stamp and a button; what it does depends on the persona.
 
-### Background art (`.art-chip`)
-A faint line drawing of a chip package, lower right of the first screen, 13 percent opacity, rotated 7 degrees, shown from 1024px. It never crosses the name or the signal.
+### Background art (`.art-chip`, `.art-circuit`)
+A faint line drawing of a chip package, lower right of the first screen, 13 percent opacity, rotated 7 degrees, shown from 1024px. It never crosses the name or the signal. From 1680px a second, smaller drawing (a filter and a buffer amplifier) sits in the left margin beside the signal, drawn the same way; its width follows the margin so it never reaches the text column.
 
 ### Emphasis (`.ink-line`)
 Semibold text with a 2px vermilion underline that draws in once as it scrolls into view.
