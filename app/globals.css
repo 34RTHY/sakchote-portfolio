@@ -169,7 +169,7 @@ a {
   text-decoration-thickness: 2px;
 }
 
-/* ── Type: one family, Archivo, pushed to both ends of its width axis ── */
+/* ── Type classes: display, stamp, condensed detail, numerals, measure, label ── */
 
 /* Display: wide and heavy. Names, titles, tags. */
 .cond {
@@ -1537,12 +1537,6 @@ button.seal:active {
 .hud-cell:hover .meter i.on,
 .hud-cell:focus-visible .meter i.on {
   background: var(--accent-ink);
-}
-
-@keyframes seg {
-  from {
-    background: var(--hair);
-  }
 }
 
 /* Rows and cells slam in from the right */

@@ -28,7 +28,7 @@ export default function StatHud() {
               </span>
               <span className="meter" aria-hidden="true">
                 {Array.from({ length: SEGMENTS }, (_, k) => (
-                  <i key={k} className={k < Math.min(SEGMENTS, s.value) ? "on" : ""} style={{ "--k": k } as React.CSSProperties} />
+                  <i key={k} className={k < Math.min(SEGMENTS, s.value) ? "on" : ""} />
                 ))}
               </span>
             </span>

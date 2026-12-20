@@ -1,231 +1,279 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T16:04:25+00:00",
-  "title": "Design System: Sakchote Khemmarach, Datasheet",
+  "generatedAt": "2026-12-20T16:03:01Z",
+  "title": "Design System: Sakchote Khemmarach, Fight Card Datasheet",
   "extensions": {
     "colorMeta": {
-      "signal-crimson": {
+      "vermilion": {
         "role": "primary",
-        "displayName": "Signal Crimson",
+        "displayName": "Vermilion",
         "cssVariable": "--accent (datasheet)",
-        "canonical": "#d0122f",
+        "canonical": "#ff4a1f",
         "tonalRamp": [
-          "oklch(15% 0.058 23)",
-          "oklch(26% 0.103 23)",
-          "oklch(38% 0.147 23)",
-          "oklch(49% 0.191 23)",
-          "oklch(61% 0.191 23)",
-          "oklch(72% 0.147 23)",
-          "oklch(84% 0.103 23)",
-          "oklch(95% 0.058 23)"
+          "oklch(15% 0.066 36)",
+          "oklch(26% 0.121 36)",
+          "oklch(38% 0.176 36)",
+          "oklch(49% 0.220 36)",
+          "oklch(61% 0.220 36)",
+          "oklch(72% 0.176 36)",
+          "oklch(84% 0.121 36)",
+          "oklch(95% 0.066 36)"
         ]
       },
-      "crimson-ink": {
+      "vermilion-ink": {
         "role": "primary",
-        "displayName": "Crimson Ink",
+        "displayName": "Vermilion Ink",
         "cssVariable": "--accent-ink (datasheet)",
-        "canonical": "#ffffff",
+        "canonical": "#131211",
         "tonalRamp": [
-          "oklch(15% 0.000 90)",
-          "oklch(26% 0.000 90)",
-          "oklch(38% 0.000 90)",
-          "oklch(49% 0.000 90)",
-          "oklch(61% 0.000 90)",
-          "oklch(72% 0.000 90)",
-          "oklch(84% 0.000 90)",
-          "oklch(95% 0.000 90)"
+          "oklch(15% 0.001 70)",
+          "oklch(26% 0.002 70)",
+          "oklch(38% 0.003 70)",
+          "oklch(49% 0.004 70)",
+          "oklch(61% 0.004 70)",
+          "oklch(72% 0.003 70)",
+          "oklch(84% 0.002 70)",
+          "oklch(95% 0.001 70)"
         ]
       },
-      "crimson-blush": {
-        "role": "tertiary",
-        "displayName": "Crimson Blush",
+      "vermilion-text": {
+        "role": "primary",
+        "displayName": "Vermilion Text",
+        "cssVariable": "--accent-text (datasheet)",
+        "canonical": "#c22d0a",
+        "tonalRamp": [
+          "oklch(15% 0.057 36)",
+          "oklch(26% 0.105 36)",
+          "oklch(38% 0.152 36)",
+          "oklch(49% 0.190 36)",
+          "oklch(61% 0.190 36)",
+          "oklch(72% 0.152 36)",
+          "oklch(84% 0.105 36)",
+          "oklch(95% 0.057 36)"
+        ]
+      },
+      "vermilion-wash": {
+        "role": "primary",
+        "displayName": "Vermilion Wash",
         "cssVariable": "--accent-soft (datasheet)",
-        "canonical": "#fdecee",
+        "canonical": "#ffe2d6",
         "tonalRamp": [
-          "oklch(15% 0.005 9)",
-          "oklch(26% 0.009 9)",
-          "oklch(38% 0.013 9)",
-          "oklch(49% 0.017 9)",
-          "oklch(61% 0.017 9)",
-          "oklch(72% 0.013 9)",
-          "oklch(84% 0.009 9)",
-          "oklch(95% 0.005 9)"
+          "oklch(15% 0.012 45)",
+          "oklch(26% 0.022 45)",
+          "oklch(38% 0.032 45)",
+          "oklch(49% 0.040 45)",
+          "oklch(61% 0.040 45)",
+          "oklch(72% 0.032 45)",
+          "oklch(84% 0.022 45)",
+          "oklch(95% 0.012 45)"
         ]
       },
-      "highlighter-yellow": {
+      "marker-yellow": {
         "role": "secondary",
-        "displayName": "Highlighter Yellow",
-        "cssVariable": "--pop (datasheet)",
+        "displayName": "Marker Yellow",
+        "cssVariable": "--pop (datasheet, night-shift)",
         "canonical": "#ffd84d",
         "tonalRamp": [
-          "oklch(15% 0.043 93)",
-          "oklch(26% 0.075 93)",
-          "oklch(38% 0.108 93)",
-          "oklch(49% 0.141 93)",
-          "oklch(61% 0.141 93)",
-          "oklch(72% 0.108 93)",
-          "oklch(84% 0.075 93)",
-          "oklch(95% 0.043 93)"
+          "oklch(15% 0.045 95)",
+          "oklch(26% 0.083 95)",
+          "oklch(38% 0.120 95)",
+          "oklch(49% 0.150 95)",
+          "oklch(61% 0.150 95)",
+          "oklch(72% 0.120 95)",
+          "oklch(84% 0.083 95)",
+          "oklch(95% 0.045 95)"
         ]
       },
-      "highlighter-ink": {
-        "role": "secondary",
-        "displayName": "Highlighter Ink",
-        "cssVariable": "--pop-ink (datasheet)",
-        "canonical": "#141414",
-        "tonalRamp": [
-          "oklch(15% 0.000 90)",
-          "oklch(26% 0.000 90)",
-          "oklch(38% 0.000 90)",
-          "oklch(49% 0.000 90)",
-          "oklch(61% 0.000 90)",
-          "oklch(72% 0.000 90)",
-          "oklch(84% 0.000 90)",
-          "oklch(95% 0.000 90)"
-        ]
-      },
-      "sheet-white": {
+      "sumi-black": {
         "role": "neutral",
-        "displayName": "Sheet White",
-        "cssVariable": "--paper (datasheet)",
-        "canonical": "#ffffff",
+        "displayName": "Sumi Black",
+        "cssVariable": "--ink-0 (datasheet)",
+        "canonical": "#131211",
         "tonalRamp": [
-          "oklch(15% 0.000 90)",
-          "oklch(26% 0.000 90)",
-          "oklch(38% 0.000 90)",
-          "oklch(49% 0.000 90)",
-          "oklch(61% 0.000 90)",
-          "oklch(72% 0.000 90)",
-          "oklch(84% 0.000 90)",
-          "oklch(95% 0.000 90)"
+          "oklch(15% 0.001 70)",
+          "oklch(26% 0.002 70)",
+          "oklch(38% 0.003 70)",
+          "oklch(49% 0.004 70)",
+          "oklch(61% 0.004 70)",
+          "oklch(72% 0.003 70)",
+          "oklch(84% 0.002 70)",
+          "oklch(95% 0.001 70)"
         ]
       },
-      "plate-grey": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Plate Grey",
+        "displayName": "Paper",
+        "cssVariable": "--paper-0 (datasheet)",
+        "canonical": "#f4f0e6",
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(26% 0.008 90)",
+          "oklch(38% 0.011 90)",
+          "oklch(49% 0.014 90)",
+          "oklch(61% 0.014 90)",
+          "oklch(72% 0.011 90)",
+          "oklch(84% 0.008 90)",
+          "oklch(95% 0.004 90)"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
         "cssVariable": "--paper-2 (datasheet)",
-        "canonical": "#f4f4f1",
+        "canonical": "#e9e4d6",
         "tonalRamp": [
-          "oklch(15% 0.001 106)",
-          "oklch(26% 0.002 106)",
-          "oklch(38% 0.003 106)",
-          "oklch(49% 0.004 106)",
-          "oklch(61% 0.004 106)",
-          "oklch(72% 0.003 106)",
-          "oklch(84% 0.002 106)",
-          "oklch(95% 0.001 106)"
-        ]
-      },
-      "press-black": {
-        "role": "neutral",
-        "displayName": "Press Black",
-        "cssVariable": "--ink (datasheet)",
-        "canonical": "#141414",
-        "tonalRamp": [
-          "oklch(15% 0.000 90)",
-          "oklch(26% 0.000 90)",
-          "oklch(38% 0.000 90)",
-          "oklch(49% 0.000 90)",
-          "oklch(61% 0.000 90)",
-          "oklch(72% 0.000 90)",
-          "oklch(84% 0.000 90)",
-          "oklch(95% 0.000 90)"
+          "oklch(15% 0.006 92)",
+          "oklch(26% 0.011 92)",
+          "oklch(38% 0.016 92)",
+          "oklch(49% 0.020 92)",
+          "oklch(61% 0.020 92)",
+          "oklch(72% 0.016 92)",
+          "oklch(84% 0.011 92)",
+          "oklch(95% 0.006 92)"
         ]
       },
       "graphite": {
         "role": "neutral",
         "displayName": "Graphite",
         "cssVariable": "--ink-2 (datasheet)",
-        "canonical": "#4b4b48",
+        "canonical": "#55524a",
         "tonalRamp": [
-          "oklch(15% 0.001 107)",
-          "oklch(26% 0.002 107)",
-          "oklch(38% 0.003 107)",
-          "oklch(49% 0.004 107)",
-          "oklch(61% 0.004 107)",
-          "oklch(72% 0.003 107)",
-          "oklch(84% 0.002 107)",
-          "oklch(95% 0.001 107)"
-        ]
-      },
-      "rule-black": {
-        "role": "neutral",
-        "displayName": "Rule Black",
-        "cssVariable": "--rule (datasheet)",
-        "canonical": "#141414",
-        "tonalRamp": [
-          "oklch(15% 0.000 90)",
-          "oklch(26% 0.000 90)",
-          "oklch(38% 0.000 90)",
-          "oklch(49% 0.000 90)",
-          "oklch(61% 0.000 90)",
-          "oklch(72% 0.000 90)",
-          "oklch(84% 0.000 90)",
-          "oklch(95% 0.000 90)"
+          "oklch(15% 0.004 90)",
+          "oklch(26% 0.007 90)",
+          "oklch(38% 0.010 90)",
+          "oklch(49% 0.012 90)",
+          "oklch(61% 0.012 90)",
+          "oklch(72% 0.010 90)",
+          "oklch(84% 0.007 90)",
+          "oklch(95% 0.004 90)"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
         "cssVariable": "--hair (datasheet)",
-        "canonical": "#e2e2dd",
+        "canonical": "#d5cfbf",
         "tonalRamp": [
-          "oklch(15% 0.002 107)",
-          "oklch(26% 0.003 107)",
-          "oklch(38% 0.005 107)",
-          "oklch(49% 0.006 107)",
-          "oklch(61% 0.006 107)",
-          "oklch(72% 0.005 107)",
-          "oklch(84% 0.003 107)",
-          "oklch(95% 0.002 107)"
+          "oklch(15% 0.007 92)",
+          "oklch(26% 0.013 92)",
+          "oklch(38% 0.019 92)",
+          "oklch(49% 0.024 92)",
+          "oklch(61% 0.024 92)",
+          "oklch(72% 0.019 92)",
+          "oklch(84% 0.013 92)",
+          "oklch(95% 0.007 92)"
         ]
       },
       "field-line": {
         "role": "neutral",
         "displayName": "Field Line",
         "cssVariable": "--field-line (datasheet)",
-        "canonical": "#8a8a85",
+        "canonical": "#8a8577",
         "tonalRamp": [
-          "oklch(15% 0.002 107)",
-          "oklch(26% 0.004 107)",
-          "oklch(38% 0.005 107)",
-          "oklch(49% 0.007 107)",
-          "oklch(61% 0.007 107)",
-          "oklch(72% 0.005 107)",
-          "oklch(84% 0.004 107)",
-          "oklch(95% 0.002 107)"
+          "oklch(15% 0.007 95)",
+          "oklch(26% 0.012 95)",
+          "oklch(38% 0.018 95)",
+          "oklch(49% 0.022 95)",
+          "oklch(61% 0.022 95)",
+          "oklch(72% 0.018 95)",
+          "oklch(84% 0.012 95)",
+          "oklch(95% 0.007 95)"
         ]
       },
-      "night-field-line": {
+      "flip-shade": {
         "role": "neutral",
-        "displayName": "Night Field Line",
-        "cssVariable": "--field-line (night-shift)",
-        "canonical": "#6b7077",
+        "displayName": "Flip Shade",
+        "cssVariable": "--f-paper-2 (datasheet)",
+        "canonical": "#23211e",
         "tonalRamp": [
-          "oklch(15% 0.003 257)",
-          "oklch(26% 0.006 257)",
-          "oklch(38% 0.009 257)",
-          "oklch(49% 0.011 257)",
-          "oklch(61% 0.011 257)",
-          "oklch(72% 0.009 257)",
-          "oklch(84% 0.006 257)",
-          "oklch(95% 0.003 257)"
+          "oklch(15% 0.002 80)",
+          "oklch(26% 0.003 80)",
+          "oklch(38% 0.005 80)",
+          "oklch(49% 0.006 80)",
+          "oklch(61% 0.006 80)",
+          "oklch(72% 0.005 80)",
+          "oklch(84% 0.003 80)",
+          "oklch(95% 0.002 80)"
         ]
       },
-      "blueprint-field-line": {
+      "flip-graphite": {
         "role": "neutral",
-        "displayName": "Blueprint Field Line",
-        "cssVariable": "--field-line (blueprint)",
-        "canonical": "#8fa9dc",
+        "displayName": "Flip Graphite",
+        "cssVariable": "--f-ink-2 (datasheet)",
+        "canonical": "#b9b4a6",
         "tonalRamp": [
-          "oklch(15% 0.022 264)",
-          "oklch(26% 0.038 264)",
-          "oklch(38% 0.055 264)",
-          "oklch(49% 0.072 264)",
-          "oklch(61% 0.072 264)",
-          "oklch(72% 0.055 264)",
-          "oklch(84% 0.038 264)",
-          "oklch(95% 0.022 264)"
+          "oklch(15% 0.006 92)",
+          "oklch(26% 0.011 92)",
+          "oklch(38% 0.016 92)",
+          "oklch(49% 0.020 92)",
+          "oklch(61% 0.020 92)",
+          "oklch(72% 0.016 92)",
+          "oklch(84% 0.011 92)",
+          "oklch(95% 0.006 92)"
+        ]
+      },
+      "flip-hairline": {
+        "role": "neutral",
+        "displayName": "Flip Hairline",
+        "cssVariable": "--f-hair (datasheet)",
+        "canonical": "#3a3732",
+        "tonalRamp": [
+          "oklch(15% 0.002 85)",
+          "oklch(26% 0.004 85)",
+          "oklch(38% 0.006 85)",
+          "oklch(49% 0.008 85)",
+          "oklch(61% 0.008 85)",
+          "oklch(72% 0.006 85)",
+          "oklch(84% 0.004 85)",
+          "oklch(95% 0.002 85)"
+        ]
+      },
+      "flip-vermilion-text": {
+        "role": "primary",
+        "displayName": "Flip Vermilion Text",
+        "cssVariable": "--f-accent-text (datasheet)",
+        "canonical": "#ff6a45",
+        "tonalRamp": [
+          "oklch(15% 0.057 38)",
+          "oklch(26% 0.105 38)",
+          "oklch(38% 0.152 38)",
+          "oklch(49% 0.190 38)",
+          "oklch(61% 0.190 38)",
+          "oklch(72% 0.152 38)",
+          "oklch(84% 0.105 38)",
+          "oklch(95% 0.057 38)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "cssVariable": "--paper-0 (night-shift)",
+        "canonical": "#111315",
+        "tonalRamp": [
+          "oklch(15% 0.002 250)",
+          "oklch(26% 0.003 250)",
+          "oklch(38% 0.004 250)",
+          "oklch(49% 0.005 250)",
+          "oklch(61% 0.005 250)",
+          "oklch(72% 0.004 250)",
+          "oklch(84% 0.003 250)",
+          "oklch(95% 0.002 250)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "cssVariable": "--ink-0 (night-shift)",
+        "canonical": "#eeede8",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(26% 0.003 100)",
+          "oklch(38% 0.005 100)",
+          "oklch(49% 0.006 100)",
+          "oklch(61% 0.006 100)",
+          "oklch(72% 0.005 100)",
+          "oklch(84% 0.003 100)",
+          "oklch(95% 0.002 100)"
         ]
       },
       "night-coral": {
@@ -234,174 +282,46 @@
         "cssVariable": "--accent (night-shift)",
         "canonical": "#ff5d6c",
         "tonalRamp": [
-          "oklch(15% 0.054 18)",
-          "oklch(26% 0.094 18)",
-          "oklch(38% 0.135 18)",
-          "oklch(49% 0.176 18)",
-          "oklch(61% 0.176 18)",
-          "oklch(72% 0.135 18)",
-          "oklch(84% 0.094 18)",
-          "oklch(95% 0.054 18)"
+          "oklch(15% 0.057 18)",
+          "oklch(26% 0.105 18)",
+          "oklch(38% 0.152 18)",
+          "oklch(49% 0.190 18)",
+          "oklch(61% 0.190 18)",
+          "oklch(72% 0.152 18)",
+          "oklch(84% 0.105 18)",
+          "oklch(95% 0.057 18)"
         ]
       },
-      "night-coral-ink": {
-        "role": "primary",
-        "displayName": "Night Coral Ink",
-        "cssVariable": "--accent-ink (night-shift)",
-        "canonical": "#111315",
-        "tonalRamp": [
-          "oklch(15% 0.001 248)",
-          "oklch(26% 0.002 248)",
-          "oklch(38% 0.004 248)",
-          "oklch(49% 0.005 248)",
-          "oklch(61% 0.005 248)",
-          "oklch(72% 0.004 248)",
-          "oklch(84% 0.002 248)",
-          "oklch(95% 0.001 248)"
-        ]
-      },
-      "night-blush": {
-        "role": "tertiary",
-        "displayName": "Night Blush",
-        "cssVariable": "--accent-soft (night-shift)",
-        "canonical": "#34191d",
-        "tonalRamp": [
-          "oklch(15% 0.012 11)",
-          "oklch(26% 0.021 11)",
-          "oklch(38% 0.030 11)",
-          "oklch(49% 0.039 11)",
-          "oklch(61% 0.039 11)",
-          "oklch(72% 0.030 11)",
-          "oklch(84% 0.021 11)",
-          "oklch(95% 0.012 11)"
-        ]
-      },
-      "night-highlighter": {
-        "role": "secondary",
-        "displayName": "Night Highlighter",
-        "cssVariable": "--pop (night-shift)",
-        "canonical": "#ffd84d",
-        "tonalRamp": [
-          "oklch(15% 0.043 93)",
-          "oklch(26% 0.075 93)",
-          "oklch(38% 0.108 93)",
-          "oklch(49% 0.141 93)",
-          "oklch(61% 0.141 93)",
-          "oklch(72% 0.108 93)",
-          "oklch(84% 0.075 93)",
-          "oklch(95% 0.043 93)"
-        ]
-      },
-      "night-highlighter-ink": {
-        "role": "secondary",
-        "displayName": "Night Highlighter Ink",
-        "cssVariable": "--pop-ink (night-shift)",
-        "canonical": "#111315",
-        "tonalRamp": [
-          "oklch(15% 0.001 248)",
-          "oklch(26% 0.002 248)",
-          "oklch(38% 0.004 248)",
-          "oklch(49% 0.005 248)",
-          "oklch(61% 0.005 248)",
-          "oklch(72% 0.004 248)",
-          "oklch(84% 0.002 248)",
-          "oklch(95% 0.001 248)"
-        ]
-      },
-      "night-sheet": {
+      "blueprint-blue": {
         "role": "neutral",
-        "displayName": "Night Sheet",
-        "cssVariable": "--paper (night-shift)",
-        "canonical": "#111315",
+        "displayName": "Blueprint Blue",
+        "cssVariable": "--paper-0 (blueprint)",
+        "canonical": "#0f3a8c",
         "tonalRamp": [
-          "oklch(15% 0.001 248)",
-          "oklch(26% 0.002 248)",
-          "oklch(38% 0.004 248)",
-          "oklch(49% 0.005 248)",
-          "oklch(61% 0.005 248)",
-          "oklch(72% 0.004 248)",
-          "oklch(84% 0.002 248)",
-          "oklch(95% 0.001 248)"
+          "oklch(15% 0.045 262)",
+          "oklch(26% 0.083 262)",
+          "oklch(38% 0.120 262)",
+          "oklch(49% 0.150 262)",
+          "oklch(61% 0.150 262)",
+          "oklch(72% 0.120 262)",
+          "oklch(84% 0.083 262)",
+          "oklch(95% 0.045 262)"
         ]
       },
-      "night-plate": {
+      "blueprint-white": {
         "role": "neutral",
-        "displayName": "Night Plate",
-        "cssVariable": "--paper-2 (night-shift)",
-        "canonical": "#1a1d20",
+        "displayName": "Blueprint White",
+        "cssVariable": "--ink-0 (blueprint)",
+        "canonical": "#f3f7ff",
         "tonalRamp": [
-          "oklch(15% 0.002 248)",
-          "oklch(26% 0.004 248)",
-          "oklch(38% 0.005 248)",
-          "oklch(49% 0.007 248)",
-          "oklch(61% 0.007 248)",
-          "oklch(72% 0.005 248)",
-          "oklch(84% 0.004 248)",
-          "oklch(95% 0.002 248)"
-        ]
-      },
-      "night-ink": {
-        "role": "neutral",
-        "displayName": "Night Ink",
-        "cssVariable": "--ink (night-shift)",
-        "canonical": "#eeede8",
-        "tonalRamp": [
-          "oklch(15% 0.002 97)",
-          "oklch(26% 0.003 97)",
-          "oklch(38% 0.005 97)",
-          "oklch(49% 0.006 97)",
-          "oklch(61% 0.006 97)",
-          "oklch(72% 0.005 97)",
-          "oklch(84% 0.003 97)",
-          "oklch(95% 0.002 97)"
-        ]
-      },
-      "night-graphite": {
-        "role": "neutral",
-        "displayName": "Night Graphite",
-        "cssVariable": "--ink-2 (night-shift)",
-        "canonical": "#aeada7",
-        "tonalRamp": [
-          "oklch(15% 0.002 99)",
-          "oklch(26% 0.004 99)",
-          "oklch(38% 0.006 99)",
-          "oklch(49% 0.008 99)",
-          "oklch(61% 0.008 99)",
-          "oklch(72% 0.006 99)",
-          "oklch(84% 0.004 99)",
-          "oklch(95% 0.002 99)"
-        ]
-      },
-      "night-rule": {
-        "role": "neutral",
-        "displayName": "Night Rule",
-        "cssVariable": "--rule (night-shift)",
-        "canonical": "#eeede8",
-        "tonalRamp": [
-          "oklch(15% 0.002 97)",
-          "oklch(26% 0.003 97)",
-          "oklch(38% 0.005 97)",
-          "oklch(49% 0.006 97)",
-          "oklch(61% 0.006 97)",
-          "oklch(72% 0.005 97)",
-          "oklch(84% 0.003 97)",
-          "oklch(95% 0.002 97)"
-        ]
-      },
-      "night-hairline": {
-        "role": "neutral",
-        "displayName": "Night Hairline",
-        "cssVariable": "--hair (night-shift)",
-        "canonical": "#2d3135",
-        "tonalRamp": [
-          "oklch(15% 0.002 248)",
-          "oklch(26% 0.004 248)",
-          "oklch(38% 0.006 248)",
-          "oklch(49% 0.008 248)",
-          "oklch(61% 0.008 248)",
-          "oklch(72% 0.006 248)",
-          "oklch(84% 0.004 248)",
-          "oklch(95% 0.002 248)"
+          "oklch(15% 0.004 265)",
+          "oklch(26% 0.007 265)",
+          "oklch(38% 0.010 265)",
+          "oklch(49% 0.012 265)",
+          "oklch(61% 0.012 265)",
+          "oklch(72% 0.010 265)",
+          "oklch(84% 0.007 265)",
+          "oklch(95% 0.004 265)"
         ]
       },
       "blueprint-yellow": {
@@ -410,297 +330,145 @@
         "cssVariable": "--accent (blueprint)",
         "canonical": "#ffd84d",
         "tonalRamp": [
-          "oklch(15% 0.043 93)",
-          "oklch(26% 0.075 93)",
-          "oklch(38% 0.108 93)",
-          "oklch(49% 0.141 93)",
-          "oklch(61% 0.141 93)",
-          "oklch(72% 0.108 93)",
-          "oklch(84% 0.075 93)",
-          "oklch(95% 0.043 93)"
-        ]
-      },
-      "blueprint-yellow-ink": {
-        "role": "primary",
-        "displayName": "Blueprint Yellow Ink",
-        "cssVariable": "--accent-ink (blueprint)",
-        "canonical": "#0f3a8c",
-        "tonalRamp": [
-          "oklch(15% 0.039 262)",
-          "oklch(26% 0.069 262)",
-          "oklch(38% 0.099 262)",
-          "oklch(49% 0.129 262)",
-          "oklch(61% 0.129 262)",
-          "oklch(72% 0.099 262)",
-          "oklch(84% 0.069 262)",
-          "oklch(95% 0.039 262)"
-        ]
-      },
-      "blueprint-wash": {
-        "role": "tertiary",
-        "displayName": "Blueprint Wash",
-        "cssVariable": "--accent-soft (blueprint)",
-        "canonical": "#1d4fa8",
-        "tonalRamp": [
-          "oklch(15% 0.042 261)",
-          "oklch(26% 0.074 261)",
-          "oklch(38% 0.105 261)",
-          "oklch(49% 0.137 261)",
-          "oklch(61% 0.137 261)",
-          "oklch(72% 0.105 261)",
-          "oklch(84% 0.074 261)",
-          "oklch(95% 0.042 261)"
-        ]
-      },
-      "blueprint-salmon": {
-        "role": "secondary",
-        "displayName": "Blueprint Salmon",
-        "cssVariable": "--pop (blueprint)",
-        "canonical": "#ff8a7a",
-        "tonalRamp": [
-          "oklch(15% 0.039 29)",
-          "oklch(26% 0.070 29)",
-          "oklch(38% 0.100 29)",
-          "oklch(49% 0.130 29)",
-          "oklch(61% 0.130 29)",
-          "oklch(72% 0.100 29)",
-          "oklch(84% 0.070 29)",
-          "oklch(95% 0.039 29)"
-        ]
-      },
-      "blueprint-salmon-ink": {
-        "role": "secondary",
-        "displayName": "Blueprint Salmon Ink",
-        "cssVariable": "--pop-ink (blueprint)",
-        "canonical": "#0f3a8c",
-        "tonalRamp": [
-          "oklch(15% 0.039 262)",
-          "oklch(26% 0.069 262)",
-          "oklch(38% 0.099 262)",
-          "oklch(49% 0.129 262)",
-          "oklch(61% 0.129 262)",
-          "oklch(72% 0.099 262)",
-          "oklch(84% 0.069 262)",
-          "oklch(95% 0.039 262)"
-        ]
-      },
-      "blueprint-sheet": {
-        "role": "neutral",
-        "displayName": "Blueprint Sheet",
-        "cssVariable": "--paper (blueprint)",
-        "canonical": "#0f3a8c",
-        "tonalRamp": [
-          "oklch(15% 0.039 262)",
-          "oklch(26% 0.069 262)",
-          "oklch(38% 0.099 262)",
-          "oklch(49% 0.129 262)",
-          "oklch(61% 0.129 262)",
-          "oklch(72% 0.099 262)",
-          "oklch(84% 0.069 262)",
-          "oklch(95% 0.039 262)"
-        ]
-      },
-      "blueprint-plate": {
-        "role": "neutral",
-        "displayName": "Blueprint Plate",
-        "cssVariable": "--paper-2 (blueprint)",
-        "canonical": "#13459f",
-        "tonalRamp": [
-          "oklch(15% 0.042 261)",
-          "oklch(26% 0.075 261)",
-          "oklch(38% 0.107 261)",
-          "oklch(49% 0.139 261)",
-          "oklch(61% 0.139 261)",
-          "oklch(72% 0.107 261)",
-          "oklch(84% 0.075 261)",
-          "oklch(95% 0.042 261)"
-        ]
-      },
-      "blueprint-ink": {
-        "role": "neutral",
-        "displayName": "Blueprint Ink",
-        "cssVariable": "--ink (blueprint)",
-        "canonical": "#f3f7ff",
-        "tonalRamp": [
-          "oklch(15% 0.003 265)",
-          "oklch(26% 0.006 265)",
-          "oklch(38% 0.008 265)",
-          "oklch(49% 0.010 265)",
-          "oklch(61% 0.010 265)",
-          "oklch(72% 0.008 265)",
-          "oklch(84% 0.006 265)",
-          "oklch(95% 0.003 265)"
-        ]
-      },
-      "blueprint-graphite": {
-        "role": "neutral",
-        "displayName": "Blueprint Graphite",
-        "cssVariable": "--ink-2 (blueprint)",
-        "canonical": "#c3d3f2",
-        "tonalRamp": [
-          "oklch(15% 0.013 264)",
-          "oklch(26% 0.022 264)",
-          "oklch(38% 0.032 264)",
-          "oklch(49% 0.042 264)",
-          "oklch(61% 0.042 264)",
-          "oklch(72% 0.032 264)",
-          "oklch(84% 0.022 264)",
-          "oklch(95% 0.013 264)"
-        ]
-      },
-      "blueprint-rule": {
-        "role": "neutral",
-        "displayName": "Blueprint Rule",
-        "cssVariable": "--rule (blueprint)",
-        "canonical": "#f3f7ff",
-        "tonalRamp": [
-          "oklch(15% 0.003 265)",
-          "oklch(26% 0.006 265)",
-          "oklch(38% 0.008 265)",
-          "oklch(49% 0.010 265)",
-          "oklch(61% 0.010 265)",
-          "oklch(72% 0.008 265)",
-          "oklch(84% 0.006 265)",
-          "oklch(95% 0.003 265)"
-        ]
-      },
-      "blueprint-hairline": {
-        "role": "neutral",
-        "displayName": "Blueprint Hairline",
-        "cssVariable": "--hair (blueprint)",
-        "canonical": "#3d64ad",
-        "tonalRamp": [
-          "oklch(15% 0.034 262)",
-          "oklch(26% 0.060 262)",
-          "oklch(38% 0.086 262)",
-          "oklch(49% 0.111 262)",
-          "oklch(61% 0.111 262)",
-          "oklch(72% 0.086 262)",
-          "oklch(84% 0.060 262)",
-          "oklch(95% 0.034 262)"
+          "oklch(15% 0.045 95)",
+          "oklch(26% 0.083 95)",
+          "oklch(38% 0.120 95)",
+          "oklch(49% 0.150 95)",
+          "oklch(61% 0.150 95)",
+          "oklch(72% 0.120 95)",
+          "oklch(84% 0.083 95)",
+          "oklch(95% 0.045 95)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The person's name in the hero only, set letter by letter so each letter can drop in."
+        "purpose": "The name on the first screen and inner page titles. Saira width 125, weight 900, uppercase, on a leaning slab."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Detail-page and index-page titles, always followed by a drawn 3px rule."
-      },
-      "section": {
-        "displayName": "Section",
-        "purpose": "Numbered section titles beside their number chip (2.25rem below 768px)."
-      },
-      "stamp": {
-        "displayName": "Stamp",
-        "purpose": "Printed marks only: part number in the band, revision letters in Table 1."
+        "purpose": "Section titles on their slab, and row and block names at smaller sizes."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Project titles beside figures; detail-nav titles."
-      },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "One-line summary under the hero name; company line under detail titles (1.25rem below 768px)."
+        "purpose": "Role and degree headings inside an entry. Saira width 75, bold."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All reading text, max 66ch."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Table n. captions below tables; figure captions."
+        "purpose": "Running text at normal width, capped at 66ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase table heads, legends, scope readout."
+        "purpose": "Table heads, dates, breadcrumbs, tag runs. Saira width 62, tracked uppercase, graphite."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons and the inline read-more link. Saira width 112, weight 800, uppercase."
       }
     },
     "shadows": [
       {
-        "name": "button-lift",
-        "value": "0 8px 20px -8px rgb(var(--shadow) / 0.45)",
-        "purpose": "Under a hovered button as it rises 2px."
+        "name": "slab-stack",
+        "value": "0.4rem 0.4rem 0 var(--accent)",
+        "purpose": "Solid offset block under title slabs, cards and the toast; 0.45rem on section titles."
       },
       {
-        "name": "plate-lift",
-        "value": "0 18px 40px -18px rgb(var(--shadow) / 0.45)",
-        "purpose": "Under a hovered figure plate as it rises 4px."
+        "name": "ink-stack",
+        "value": "0.35rem 0.35rem 0 var(--ink)",
+        "purpose": "Offset block under buttons at rest; ghost buttons use the accent."
       },
       {
-        "name": "field-halo",
-        "value": "0 0 0 4px var(--accent-soft)",
-        "purpose": "Focus halo of a text field."
+        "name": "lift",
+        "value": "0.45rem 0.45rem 0 var(--accent)",
+        "purpose": "Rows under the pointer, with a -0.3rem translate; plates use 0.6rem."
       },
       {
-        "name": "shadow-tint",
-        "value": "--shadow: 20 20 20 (datasheet) / 0 0 0 (night-shift) / 4 18 52 (blueprint)",
-        "purpose": "RGB triplet each persona sets; only hover shadows read it."
+        "name": "diagram-frame",
+        "value": "0.5rem 0.5rem 0 var(--accent)",
+        "purpose": "Offset block under an interactive diagram."
+      },
+      {
+        "name": "focus-field",
+        "value": "0.3rem 0.3rem 0 var(--accent)",
+        "purpose": "Inputs on focus; also the plate number on ink."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Every hover, lift, nudge, reveal and rule draw (0.2s to 0.9s)."
+        "purpose": "Movement: wipes, rises, lifts, button travel."
       },
       {
         "name": "ease-spring",
         "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
-        "purpose": "Named playful moments only: name drop, persona chips, revision-letter flip (number-chip pop uses an overshoot keyframe)."
+        "purpose": "Impacts: letter drop, stamp thump, seal press, letter flip."
+      },
+      {
+        "name": "slant",
+        "value": "-7deg",
+        "purpose": "The one angle. skewX on every slab; --unslant (7deg) straightens long text inside."
       },
       {
         "name": "drop",
-        "value": "0.7s ease-spring, stagger 28ms per letter + 80ms",
-        "purpose": "Hero name letters fall in from -0.6em, -8deg, once on load."
+        "value": "0.55s ease-spring, 26ms stagger",
+        "purpose": "Letters of the name fall into place once on load."
+      },
+      {
+        "name": "wipe",
+        "value": "0.7s ease-out",
+        "purpose": "Slabs wipe in from the left once on load."
       },
       {
         "name": "rise",
-        "value": "0.8s ease-out, delay var(--d)",
-        "purpose": "Hero copy and mobile menu items rise 14px in on load, staggered (hero 150ms to 300ms)."
+        "value": "0.7s ease-out, 14px",
+        "purpose": "Blocks rise in once on load."
       },
       {
-        "name": "draw",
-        "value": "0.9s ease-out (load) / scroll-driven, entry 10% to cover 30%",
-        "purpose": "3px rules scale in from the left."
+        "name": "slam-in",
+        "value": "0.5s ease-out, 3.5rem with overshoot",
+        "purpose": "Rows enter from the right once on load."
       },
       {
-        "name": "pop",
-        "value": "scroll-driven, entry 0% to cover 22%; scale 0.3 rotate -25deg, overshoot 1.12 at 70%",
-        "purpose": "Section number chips."
+        "name": "scroll-entries",
+        "value": "animation-timeline: view()",
+        "purpose": "Section headings slam, .reveal rises 26px, the ink line draws; only where scroll timelines are supported, visible otherwise."
       },
       {
-        "name": "reveal",
-        "value": "scroll-driven, entry 0% to cover 18%; 26px rise",
-        "purpose": "Content blocks entering the viewport; only under @supports (animation-timeline: view())."
+        "name": "hero-recede",
+        "value": "scale 0.92, translate 0 -3svh, opacity 0.25 over the first 100svh",
+        "purpose": "The pinned first screen recedes as the page slides over it, from 1100px wide and 740px tall."
       },
       {
-        "name": "scroll-progress",
-        "value": "animation-timeline: scroll(root)",
-        "purpose": "Highlighter bar under the band; hidden where unsupported and under reduced motion."
+        "name": "ticker",
+        "value": "26s linear infinite",
+        "purpose": "The scrolling band; pauses under the pointer."
       },
       {
-        "name": "flip",
-        "value": "0.5s ease-spring; rotateY(360deg) scale(1.15)",
-        "purpose": "Revision letters on linking-row hover."
+        "name": "curtain",
+        "value": "0.55s cubic-bezier(0.7, 0, 0.3, 1), 70ms stagger",
+        "purpose": "Three leaning slabs clear the screen on load."
       },
       {
-        "name": "trace-settle",
-        "value": "rAF loop; phase speed eases to 0 after 4000ms without pointer activity",
-        "purpose": "Signal trace comes to rest beside reading text; pointer movement wakes it."
+        "name": "page-diagonal",
+        "value": "0.5s cubic-bezier(0.7, 0, 0.3, 1)",
+        "purpose": "View transition: a new page wipes in on the diagonal."
       },
       {
-        "name": "spread",
-        "value": "0.7s cubic-bezier(0.65, 0, 0.35, 1); circle clip-path from the click point",
-        "purpose": "Persona switch view transition."
+        "name": "persona-spread",
+        "value": "0.7s cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "View transition: a persona change spreads as a circle from the click point."
+      },
+      {
+        "name": "toast",
+        "value": "1.9s ease-out",
+        "purpose": "Confirms a persona change, then leaves."
       },
       {
         "name": "reduced-motion",
-        "value": "animation: none; transition: none (all elements and the view transition)",
-        "purpose": "Everything off under prefers-reduced-motion: reduce; JS trace and view transition also skip."
+        "value": "animation: none; transition: none",
+        "purpose": "Under prefers-reduced-motion every animation and transition is off, the curtain and progress line are removed, and the signal, count-up, tilt and view transitions do not start."
       }
     ],
     "breakpoints": [
@@ -717,6 +485,10 @@
         "value": "1024px"
       },
       {
+        "name": "hero-pin",
+        "value": "1100px wide and 740px tall"
+      },
+      {
         "name": "xl",
         "value": "1280px"
       }
@@ -727,135 +499,156 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Crimson pill for the main action (resume download, submit, all projects); rises on hover, arrow travels.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Resume (PDF) <svg class=\"ds-arrow ds-down\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"square\" d=\"M12 4.5v15m0 0-6.75-6.75M12 19.5l6.75-6.75\"/></svg></a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.55rem; border: 2px solid var(--accent, #d0122f); border-radius: 999px; padding: 0.7rem 1.35rem; font-weight: 700; font-size: 1rem; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease; } .ds-btn .ds-arrow { width: 1em; height: 1em; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgb(var(--shadow, 20 20 20) / 0.45); } .ds-btn:hover .ds-arrow { transform: translateX(3px); } .ds-btn:hover .ds-arrow.ds-down { transform: translateY(3px); } .ds-btn:active { transform: translateY(0) scale(0.97); } .ds-btn:focus-visible { outline: 2.5px solid var(--accent, #d0122f); outline-offset: 3px; } .ds-btn-primary { background: var(--accent, #d0122f); color: var(--accent-ink, #fff); }"
+      "description": "The main action. A leaning vermilion slab on an ink block that closes when pressed.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\">Get in touch <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.55rem; transform: skewX(-7deg); border: 2px solid var(--ink); padding: 0.7rem 1.3rem; font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 112; font-weight: 800; font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .ds-btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0.35rem 0.35rem 0 var(--ink); } .ds-btn-primary:hover { transform: skewX(-7deg) translate(0.15rem, 0.15rem); box-shadow: 0.2rem 0.2rem 0 var(--ink); } .ds-btn-primary:active { transform: skewX(-7deg) translate(0.35rem, 0.35rem); box-shadow: 0 0 0 var(--ink); }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Outlined crimson pill for the secondary action; fills crimson on hover.",
-      "html": "<a class=\"ds-btn-g\" href=\"#\">Get in touch <svg class=\"ds-arrow\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"square\" d=\"M4.5 12h15m0 0-6.75-6.75M19.5 12l-6.75 6.75\"/></svg></a>",
-      "css": ".ds-btn-g { display: inline-flex; align-items: center; gap: 0.55rem; border: 2px solid var(--accent, #d0122f); border-radius: 999px; padding: 0.7rem 1.35rem; font-weight: 700; font-size: 1rem; text-decoration: none; color: var(--accent, #d0122f); background: transparent; transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease; } .ds-btn-g .ds-arrow { width: 1em; height: 1em; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-g:hover { background: var(--accent, #d0122f); color: var(--accent-ink, #fff); transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgb(var(--shadow, 20 20 20) / 0.45); } .ds-btn-g:hover .ds-arrow { transform: translateX(3px); } .ds-btn-g:active { transform: translateY(0) scale(0.97); } .ds-btn-g:focus-visible { outline: 2.5px solid var(--accent, #d0122f); outline-offset: 3px; }"
+      "description": "The second action. Paper slab on a vermilion block.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-ghost\">Resume (PDF) <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.55rem; transform: skewX(-7deg); border: 2px solid var(--ink); padding: 0.7rem 1.3rem; font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 112; font-weight: 800; font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-btn svg { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .ds-btn-ghost { background: var(--paper); color: var(--ink); box-shadow: 0.35rem 0.35rem 0 var(--accent); } .ds-btn-ghost:hover { transform: skewX(-7deg) translate(0.15rem, 0.15rem); box-shadow: 0.2rem 0.2rem 0 var(--accent); } .ds-btn-ghost:active { transform: skewX(-7deg) translate(0.35rem, 0.35rem); box-shadow: 0 0 0 var(--accent); }"
     },
     {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "field",
-      "description": "12px field with field-line stroke; crimson stroke and blush halo on focus.",
-      "html": "<label class=\"ds-field-l\">Email<input class=\"ds-field\" type=\"email\" placeholder=\"you@example.com\"></label>",
-      "css": ".ds-field-l { display: block; font-weight: 600; font-size: 0.875rem; } .ds-field { display: block; margin-top: 0.25rem; width: 100%; background: var(--paper, #fff); color: var(--ink, #141414); border: 1.5px solid var(--field-line, #8a8a85); border-radius: 12px; padding: 0.7rem 0.85rem; font: inherit; font-weight: 400; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-field::placeholder { color: var(--ink-2, #4b4b48); } .ds-field:hover { border-color: var(--ink, #141414); } .ds-field:focus { outline: none; border-color: var(--accent, #d0122f); box-shadow: 0 0 0 4px var(--accent-soft, #fdecee); }"
-    },
-    {
-      "name": "Document Band",
-      "kind": "nav",
-      "refersTo": "document-band",
-      "description": "Sticky crimson band: part-number stamp, pill contents links (active filled), Resume pill, highlighter progress bar along the bottom.",
-      "html": "<header class=\"ds-band\"><span class=\"ds-stamp\">SK-2026</span><nav class=\"ds-band-nav\"><a href=\"#\" aria-current=\"true\">About</a><a href=\"#\">Experience</a><a href=\"#\">Projects</a><a href=\"#\" class=\"ds-band-res\">Resume</a></nav><div class=\"ds-band-prog\"></div></header>",
-      "css": ".ds-band { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; padding: 0 1.25rem; background: var(--accent, #d0122f); color: var(--accent-ink, #fff); } .ds-stamp { font-variation-settings: 'wdth' 62; font-weight: 800; font-size: 1.5rem; line-height: 0.9; text-transform: uppercase; transition: transform 0.3s; } .ds-stamp:hover { transform: rotate(-3deg) scale(1.05); } .ds-band-nav { display: flex; align-items: center; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; } .ds-band-nav a { color: inherit; text-decoration: none; border-radius: 999px; padding: 0.375rem 0.75rem; transition: background-color 0.15s; } .ds-band-nav a:hover { background: rgb(255 255 255 / 0.15); } .ds-band-nav a[aria-current] { background: var(--accent-ink, #fff); color: var(--accent, #d0122f); } .ds-band-nav a.ds-band-res { margin-left: 0.5rem; border: 2px solid var(--accent-ink, #fff); padding: 0.25rem 0.75rem; } .ds-band-nav a.ds-band-res:hover { background: var(--accent-ink, #fff); color: var(--accent, #d0122f); } .ds-band-nav a:focus-visible { outline: 2.5px solid var(--accent-ink, #fff); outline-offset: 3px; } .ds-band-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 38%; background: var(--pop, #ffd84d); }"
-    },
-    {
-      "name": "Numbered Section Heading",
+      "name": "Section Heading",
       "kind": "custom",
-      "refersTo": "section-number-chip",
-      "description": "Crimson number chip and wide display title on a 3px rule; chip pops and rule draws as it scrolls in.",
-      "html": "<h2 class=\"ds-h2\"><span class=\"ds-n\">2</span><span class=\"ds-h2-t\">Experience</span></h2>",
-      "css": ".ds-h2 { position: relative; display: flex; align-items: center; gap: 0.9rem; padding-bottom: 0.9rem; margin: 0; } .ds-h2::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rule, #141414); transform-origin: left; animation: ds-draw 0.9s cubic-bezier(0.16,1,0.3,1) both; } .ds-n { display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 0.5rem; border-radius: 999px; background: var(--accent, #d0122f); color: var(--accent-ink, #fff); font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; animation: ds-pop 0.7s cubic-bezier(0.34,1.56,0.64,1) both; } .ds-h2-t { font-variation-settings: 'wdth' 104; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: 3rem; } @keyframes ds-draw { from { transform: scaleX(0); } } @keyframes ds-pop { from { transform: scale(0.3) rotate(-25deg); opacity: 0; } 70% { transform: scale(1.12) rotate(4deg); } } @media (prefers-reduced-motion: reduce) { .ds-h2::after, .ds-n { animation: none; } }"
+      "refersTo": "section-heading-title",
+      "description": "A vermilion number tag beside a black title slab on an offset block. Opens every section.",
+      "html": "<h2 class=\"ds-h2\"><span class=\"ds-h2-n\">2</span><span class=\"ds-h2-t\">Experience</span></h2>",
+      "css": ".ds-h2 { display: flex; align-items: stretch; gap: 0.6rem; margin: 0 0 0.6rem 0.4rem; } .ds-h2-n { display: grid; place-items: center; min-width: 3.4rem; padding: 0 0.6rem; transform: skewX(-7deg); background: var(--accent); color: var(--accent-ink); font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; font-size: 1.6rem; } .ds-h2-t { transform: skewX(-7deg); background: var(--ink); color: var(--paper); padding: 0.35rem 1.4rem 0.4rem 1rem; box-shadow: 0.45rem 0.45rem 0 var(--accent); font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; font-size: 3rem; }"
     },
     {
-      "name": "Spec Table",
+      "name": "Fight Card Rows",
       "kind": "custom",
-      "refersTo": "spec-row-hover",
-      "description": "Open hairline table with a strong head rule and Table n. caption; linking rows tint blush and nudge, revision letters flip.",
-      "html": "<table class=\"ds-spec\"><caption>Table 1. Revision history. Select a row for the story.</caption><thead><tr><th>Rev</th><th>When</th><th>Where and what</th></tr></thead><tbody><tr class=\"ds-go\"><td><span class=\"ds-rev\">C</span></td><td class=\"ds-num\">Sep 2026 – Dec 2026</td><td><a href=\"#\" class=\"ds-org\">Agoda</a><span>Fullstack Software Engineer Intern</span></td></tr><tr class=\"ds-go\"><td><span class=\"ds-rev\">B</span></td><td class=\"ds-num\">Apr 2026 – Aug 2026</td><td><a href=\"#\" class=\"ds-org\">Omise</a><span>Fullstack Engineer Intern (AI Project)</span></td></tr></tbody></table>",
-      "css": ".ds-spec { width: 100%; border-collapse: separate; border-spacing: 0; } .ds-spec th, .ds-spec td { padding: 0.85rem 0.9rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hair, #e2e2dd); } .ds-spec thead th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2, #4b4b48); border-bottom: 2px solid var(--rule, #141414); padding-top: 0.4rem; padding-bottom: 0.55rem; } .ds-spec caption { caption-side: bottom; text-align: left; padding-top: 0.6rem; font-size: 0.8125rem; color: var(--ink-2, #4b4b48); } .ds-go { position: relative; cursor: pointer; } .ds-go > * { transition: background-color 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-go:hover > *, .ds-go:focus-within > * { background: var(--accent-soft, #fdecee); } .ds-go:hover > *:last-child, .ds-go:focus-within > *:last-child { transform: translateX(6px); } .ds-go a { text-decoration: none; color: inherit; } .ds-go a::after { content: ''; position: absolute; inset: 0; } .ds-go a:focus-visible { outline: 2.5px solid var(--accent, #d0122f); outline-offset: 3px; } .ds-rev { display: inline-block; font-variation-settings: 'wdth' 62; font-weight: 800; line-height: 0.9; text-transform: uppercase; font-size: 2.25rem; color: var(--accent, #d0122f); transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1); } .ds-go:hover .ds-rev { transform: rotateY(360deg) scale(1.15); } .ds-num { font-variant-numeric: tabular-nums lining-nums; font-size: 0.875rem; color: var(--ink-2, #4b4b48); white-space: nowrap; } .ds-org { display: block; font-variation-settings: 'wdth' 104; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: 1.875rem; } .ds-org + span { display: block; font-size: 0.95rem; margin-top: 0.25rem; }"
+      "refersTo": "card-row",
+      "description": "Leaning rows for the work history. The current role is inverted to vermilion; rows lift under the pointer.",
+      "html": "<ol class=\"ds-rows\"><li><a href=\"#\" class=\"ds-row ds-row-hero\"><span class=\"ds-row-tag\"><span class=\"ds-up ds-row-letter\">B</span></span><span class=\"ds-row-body\"><span class=\"ds-up\"><span class=\"ds-row-name\">Current role</span><span class=\"ds-row-meta\">2024 to present</span></span></span></a></li><li><a href=\"#\" class=\"ds-row\"><span class=\"ds-row-tag\"><span class=\"ds-up ds-row-letter\">A</span></span><span class=\"ds-row-body\"><span class=\"ds-up\"><span class=\"ds-row-name\">Earlier role</span><span class=\"ds-row-meta\">2023</span></span></span></a></li></ol>",
+      "css": ".ds-rows { list-style: none; padding: 0; margin: 0 1.6rem; display: grid; gap: 0.5rem; transform: skewX(-7deg); } .ds-row { position: relative; display: grid; grid-template-columns: 5.5rem 1fr; background: var(--paper-2); color: var(--ink); text-decoration: none; transition: translate 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-row:hover, .ds-row:focus-visible { translate: -0.3rem -0.3rem; box-shadow: 0.45rem 0.45rem 0 var(--accent); } .ds-row-tag { display: grid; place-items: center; background: var(--ink); color: var(--paper); border-right: 0.45rem solid var(--accent); } .ds-row-body { padding: 0.8rem 1.1rem 0.9rem; } .ds-up { display: block; transform: skewX(7deg); } .ds-row-letter { font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; font-size: 2.25rem; line-height: 0.95; } .ds-row-name { display: block; font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; font-size: 1.5rem; } .ds-row-meta { display: block; margin-top: 0.3rem; font-variation-settings: 'wdth' 75; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); } .ds-row-hero { background: var(--accent); color: var(--accent-ink); } .ds-row-hero .ds-row-tag { border-right-color: var(--ink); } .ds-row-hero .ds-row-meta { color: var(--accent-ink); } .ds-row-hero:hover, .ds-row-hero:focus-visible { box-shadow: 0.45rem 0.45rem 0 var(--ink); }"
     },
     {
-      "name": "Persona Chip",
-      "kind": "chip",
-      "refersTo": "persona-chip",
-      "description": "Pill toggle with a conic paper/ink/accent swatch; active fills crimson; hover lifts on the spring.",
-      "html": "<div class=\"ds-personas\"><button class=\"ds-pchip\" aria-pressed=\"true\"><span class=\"ds-sw\" style=\"background: conic-gradient(#ffffff 0 50%, #141414 50% 75%, #d0122f 75%)\"></span>Datasheet</button><button class=\"ds-pchip\" aria-pressed=\"false\"><span class=\"ds-sw\" style=\"background: conic-gradient(#111315 0 50%, #eeede8 50% 75%, #ff5d6c 75%)\"></span>Night shift</button><button class=\"ds-pchip\" aria-pressed=\"false\"><span class=\"ds-sw\" style=\"background: conic-gradient(#0f3a8c 0 50%, #f3f7ff 50% 75%, #ffd84d 75%)\"></span>Blueprint</button></div>",
-      "css": ".ds-personas { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-pchip { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 999px; border: 2px solid var(--hair, #e2e2dd); background: transparent; color: var(--ink, #141414); padding: 0.375rem 0.75rem; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background-color 0.3s, border-color 0.3s; } .ds-pchip:hover { transform: translateY(-2px); border-color: var(--accent, #d0122f); } .ds-pchip:active { transform: scale(0.95); } .ds-pchip:focus-visible { outline: 2.5px solid var(--accent, #d0122f); outline-offset: 3px; } .ds-pchip[aria-pressed='true'] { background: var(--accent, #d0122f); border-color: var(--accent, #d0122f); color: var(--accent-ink, #fff); } .ds-sw { width: 1rem; height: 1rem; border-radius: 999px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); transition: transform 0.5s; } .ds-pchip:hover .ds-sw { transform: rotate(180deg); }"
+      "name": "Stat Cell",
+      "kind": "custom",
+      "refersTo": "hud-cell",
+      "description": "A status-bar cell: label, counted number and a ten-segment meter. Fills with vermilion on hover.",
+      "html": "<a href=\"#\" class=\"ds-hud\"><span class=\"ds-hud-up\"><span class=\"ds-hud-top\"><span class=\"ds-hud-label\">Projects</span><span class=\"ds-hud-num\">7</span></span><span class=\"ds-meter\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i></span></span></a>",
+      "css": ".ds-hud { display: block; width: 14rem; margin-inline: 0.6rem; transform: skewX(-7deg); padding: 0.7rem 1rem 0.85rem; background: var(--paper-2); color: var(--ink); border-left: 0.4rem solid var(--accent); text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-hud:hover, .ds-hud:focus-visible { background: var(--accent); color: var(--accent-ink); transform: skewX(-7deg) translateY(-0.25rem); } .ds-hud-up { display: block; transform: skewX(7deg); } .ds-hud-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; } .ds-hud-label { font-family: var(--f-label), sans-serif; font-variation-settings: 'wdth' 62; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; } .ds-hud-num { font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; font-size: 3rem; } .ds-meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 0.5rem; } .ds-meter i { height: 0.45rem; background: var(--hair); } .ds-meter i.on { background: var(--accent); } .ds-hud:hover .ds-meter i.on, .ds-hud:focus-visible .ds-meter i.on { background: var(--accent-ink); }"
     },
     {
-      "name": "Figure Plate",
+      "name": "Project Plate",
       "kind": "card",
       "refersTo": "plate",
-      "description": "16px plate-grey figure with Figure n. caption; lifts and zooms its image on hover.",
-      "html": "<figure class=\"ds-fig\"><a href=\"#\" class=\"ds-plate\"><span class=\"ds-plate-in\">Hybrid K3s cluster</span></a><figcaption><b>Figure 1.</b> Hybrid K3s cluster</figcaption></figure>",
-      "css": ".ds-fig { margin: 0; max-width: 28rem; } .ds-plate { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; background: var(--paper-2, #f4f4f1); border: 1px solid var(--hair, #e2e2dd); text-decoration: none; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease; } .ds-plate-in { display: grid; place-items: center; height: 100%; font-variation-settings: 'wdth' 104; font-weight: 800; font-size: 1.75rem; letter-spacing: -0.035em; color: var(--ink-2, #4b4b48); transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-plate:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(var(--shadow, 20 20 20) / 0.45); } .ds-plate:hover .ds-plate-in { transform: scale(1.04); } .ds-plate:focus-visible { outline: 2.5px solid var(--accent, #d0122f); outline-offset: 3px; } .ds-fig figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-2, #4b4b48); } .ds-fig b { color: var(--ink, #141414); font-weight: 600; }"
+      "description": "A framed figure with a stamped index number. Lifts onto a vermilion block on hover.",
+      "html": "<div class=\"ds-plate-wrap\"><span class=\"ds-plate-no\">01</span><a href=\"#\" class=\"ds-plate\"><span>Project title</span></a></div>",
+      "css": ".ds-plate-wrap { position: relative; width: 20rem; margin: 1rem; } .ds-plate { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--paper-2); border: 2px solid var(--ink); color: var(--ink-2); text-decoration: none; font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; font-size: 1.5rem; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-plate:hover, .ds-plate:focus-visible { transform: translate(-0.3rem, -0.3rem); box-shadow: 0.6rem 0.6rem 0 var(--accent); } .ds-plate-no { position: absolute; top: -0.9rem; left: -0.6rem; z-index: 2; padding: 0.15rem 0.7rem 0.2rem; transform: skewX(-7deg); background: var(--accent); color: var(--accent-ink); box-shadow: 0.3rem 0.3rem 0 var(--ink); font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; font-size: 1.5rem; line-height: 0.95; pointer-events: none; }"
+    },
+    {
+      "name": "Facts Bar",
+      "kind": "custom",
+      "refersTo": "facts-cell",
+      "description": "Labelled cells under an inner page title. The one place role, timeline and stack are stated.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Role</dt><dd>Backend engineer</dd></div><div><dt>Timeline</dt><dd>2024 to present</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem 0.9rem; margin: 0; } .ds-facts > div { padding: 0.65rem 1rem 0.8rem; background: var(--paper-2); color: var(--ink); border-left: 0.4rem solid var(--accent); } .ds-facts dt { font-family: var(--f-label), sans-serif; font-variation-settings: 'wdth' 62; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); } .ds-facts dd { margin: 0.15rem 0 0; font-weight: 600; line-height: 1.45; }"
+    },
+    {
+      "name": "Tag Run",
+      "kind": "chip",
+      "description": "An inline run of condensed labels split by small leaning vermilion squares. No fills, no borders, no pills.",
+      "html": "<ul class=\"ds-tags\"><li>Go</li><li>Postgres</li><li>Kubernetes</li></ul>",
+      "css": ".ds-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0; font-family: var(--f-label), sans-serif; font-variation-settings: 'wdth' 62; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); } .ds-tags li:not(:last-child)::after { content: ''; display: inline-block; width: 0.4rem; height: 0.4rem; margin: 0 0.6rem 0.08rem; background: var(--accent); transform: skewX(-7deg); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A square input. Focus adds a vermilion offset block.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Your email\" />",
+      "css": ".ds-field { width: 18rem; background: var(--paper); color: var(--ink); border: 2px solid var(--field-line); border-radius: 0; padding: 0.7rem 0.85rem; font: inherit; transition: border-color 0.2s ease, box-shadow 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-field::placeholder { color: var(--ink-2); } .ds-field:hover { border-color: var(--ink); } .ds-field:focus { outline: none; border-color: var(--ink); box-shadow: 0.3rem 0.3rem 0 var(--accent); }"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "ticker",
+      "description": "A vermilion band of scrolling stamp capitals on the bottom edge of the first screen. Pauses under the pointer and stops under reduced motion.",
+      "html": "<div class=\"ds-ticker\"><div class=\"ds-ticker-track\"><span class=\"ds-ticker-run\">Backend systems<i></i>AI pipelines<i></i>Production infrastructure<i></i></span><span class=\"ds-ticker-run\" aria-hidden=\"true\">Backend systems<i></i>AI pipelines<i></i>Production infrastructure<i></i></span><span class=\"ds-ticker-run\" aria-hidden=\"true\">Backend systems<i></i>AI pipelines<i></i>Production infrastructure<i></i></span></div></div>",
+      "css": ".ds-ticker { overflow: hidden; background: var(--accent); color: var(--accent-ink); padding: 0.6rem 0; border-block: 3px solid var(--ink-0); } .ds-ticker-track { display: flex; width: max-content; animation: ds-ticker 26s linear infinite; font-family: var(--f-display), sans-serif; font-variation-settings: 'wdth' 125; font-weight: 900; text-transform: uppercase; font-size: 1.125rem; line-height: 0.95; } .ds-ticker:hover .ds-ticker-track { animation-play-state: paused; } .ds-ticker-run { display: inline-flex; align-items: center; white-space: nowrap; transform: skewX(-7deg); } .ds-ticker-run i { display: inline-block; width: 0.75rem; height: 0.75rem; margin: 0 1.5rem; background: var(--accent-ink); } @keyframes ds-ticker { to { transform: translateX(-33.333%); } } @media (prefers-reduced-motion: reduce) { .ds-ticker-track { animation: none; } }"
     }
   ],
   "narrative": {
-    "northStar": "The Living Datasheet",
-    "overview": "The site documents a person the way an engineer documents a part worth specifying: a part number in a crimson document band, a revision history, numbered sections, captioned tables and figures. It is a printed spec sheet that has come alive. The facts sit in open, hairline-ruled tables rather than in slogans, and the play lives in motion and in small touches of colour: the name drops in letter by letter, a live oscilloscope trace runs under it and answers the pointer, section rules draw themselves and number chips pop as they scroll in.\n\nThe geometry is soft and modern against the strict document structure: pill buttons and chips, 16px plates and cards, 12px fields. One family, Archivo, does every job by moving along its width axis: a heavy, wide, mixed-case display for headings, condensed capitals only for printed marks, and a normal-width reading face at 17px with generous leading. Density is relaxed; whitespace and the 3px rules do the separating, not boxes or tinted bands.\n\nEvery colour is a CSS variable, and the whole document re-skins in place through three persona themes (Datasheet, Night shift, Blueprint). The structure, type and motion never change between personas; only the variable values do.",
+    "northStar": "The Fight Card Datasheet",
+    "overview": "The site reads like a component datasheet that was typeset by whoever prints fight posters. The facts stay sober and exact (revision letters, figure numbers, spec tables, a signal trace), while the layout is loud: heavy wide capitals on black slabs, every slab leaning the same 7 degrees, each one sitting on a hard offset block of vermilion. The ground is warm paper in the default persona, and the first screen and the contact block flip to sumi black.\n\nIt is bold without being busy. Three colours do all the work, corners are never rounded, and depth comes from stacked blocks, never from blur. A light game-UI layer (ticker, stat cells with meters, a select chevron, a load curtain) gives the page a pulse, and every one of those effects runs once or only under the pointer.\n\nThree personas re-skin the same sheet through CSS variables: Datasheet (default), Night shift and Blueprint. Each carries a small easter egg that exists only in that persona.",
     "keyCharacteristics": [
-      "One manufacturer colour per persona, used for the band, number chips, links, actions and the signal trace.",
-      "One highlighter colour per persona, used only for the reading-progress bar and text selection.",
-      "Numbered everything: sections 1 to n, and \"Table n.\" and \"Figure n.\" captions counted per page.",
-      "Open tables with hairline rows and a strong rule under the head; no cell boxes.",
-      "Soft geometry (pills, 16px plates) on a strict document grid.",
-      "Playful motion with a spring reserved for named moments; all of it off under reduced motion."
+      "Three colours per persona: ink, paper, one accent. Components only use role variables.",
+      "One lean: every slab skews 7 degrees (`--slant: -7deg`); long text inside is counter-skewed upright.",
+      "Hard edges everywhere; depth is a solid offset block (0.3rem to 0.6rem), never a blur.",
+      "One type family, Saira, at three widths: wide and heavy for display, normal for reading, condensed for labels.",
+      "An inverted `.flip` field for the header band, the first screen, inner page heroes, the contact block and the footer.",
+      "Motion plays once on entry or answers the pointer; all of it stops under reduced motion."
     ],
     "rules": [
       {
-        "name": "The One Manufacturer Colour Rule",
-        "body": "Each persona has exactly one accent and it does all the signalling: band, chips, actions, trace. Nothing else is saturated except the highlighter.",
+        "name": "The Three Colours Rule",
+        "body": "A persona is ink, paper and one accent. Shades of those three (`paper-2`, `ink-2`, `hair`) are allowed; a second hue is not.",
         "section": "colors"
       },
       {
-        "name": "The Quiet Emphasis Rule",
-        "body": "The highlighter colours only the reading-progress bar and text selection; no phrase in running text gets a marker swipe (the user removed one in About on 2026-12-09 as out of place). To emphasise a phrase, use `.ink-line`: 650 weight in ink with a 2px underline in the accent at 45% strength that draws in once as it scrolls into view, and is simply present without scroll-driven animation or under reduced motion. One phrase per page.",
+        "name": "The Role Variable Rule",
+        "body": "Components use `--paper`, `--ink`, `--accent` and friends, never a hex. That is what lets `.flip` and the personas re-skin everything for free.",
         "section": "colors"
       },
       {
-        "name": "The Variables Only Rule",
-        "body": "No component carries a hex colour. Add a persona by adding an entry to `data/themes.ts` (id, label, one-line note, and a paper/ink/accent swatch) and a matching `[data-theme=\"<id>\"]` block in `app/globals.css` that sets every role variable, `color-scheme`, and `--shadow`. The pre-paint script in `app/layout.tsx` and the switch pick it up from the themes list.",
+        "name": "The Two Vermilions Rule",
+        "body": "Accent as a fill is `--accent`; accent as text is `--accent-text`. Do not set small text in the fill tone.",
         "section": "colors"
       },
       {
-        "name": "The Width Axis Rule",
-        "body": "Hierarchy comes from Archivo's width and weight, never from a second family. Wide (104) for headings, condensed (62) for stamps, 92 for titles, normal for reading.",
+        "name": "The One Family Rule",
+        "body": "Saira only. Hierarchy is made with width and weight, never with a second typeface.",
         "section": "typography"
       },
       {
-        "name": "The Stamp Is A Mark Rule",
-        "body": "Condensed capitals are reserved for printed marks (part number, revision letters). Headings stay mixed case.",
+        "name": "The Upright Rule",
+        "body": "Display capitals may lean with their slab. Anything longer than a name sits in `.upright` so it reads straight.",
         "section": "typography"
       },
       {
-        "name": "The Numbered Document Rule",
-        "body": "Home sections are numbered 1 to n in chips. Every table carries a bottom caption beginning \"Table n.\" and every figure a caption beginning \"Figure n.\", numbered in reading order per page, restarting at 1 on each detail page.",
-        "section": "typography"
-      },
-      {
-        "name": "The Flat Until Touched Rule",
-        "body": "Nothing casts a shadow at rest. A shadow is the visible half of a hover lift and leaves with it.",
+        "name": "The Closing Block Rule",
+        "body": "A button moves toward its offset block on hover (0.15rem) and lands on it when pressed (0.35rem, shadow 0). Rows and plates do the opposite and lift away. Pressing closes, pointing lifts.",
         "section": "elevation"
+      },
+      {
+        "name": "The Solid Block Rule",
+        "body": "Offsets are always solid, zero blur, and always down and to the right.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Lean Rule",
+        "body": "The only angle is 7 degrees, taken from `--slant` and `--unslant`. No second skew, no rounding, no circles as containers.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do use `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for every hover, lift, nudge, reveal and draw, at 0.2s to 0.9s.",
-      "Do keep `--ease-spring` (cubic-bezier(0.34, 1.56, 0.64, 1)) for the named playful moments only: the name drop, the number-chip pop, the revision-letter flip and the persona chips.",
-      "Do put scroll-driven motion (section rules, chip pops, `.reveal`, the progress bar) inside `@supports (animation-timeline: view())` so content is fully visible where it is unsupported.",
-      "Do switch every animation and transition off under `prefers-reduced-motion: reduce`, including the view transition, the progress bar and the signal trace's loop.",
-      "Do caption every table \"Table n.\" below it and every figure \"Figure n.\", numbered in reading order on each page.",
-      "Do set numbers in tables with tabular lining figures.",
-      "Do read every colour from the persona variables, and add a persona through `data/themes.ts` plus a `[data-theme]` block.",
-      "Do use the four radii only: 999px pills, 16px plates and cards, 12px fields, 6px focus outline.",
-      "Do let continuous motion settle: anything that loops beside reading text (the signal trace) comes to rest when the pointer is idle."
+      "Do build with the three role colours and their shades through the CSS variables, so `.flip` and every persona keep working.",
+      "Do take every angle from `--slant` (7 degrees) and put long text in `.upright`.",
+      "Do keep corners square and make depth with a solid offset block, down and to the right.",
+      "Do set titles in wide heavy Saira capitals, body at normal width, labels condensed and tracked.",
+      "Do use `--accent-text` for accent-coloured text and `--accent` for fills.",
+      "Do make entry motion play once and give every animated piece a complete still state.",
+      "Do state a project's role, timeline and stack once, in the facts bar on its own page.",
+      "Do scan pages from 360px to 1920px wide for clipped text and sideways scroll after layout work, and confirm the first screen fits at 1366x768.",
+      "Do make the default persona stronger when it feels plain."
     ],
     "donts": [
-      "Don't use gradient text.",
-      "Don't add glow, glassmorphism or backdrop blur; hover shadows are soft, dark and drop away with the hover.",
-      "Don't type Unicode arrows in UI; use the drawn `Arrow` component.",
-      "Don't use a monospace face or code styling as costume; data reads in Archivo with tabular figures.",
-      "Don't tint section backgrounds into bands; the crimson document band is the only filled band.",
-      "Don't set headings in condensed capitals; the stamp face is for printed marks.",
-      "Don't put a spring on ordinary hovers.",
-      "Don't box table cells; rows are separated by hairlines only."
+      "Don't use pills or rounded cards. No border radius on any container, button, tag or field.",
+      "Don't lay a full-screen dot or grid texture over the default persona. The drafting grid belongs to Blueprint only; the default gets one piece of corner art at most.",
+      "Don't use em dashes or typed arrows in copy. Use commas, full stops and the arrow icon.",
+      "Don't repeat metadata tag rows (role, timeline, stack) on project blocks.",
+      "Don't add scroll snapping. The first screen is pinned and covered; the scroll stays free.",
+      "Don't add another persona to fix a plain default.",
+      "Don't introduce a second typeface, a second accent hue, a second angle or a blurred shadow.",
+      "Don't set small text in full vermilion on paper.",
+      "Don't let anything loop forever besides the ticker, the signal and the night caret."
     ]
   }
 }
