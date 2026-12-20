@@ -27,85 +27,85 @@ export const projects: Project[] = [
     title: "CULI: AI Exam Grading Platform",
     metric: "39% less manual grading · IEEE published",
     tagline:
-      "A platform that automates language proficiency exam evaluation for Chulalongkorn University using OCR, GPT-based scoring, and vector similarity search.",
+      "A platform that drafts grades for handwritten language exams at Chulalongkorn University. A vision model reads each page, a language model scores it against the exam's rubric, and the teacher reviews every grade.",
     description: [
-      "Grading hundreds of handwritten language proficiency exams by hand is slow and inconsistent. CULI automates the pipeline from scanned exam papers to scored reports with rubric-level feedback.",
+      "Grading hundreds of handwritten language proficiency exams by hand is slow and inconsistent. CULI turns scanned exam papers into draft scores with rubric-level reasoning, and gives teachers one place to review, correct and sign off each paper.",
     ],
     content: [
       // --- The Problem ---
       { type: "heading", value: "The Problem" },
-      { type: "text", value: "Every semester, Chulalongkorn University's language institute processes thousands of handwritten proficiency exams. Instructors grade each one by hand against a multi-dimensional rubric. It takes weeks, and graders disagree with each other. A single batch of 1000 exams could take a team of four instructors over two weeks to grade, with inter-rater reliability averaging below 70%." },
-      { type: "text", value: "CULI automates the pipeline from scanned exam papers to scored reports with rubric-level feedback. Grading that took weeks now takes hours, and every exam is scored against the same rubric in the same way." },
+      { type: "text", value: "Every exam window, Chulalongkorn University's language institute grades a large batch of handwritten proficiency exams. Instructors score each one by hand against a multi-dimensional rubric. It is slow work, and two graders do not always agree on the same paper." },
+      { type: "text", value: "CULI produces a first-pass grade for every paper and shows the reasoning behind it. It does not replace the grader: the system never issues a grade on its own, and a paper has no final score until a teacher has rated it." },
 
-      // --- Pipeline Architecture ---
-      { type: "heading", value: "Pipeline Architecture" },
-      { type: "text", value: "The grading pipeline is a five-stage async workflow. When instructors upload exam PDFs, each page is extracted as an image via PyMuPDF and pushed through an image preprocessing pipeline: normalization, grayscale conversion, Otsu's binary thresholding, and morphological operations to remove red pen annotations that would confuse the OCR model. Processed images are stored in AWS S3 with a content-addressed naming scheme to avoid re-processing duplicates." },
-      { type: "text", value: "GPT-4o then reads the handwritten text from the preprocessed images. A separate GPT model then evaluates the extracted text against the configured rubric, scoring across four dimensions (Task Completion, Organization, Style & Language Expression, and Structural Variety & Accuracy), each on a 0 to 2.5 scale. The model also writes a justification for every sub-score that cites specific passages from the student's writing." },
+      // --- Pipeline ---
+      { type: "heading", value: "How a Paper Is Graded" },
+      { type: "text", value: "A teacher uploads a PDF of scanned papers to a project. A worker renders each page to an image with pypdfium2 and stores it in S3. For every page, a second worker sends the image to a vision model, which reads the header fields and transcribes the handwritten answer. A language model then scores the transcript against the project's rubric, criterion by criterion, and writes a justification that quotes the student's own words." },
+      { type: "text", value: "The result lands in a review queue. The teacher sees the scan or the transcript beside the AI's reasoning, enters their own scores, and signs the paper off." },
 
       // --- Dashboard ---
       { type: "heading", value: "Dashboard & Project Management" },
-      { type: "text", value: "The dashboard shows system-wide metrics: total exam count, processing status breakdown (pending, processing, processed, failed), completion rate, average score, and a score distribution histogram. The statistics come from materialized database views that refresh on a configurable interval, so dashboard queries stay fast with thousands of exams." },
+      { type: "text", value: "The dashboard shows how many papers are uploaded, processing, drafted, in review, signed off or failed, along with the review backlog, a score distribution and each project's average. On a project's paper list, status updates arrive live over a server-sent events stream while a batch is being graded." },
       { type: "image", src: "/projects/ezzay-platform/cover.jpg", caption: "Dashboard: real-time statistics, score distribution, and processing status" },
 
-      { type: "text", value: "The platform organizes work into Projects. Each one maps to a specific course section and grading rubric. Instructors create a project, bind it to a Task (the rubric configuration), and bulk-upload exam PDFs. The system splits multi-page PDFs, queues each page for processing, and tracks status at both the project and individual exam level." },
+      { type: "text", value: "Work is organized into projects. A project belongs to a teacher, binds one grading task, and sets how papers are rated: one teacher with the AI as second rater, or two teachers, with the AI's draft either visible or hidden until the teacher has scored. The system splits uploaded PDFs into pages and tracks status for the project and for each paper." },
       { type: "image", src: "/projects/ezzay-platform/projects.jpg", caption: "Projects: each project groups exams by course, section, and grading rubric" },
       { type: "image", src: "/projects/ezzay-platform/inside_project.jpg", caption: "Project detail: exam list with processing status and score overview" },
 
-      // --- Exam Grading Detail ---
-      { type: "heading", value: "Exam Grading in Detail" },
-      { type: "text", value: "Each graded exam has five tabs. The Details tab shows the scanned image alongside metadata: exam ID, page number, processing status, total score, and timestamps. Instructors can trigger re-evaluation (useful after rubric adjustments), export individual results as PDF or CSV, or manually override scores when the AI's judgment needs correction." },
+      // --- Review ---
+      { type: "heading", value: "Review: the Teacher Decides" },
+      { type: "text", value: "Reviewing is built for speed. The queue is driven from the keyboard, the AI's reasoning is shown first, the scan zooms, and the passages the AI quoted are highlighted in the transcript. Teachers can re-run grading after a rubric change and export results as PDF or CSV." },
       { type: "image", src: "/projects/ezzay-platform/project_exam_details.jpg", caption: "Exam detail: scanned image with metadata, status, and total score" },
 
-      { type: "text", value: "The Scores tab breaks the score down by rubric dimension, with a progress bar for each. Instructors can see patterns across a cohort. If a class scores low on Organization but high on Task Completion, the cause is more likely the teaching than the grading." },
+      { type: "text", value: "A teacher never edits the AI's score. They enter their own, and where one teacher rates with the AI as second rater, the final score is the mean of the two. If the two are far apart the paper is flagged. If the teacher judges the AI wrong on a criterion, they mark it with a reason, and that criterion counts at the teacher's score alone. The AI's original score stays on record so agreement can still be measured." },
       { type: "image", src: "/projects/ezzay-platform/score_dist.jpg", caption: "Score breakdown: four rubric dimensions with visual progress indicators" },
 
       // --- OCR & Text Processing ---
       { type: "heading", value: "OCR & Text Processing" },
-      { type: "text", value: "The Student tab shows metadata extracted directly from the exam sheet (student ID, section, seat number, and exam room), all read from the student's handwriting. Nobody types this in, and each result is linked to the student record automatically." },
+      { type: "text", value: "The vision model also reads the header of the exam sheet: student name, student ID, section, seat number and exam room, all from the student's handwriting. Nobody types this in. Each page is matched to the class roster, including when the ID was read a digit or two off." },
       { type: "image", src: "/projects/ezzay-platform/student_info.jpg", caption: "Student information: OCR-extracted metadata from handwritten exam sheets" },
 
-      { type: "text", value: "The Text tab shows the raw OCR output beside an AI-cleaned version. Instructors can check the OCR on difficult handwriting, and the cleaned text is exactly what the grading model evaluated." },
+      { type: "text", value: "The teacher can check the transcript against the scan and correct the reading of difficult handwriting." },
       { type: "image", src: "/projects/ezzay-platform/text.jpg", caption: "Text: raw OCR extraction alongside the AI-improved version" },
 
-      // --- AI Feedback & Few-Shot Learning ---
-      { type: "heading", value: "AI Feedback & Few-Shot Learning" },
-      { type: "text", value: "The Feedback tab shows the model's reasoning. Each exam gets an overall comment on strengths and weaknesses, then a justification for each criterion that explains the sub-score and quotes the student's writing. Instructors can read the reasoning and override the score when they disagree." },
+      // --- Feedback ---
+      { type: "heading", value: "AI Feedback & Student Reports" },
+      { type: "text", value: "Each paper gets an overall comment on strengths and weaknesses, then a justification for each criterion that explains the score and quotes the student's writing." },
       { type: "image", src: "/projects/ezzay-platform/feedback.jpg", caption: "Feedback: AI-generated comment and per-criterion scoring justification" },
 
-      { type: "text", value: "To make grading more consistent over time, every graded exam is embedded into a 1536-dimensional vector using OpenAI's text-embedding model and stored in PostgreSQL via pgvector with an HNSW index. When grading a new exam, the system retrieves the three most semantically similar previously-graded exams and includes them as few-shot examples in the prompt. The model then scores against earlier graded exams as well as the rubric instructions." },
+      { type: "text", value: "Once a teacher has rated a paper, the platform can produce a feedback report for the student as a PDF. It shows the teacher as Rater 1 and the AI as Rater 2, the final score per criterion, the AI's notes labelled as its own, and the scanned page." },
 
       // --- Rubric Configuration ---
-      { type: "heading", value: "Rubric Configuration" },
-      { type: "text", value: "A Task is the configuration that controls grading. It holds the course metadata, the rubric criteria with scoring bands, example evaluations to calibrate the model, and the original exam instructions. A writing proficiency exam is graded differently from a reading comprehension test, and a new Task covers that difference without code changes." },
+      { type: "heading", value: "Rubrics as Data" },
+      { type: "text", value: "The first version had four English writing criteria built into the database columns, the API, the prompt and the front end. When a second subject with a different rubric joined, the team moved the rubric into data. An assessment pack holds the criteria, their bands and weights, and the scale, and both the prompt's criteria table and the expected output shape are generated from it. Packs are versioned, and every graded paper keeps a snapshot of the pack it was graded against." },
+      { type: "text", value: "A task holds the rest: the exam instructions, rubric notes and an example evaluation that calibrates the model. An administrator can paste a rubric as prose and have the platform compile it into a structured pack to edit. A new exam type is a new pack and task, with no code change." },
       { type: "image", src: "/projects/ezzay-platform/task.jpg", caption: "Tasks: rubric configuration that drives AI evaluation behavior" },
 
-      // --- Infrastructure & Auth ---
+      // --- Access control ---
       { type: "heading", value: "Access Control & Administration" },
-      { type: "text", value: "Authentication uses JWT with role-based access control. Administrators manage user accounts and system-level settings, while teachers are scoped to their own projects and exams. Token refresh uses HTTP-only cookies with sliding expiration." },
+      { type: "text", value: "Authentication uses JWT with role-based access control. Administrators manage user accounts, while teachers are scoped to their own projects and papers. A finished project can be archived: it becomes read-only and is exported to object storage as plain files with checksums." },
       { type: "image", src: "/projects/ezzay-platform/users.jpg", caption: "User management: admin-only account registration and role assignment" },
       { type: "image", src: "/projects/ezzay-platform/settings.jpg", caption: "Settings: profile, notifications, and email preferences" },
 
-      // --- Backend & Deployment ---
-      { type: "heading", value: "Backend & Deployment" },
-      { type: "text", value: "All heavy processing (PDF extraction, image preprocessing, OCR, and AI grading) runs as async background jobs with configurable batch sizes, retry logic with exponential backoff, and token-bucket rate limiting to stay within OpenAI API quotas. The job queue recovers from partial failures. If a batch of 50 exams fails at exam #37, the retry resumes from #37 and does not reprocess the whole batch." },
-      { type: "text", value: "The REST API is built with FastAPI using a layered architecture: routers, services, and repositories with dependency injection. The frontend uses React 19, Vite, TypeScript, and Tailwind CSS, with TanStack Query for server state management, Zustand for client state, and Zod for runtime schema validation at API boundaries." },
-
-      // --- Infrastructure ---
-      { type: "heading", value: "Infrastructure as Code" },
-      { type: "text", value: "The production environment is defined in Terraform and Ansible and built by one idempotent setup script that runs seven phases in order, from provisioning to validation. Terraform provisions the AWS Lightsail VPS, an RDS PostgreSQL instance with pgvector for embedding storage, an S3 bucket for exam image storage, IAM credentials scoped to S3-only access, and generates the SSH key pairs. State is managed remotely via HCP Terraform Cloud." },
-      { type: "text", value: "Ansible handles OS hardening across three playbooks: SSH lockdown with key-only authentication, UFW default-deny firewall, fail2ban for brute-force protection, unattended security upgrades, and NTP synchronization. A separate playbook installs Docker CE with log rotation, and a third bootstraps Dokploy, a self-hosted PaaS that provides a web dashboard for managing deployments, environment variables, and SSL certificates via Let's Encrypt." },
-      { type: "text", value: "The Dokploy dashboard is not reachable from the public internet. Port 3000 is left out of the Lightsail firewall rules, so access needs an SSH tunnel. The application itself serves traffic on ports 80 and 443 through Traefik with automatic HTTPS. A GitHub webhook deploys on push: a push to main triggers a rebuild and rolling update through Dokploy." },
+      // --- Under the hood ---
+      { type: "heading", value: "Under the Hood" },
+      { type: "text", value: "The REST API is built with FastAPI on async SQLAlchemy, and the front end with React 19, Vite, TypeScript and Tailwind CSS. A typed schema for the front end is generated from the backend's OpenAPI spec, and CI fails when either side is out of date." },
+      { type: "text", value: "Grading runs as jobs on a queue inside PostgreSQL, the AI models sit behind interfaces so they can be swapped per environment, and the whole stack runs on one server built with Terraform and Ansible, where each commit that passes CI is released automatically. Grading quality is measured in the app, as agreement between the AI and teachers on signed-off papers, and offline against a de-identified set of double-rated papers." },
+      { type: "text", value: "How I built the queue, the model interfaces and the infrastructure is on the page for my role, linked below." },
 
       // --- Research & Publication ---
       { type: "heading", value: "Research & Publication" },
       { type: "text", value: "This project started from a research question: can AI grade essays as reliably as human assessors, and can it get better over time? The team co-authored a paper titled \"Adaptive Prompt-Based AES: A Teacher-AI Collaborative System for Improving Essay Scoring Accuracy over Time,\" which was presented at IEEE TALE (Teaching, Assessment, and Learning for Engineering) 2025. The paper proposes adaptive prompting: the system keeps every teacher-graded essay and retrieves the most similar ones as examples, so its scores align better with teachers as more essays are graded." },
-      { type: "text", value: "In a pilot with real instructors, manual grading workload fell by 39%, with a 10% discrepancy between human and AI scores. The CULI platform is the production implementation of the method tested in that research." },
+      { type: "text", value: "In a pilot with real instructors, manual grading workload fell by 39%, with a 10% discrepancy between human and AI scores. The CULI platform grew out of that research." },
       { type: "text", value: "The platform was also presented at the \"AI for Smart Admincourt\" event at the Administrative Court of Thailand in May 2025. The Ezzay research team, alongside Asst. Prof. Dr. Chulaporn Kongkeo and Asst. Prof. Dr. Dittaya Wanvarie, demonstrated AI-assisted essay evaluation in a roadshow." },
       { type: "image", src: "/projects/ezzay-platform/admincourt-roadshow.png", caption: "Ezzay team presenting at the AI for Smart Admincourt roadshow, Administrative Court of Thailand" },
       { type: "attachments", title: "Publications & Coverage", items: [
         { label: "IEEE Xplore, DOI: 10.1109/TALE66047.2025.11346459", href: "https://doi.org/10.1109/TALE66047.2025.11346459", kind: "paper" },
         { label: "CULI News: AI for Smart Admincourt Roadshow", href: "https://www.culi.chula.ac.th/th/language-institute-news/view/187", kind: "website" },
       ]},
+
+      // --- What is next ---
+      { type: "heading", value: "What Is Next" },
+      { type: "text", value: "So far the platform is a grading tool for teachers. The plan is to grow it into a platform that students use too, covering speaking assessment as well as writing." },
     ],
     stack: [
       "FastAPI",
@@ -113,34 +113,31 @@ export const projects: Project[] = [
       "React",
       "TypeScript",
       "PostgreSQL",
-      "pgvector",
-      "OpenAI API",
+      "Procrastinate",
+      "AWS Bedrock",
       "AWS S3",
       "Docker",
       "Terraform",
       "Ansible",
       "Dokploy",
       "AWS Lightsail",
-      "AWS RDS",
+      "Cloudflare Tunnel",
+      "OpenTelemetry",
+      "Grafana",
       "GitHub Actions",
     ],
     role: "Backend Developer (Lead)",
     timeline: "2024 to present",
     links: [],
     highlights: [
-      "Automated grading pipeline: PDF upload, OCR, AI scoring, report generation",
-      "GPT-powered OCR with image preprocessing (grayscale, thresholding, noise reduction)",
-      "Rubric-based scoring across four dimensions with detailed justification feedback",
-      "Few-shot learning via pgvector semantic similarity search (1536-dim embeddings, HNSW index)",
-      "Async background job processing with retry logic, exponential backoff, and rate limiting",
-      "JWT authentication with role-based access control (admin/teacher)",
-      "PDF and CSV report generation for individual exams and full project batches",
-      "React 19 frontend with TanStack Query, Zustand, and Zod validation",
-      "Full IaC with Terraform (Lightsail + RDS + S3 + IAM) and Ansible (hardening + Docker + Dokploy)",
-      "7-phase idempotent setup script with resume support and 20-check validation suite",
-      "Dokploy PaaS with SSH-tunnel-only dashboard access and git-push auto-deployment",
-      "CI/CD pipeline with GitHub Actions and automated test suites (pytest + Vitest)",
-      "Research presented at IEEE TALE 2025 in Macao, covering the few-shot grading method",
+      "39% less manual grading in a pilot with instructors; research presented at IEEE TALE 2025 in Macao",
+      "From scanned PDF to reviewed score: page rendering, handwriting OCR, rubric scoring, teacher sign-off",
+      "The teacher decides: the AI is a second rater and never issues a final grade alone",
+      "Student details read from the handwritten header and matched to the class roster",
+      "Rubrics stored as versioned data, so a new exam type needs no code change",
+      "A feedback report for the student as a PDF, once a teacher has rated the paper",
+      "Live progress while a batch is graded, and PDF and CSV exports",
+      "Role-based access for administrators and teachers, and read-only archives of finished projects",
     ],
     image: "/projects/ezzay-platform/cover.jpg",
     categories: ["AI / ML", "Full-Stack", "Infrastructure"],
