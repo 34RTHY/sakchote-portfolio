@@ -6,7 +6,7 @@ import { skillCategories } from "@/data/skills";
 export default function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-h" className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
-      <SectionHeading n={1} id="about-h">About</SectionHeading>
+      <SectionHeading n={1} id="about-h" inset>About</SectionHeading>
       {/* Counts taken from the data files; each cell jumps to its section */}
       <div className="reveal mb-12">
         <StatHud />

@@ -137,8 +137,8 @@
 
 html {
   scroll-behavior: smooth;
-  /* a section's top edge lands just under the header band */
-  scroll-padding-top: 3.5rem;
+  /* a section's top edge lands under the header band with room for the half of its title above the seam */
+  scroll-padding-top: 6.25rem;
 }
 
 body {
@@ -269,24 +269,156 @@ a {
 }
 
 /* Section heading: a number tag and a title slab on an offset vermilion slab */
-/* Every title sits the same distance below the top edge of its section */
+/* The title card sits exactly centred on the seam where the previous section's ground meets
+   this one: half above, half below, at any width. */
 .sheet-h2 {
+  position: relative;
+  z-index: 1;
   display: flex;
+  width: fit-content;
   align-items: stretch;
   gap: 0.6rem;
-  margin: 0 0 2.75rem 0.4rem;
+  margin: 0 0 1.5rem 0.4rem;
+  translate: 0 -50%;
+}
+
+/* A section whose top edge is not a seam between two grounds keeps its title inside */
+.sheet-h2.inset {
+  translate: none;
+  margin-bottom: 2.75rem;
   padding-top: 3.5rem;
 }
 
 @media (min-width: 768px) {
-  .sheet-h2 {
+  .sheet-h2.inset {
     padding-top: 4.5rem;
   }
 }
 
+/* Vermilion card: for the seam into a black field, where a black card would vanish */
+.sheet-h2.tone-accent .n,
+.sheet-h2.tone-accent .t {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
 /* Section grounds alternate between two paper tones */
 .ground-2 {
+  --ground: var(--paper-2);
   background: var(--paper-2);
+}
+
+/* ── Timeline: roles hang off a vertical line that runs from the past up to now ── */
+.timeline {
+  --node: 2.9rem;
+  position: relative;
+  padding-top: 2.6rem;
+}
+
+/* the line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  bottom: 0.4rem;
+  left: calc(var(--node) / 2 - 2px);
+  width: 4px;
+  background: var(--ink);
+}
+
+/* its arrowhead, pointing at the present */
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--node) / 2 - 0.65rem);
+  border-inline: 0.65rem solid transparent;
+  border-bottom: 1rem solid var(--ink);
+}
+
+.tl-now {
+  position: absolute;
+  top: -0.15rem;
+  left: calc(var(--node) + 0.4rem);
+}
+
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 3.75rem;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0.4rem;
+}
+
+/* the node: outlined for a finished role, filled for one still running */
+.tl-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  transform: skewX(var(--slant));
+  background: var(--ground, var(--paper));
+  border: 3px solid var(--ink);
+  font-size: 1.5rem;
+}
+
+.tl-item.ongoing .tl-node {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* a short tick from the node toward the role, so the eye travels line, node, name */
+.tl-node::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 0.9rem;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    --node: 3.4rem;
+  }
+
+  .tl-item {
+    column-gap: 2rem;
+  }
+
+  .tl-node {
+    font-size: 1.75rem;
+  }
+
+  .tl-node::after {
+    width: 1.5rem;
+  }
+}
+
+/* ── Slashes: a strip of leaning strokes between items, with a short vermilion run at the start ── */
+.project-item {
+  position: relative;
+}
+
+.project-item + .project-item::before {
+  content: "";
+  position: absolute;
+  top: -0.4rem;
+  left: 0;
+  right: 0;
+  height: 0.8rem;
+  background:
+    repeating-linear-gradient(105deg, var(--accent) 0 3px, transparent 3px 12px) left / 7rem 100% no-repeat,
+    repeating-linear-gradient(105deg, color-mix(in srgb, var(--ink) 22%, transparent) 0 3px, transparent 3px 12px);
 }
 
 .ground-2 .plate,
