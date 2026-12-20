@@ -5,7 +5,6 @@ import { experience } from "@/data/experience";
 import { orgName } from "@/lib/org";
 import Arrow from "@/components/Arrow";
 import Waveform from "@/components/Waveform";
-import StatHud from "@/components/StatHud";
 import Seal from "@/components/Seal";
 import Ticker from "@/components/Ticker";
 
@@ -33,16 +32,16 @@ function DroppedName({ text }: { text: string }) {
 export default function HeroSection() {
   const revision = (i: number) => String.fromCharCode(64 + experience.length - i);
   return (
-    <section aria-labelledby="doc-title" className="flip relative overflow-hidden">
+    <section aria-labelledby="doc-title" className="first-screen flip overflow-hidden">
       {/* One small patch of halftone behind the seal; never a full-screen texture */}
       <div aria-hidden="true" className="halftone hidden xl:block top-0 right-0 w-[22rem] h-[15rem]" />
 
-      <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-14 md:pb-20">
+      <div className="first-body relative w-full max-w-6xl mx-auto px-5 md:px-8">
         <div className="flex items-start justify-between gap-6">
           <h1
             id="doc-title"
             aria-label={siteConfig.fullName}
-            className="title-slab slab stack wipe cond drop text-[clamp(1.5rem,7.6vw,6rem)]"
+            className="first-name title-slab slab stack wipe cond drop"
           >
             <DroppedName text={siteConfig.fullName} />
           </h1>
@@ -55,26 +54,15 @@ export default function HeroSection() {
           <span className="label !text-current">Not to scale</span>
         </div>
         <Waveform />
-        <p className="text-xl md:text-2xl font-semibold mt-5 max-w-3xl leading-snug rise" style={{ "--d": "150ms" } as React.CSSProperties}>
-          {siteConfig.summary}
-        </p>
-        <p className="label mt-2 rise" style={{ "--d": "200ms" } as React.CSSProperties}>
-          {siteConfig.location} <span aria-hidden="true" className="inline-block w-2.5 h-2.5 bg-accent mx-2 -skew-x-[7deg]" />{" "}
-          <span className="text-ink">{siteConfig.availability}</span>
-        </p>
 
-        <div className="grid gap-12 md:grid-cols-[5fr_7fr] mt-10 md:mt-12">
-          <div className="rise" style={{ "--d": "250ms" } as React.CSSProperties}>
-            <h2 className="label mb-3">At a glance</h2>
-            <ul className="space-y-3 text-[1.0625rem] leading-snug">
-              {siteConfig.features.map((f) => (
-                <li key={f} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-[0.4em] w-2.5 h-2.5 bg-accent shrink-0 -skew-x-[7deg]" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-5 mt-9 ml-1">
+        <div className="first-row grid gap-12 md:gap-16 md:grid-cols-[5fr_7fr] items-center">
+          <div className="rise" style={{ "--d": "150ms" } as React.CSSProperties}>
+            <p className="first-summary font-semibold leading-snug">{siteConfig.summary}</p>
+            <p className="label mt-4">
+              {siteConfig.location} <span aria-hidden="true" className="inline-block w-2.5 h-2.5 bg-accent mx-2 -skew-x-[7deg]" />{" "}
+              <span className="text-ink">{siteConfig.availability}</span>
+            </p>
+            <div className="first-actions flex flex-wrap gap-5 ml-1">
               <a href={siteConfig.resumePath} className="btn btn-primary">
                 Resume (PDF) <Arrow dir="down" />
               </a>
@@ -84,7 +72,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="rise md:pl-4" style={{ "--d": "300ms" } as React.CSSProperties}>
+          <div className="rise md:pl-4" style={{ "--d": "250ms" } as React.CSSProperties}>
             <h2 className="label mb-3">Revision history</h2>
             <ol className="card-rows">
               {experience.map((e, i) => {
@@ -116,13 +104,9 @@ export default function HeroSection() {
                 );
               })}
             </ol>
-            <p className="text-sm text-ink-2 mt-4">Each role is one revision of this datasheet. Pick a row for the story.</p>
           </div>
         </div>
 
-        <div className="mt-12 md:mt-14">
-          <StatHud />
-        </div>
       </div>
       <Ticker
         items={[

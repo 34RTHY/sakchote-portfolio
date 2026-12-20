@@ -124,7 +124,7 @@ export default function Waveform() {
 
   return (
     <div ref={boxRef} aria-hidden="true" className="relative mt-4">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block w-full h-14 md:h-[4.5rem] overflow-visible">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="wave block w-full h-14 md:h-[4.5rem] overflow-visible">
         <line x1="0" y1={H / 2} x2={W} y2={H / 2} stroke="var(--hair)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeDasharray="4 6" />
         <path
           ref={pathRef}

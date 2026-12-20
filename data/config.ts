@@ -15,13 +15,6 @@ export const siteConfig = {
   summary:
     "Software engineer: backend systems, AI pipelines and production infrastructure.",
   availability: "Open to internship and work opportunities",
-  /** The Features list in the first screen. */
-  features: [
-    "Fullstack internships at Agoda and Omise",
-    "Lead backend developer on an AI exam grading platform at Chulalongkorn University",
-    "Co-author, peer-reviewed paper at IEEE TALE 2025",
-    "Runs the hybrid Kubernetes cluster that serves this page",
-  ],
 };
 
 export const navSections = [

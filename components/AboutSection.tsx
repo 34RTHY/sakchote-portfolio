@@ -1,4 +1,5 @@
 import SectionHeading from "@/components/SectionHeading";
+import StatHud from "@/components/StatHud";
 import PersonaSwitch from "@/components/PersonaSwitch";
 import { skillCategories } from "@/data/skills";
 
@@ -6,6 +7,10 @@ export default function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-h" className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
       <SectionHeading n={1} id="about-h">About</SectionHeading>
+      {/* Counts taken from the data files; each cell jumps to its section */}
+      <div className="reveal mb-12">
+        <StatHud />
+      </div>
       <div className="grid gap-12 md:grid-cols-2">
         <div className="space-y-4 text-[1.0625rem] leading-relaxed measure reveal">
           <p>
