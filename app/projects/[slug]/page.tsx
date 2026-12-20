@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
       <DetailHero
         crumbs={[
           { label: siteConfig.partNumber, href: "/" },
-          { label: "Projects", href: "/projects" },
+          { label: "Projects", href: `/projects#project-${slug}` },
         ]}
         title={project.title}
         titleStyle={{ viewTransitionName: `project-title-${slug}` }}

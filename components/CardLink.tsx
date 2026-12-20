@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
  * class nowhere else, so the hover and the click can never come apart. Real links and buttons inside keep working as usual,
  * selecting text does not navigate, and Ctrl or Cmd click opens a new tab.
  */
-export default function CardLink({ href, className = "", children }: { href: string; className?: string; children: React.ReactNode }) {
+export default function CardLink({ href, id, className = "", children }: { href: string; id?: string; className?: string; children: React.ReactNode }) {
   const router = useRouter();
 
   function onClick(e: React.MouseEvent) {
@@ -19,7 +19,7 @@ export default function CardLink({ href, className = "", children }: { href: str
   }
 
   return (
-    <article className={`lift cursor-pointer ${className}`} onClick={onClick}>
+    <article id={id} className={`lift cursor-pointer ${className}`} onClick={onClick}>
       {children}
     </article>
   );

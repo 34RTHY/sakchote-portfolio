@@ -17,7 +17,7 @@ export default function AwardsSection() {
             {awards.map((a) => {
               const { placing, name, placed } = awardParts(a);
               return (
-                <li key={a.slug} className="grid">
+                <li key={a.slug} id={`award-${a.slug}`} className="grid">
                   <Link href={`/awards/${a.slug}`} className={`card-row ${placed ? "" : "minor"}`}>
                     <span className="tag px-2 py-3 text-center">
                       <span className="upright stamp text-[0.7rem] md:text-[0.8rem] leading-tight">{placing}</span>

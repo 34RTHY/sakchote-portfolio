@@ -48,7 +48,7 @@ export default async function ExperiencePage({ params }: Props) {
       <DetailHero
         crumbs={[
           { label: siteConfig.partNumber, href: "/" },
-          { label: "Experience", href: "/#experience" },
+          { label: "Experience", href: `/#role-${slug}` },
         ]}
         title={entry.role}
         lead={firstText(entry.content)}

@@ -46,7 +46,7 @@ export default async function EducationPage({ params }: Props) {
       <DetailHero
         crumbs={[
           { label: siteConfig.partNumber, href: "/" },
-          { label: "Education", href: "/#education" },
+          { label: "Education", href: `/#school-${slug}` },
         ]}
         title={entry.degree}
         facts={[

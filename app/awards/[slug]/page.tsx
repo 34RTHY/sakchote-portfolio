@@ -46,7 +46,7 @@ export default async function AwardPage({ params }: Props) {
       <DetailHero
         crumbs={[
           { label: siteConfig.partNumber, href: "/" },
-          { label: "Awards", href: "/#awards" },
+          { label: "Awards", href: `/#award-${slug}` },
         ]}
         title={award.title}
         lead={award.detail}

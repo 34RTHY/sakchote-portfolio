@@ -21,7 +21,7 @@ export default function ExperienceSection() {
               const org = orgName(job.company);
               const ongoing = /present/i.test(job.period);
               return (
-                <li key={job.slug} className={`tl-item reveal ${ongoing ? "ongoing" : ""}`}>
+                <li key={job.slug} id={`role-${job.slug}`} className={`tl-item reveal ${ongoing ? "ongoing" : ""}`}>
                   <span aria-hidden="true" className="tl-node stamp">
                     {String.fromCharCode(64 + experience.length - i)}
                   </span>
@@ -61,7 +61,7 @@ export default function ExperienceSection() {
       <section id="education" aria-labelledby="education-h" className="max-w-6xl mx-auto px-5 md:px-8 pb-14 md:pb-20">
         <SectionHeading n={3} id="education-h">Education</SectionHeading>
         {education.map((e) => (
-          <div key={e.slug} className="reveal grid gap-5 md:gap-12 md:grid-cols-[17rem_1fr] pt-2">
+          <div key={e.slug} id={`school-${e.slug}`} className="reveal grid gap-5 md:gap-12 md:grid-cols-[17rem_1fr] pt-2">
             <div>
               <p className="ml-1.5">
                 <span className="slab stack cond text-xl md:text-2xl leading-tight">{e.school}</span>

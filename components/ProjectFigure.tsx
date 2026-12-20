@@ -20,7 +20,7 @@ export default function ProjectFigure({ project, label, priority, flip }: Projec
   const href = `/projects/${project.slug}`;
   const no = (label.match(/\d+/)?.[0] ?? "").padStart(2, "0");
   return (
-    <CardLink href={href} className="project-item reveal grid gap-6 md:grid-cols-2 md:gap-10 items-stretch py-8 md:py-10 first:pt-2 last:pb-2">
+    <CardLink href={href} id={`project-${project.slug}`} className="project-item reveal grid gap-6 md:grid-cols-2 md:gap-10 items-stretch py-8 md:py-10 first:pt-2 last:pb-2">
       <figure className={flip ? "md:order-2" : ""}>
         <div className="relative">
           {no && (

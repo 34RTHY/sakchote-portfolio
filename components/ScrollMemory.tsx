@@ -7,12 +7,32 @@ const KEY = "scroll:";
 const PREV = "prev-path";
 const HERE = "this-path";
 
+/**
+ * The key a position is stored under. Browsers with the Navigation API give every history entry
+ * its own id, so two visits to the same page each remember their own position, and the id
+ * survives a reload. Elsewhere the page address is the key, and the latest visit wins.
+ */
+function entryKey(path: string): string {
+  const nav = (window as unknown as { navigation?: { currentEntry?: { key?: string } | null } }).navigation;
+  const id = nav?.currentEntry?.key;
+  return KEY + (id ? `${id}:` : "") + path;
+}
+
 function saved(path: string): number {
   try {
-    return Number(sessionStorage.getItem(KEY + path)) || 0;
+    // prefer this history entry's own position; fall back to the last one known for the page
+    return Number(sessionStorage.getItem(entryKey(path)) ?? sessionStorage.getItem(KEY + path)) || 0;
   } catch {
     return 0;
   }
+}
+
+function save(path: string) {
+  try {
+    const y = String(Math.round(window.scrollY));
+    sessionStorage.setItem(entryKey(path), y);
+    sessionStorage.setItem(KEY + path, y);
+  } catch {}
 }
 
 /**
@@ -41,7 +61,9 @@ function holdAt(target: number): () => void {
 }
 
 /**
- * Remembers where the visitor was on each page, so Back and Forward return to the exact spot.
+ * Remembers where the visitor was on each page, so Back and Forward return to the exact spot,
+ * instantly. The position is saved while scrolling, again at the moment of any click on a link
+ * or button, and when the page is hidden, in session storage keyed by history entry.
  *
  * Next.js restores the position itself only while its in-memory history survives. This covers the
  * rest: Back after the page in between was reloaded or opened fresh, and Back or Forward onto a
@@ -88,24 +110,27 @@ export default function ScrollMemory() {
     }
 
     let timer = 0;
-    const save = () => {
-      try {
-        sessionStorage.setItem(KEY + pathname, String(Math.round(window.scrollY)));
-      } catch {}
-    };
+    const saveNow = () => save(pathname);
     const onScroll = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(save, 120);
+      timer = window.setTimeout(saveNow, 120);
+    };
+    // The moment of leaving: any click on a link, a button or a clickable block saves first.
+    // Capture phase, so it runs before the navigation that the click starts.
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest?.("a, button, [role='button'], .lift")) saveNow();
     };
     // Start recording a moment after arrival, so the page's own settling is not saved as a position
     const arm = window.setTimeout(() => window.addEventListener("scroll", onScroll, { passive: true }), 200);
-    window.addEventListener("pagehide", save);
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("pagehide", saveNow);
     return () => {
       cancel();
       window.clearTimeout(arm);
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("pagehide", save);
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("pagehide", saveNow);
     };
   }, [pathname]);
 

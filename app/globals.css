@@ -135,8 +135,13 @@
   color: var(--accent-text);
 }
 
-html {
+/* Scrolling is instant by default, so returning to a saved position never animates.
+   The header's section links switch smooth scrolling on briefly (see components/Header.tsx). */
+html.smooth-scroll {
   scroll-behavior: smooth;
+}
+
+html {
   /* a section's top edge lands under the header band with room for the half of its title above the seam */
   scroll-padding-top: 6.25rem;
 }
@@ -1852,7 +1857,7 @@ html[data-vt="persona"]::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html.smooth-scroll {
     scroll-behavior: auto;
   }
   *,

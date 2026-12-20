@@ -10,6 +10,13 @@ import NightClock from "@/components/NightClock";
 
 const revision = String.fromCharCode(64 + experience.length);
 
+/** Smooth scrolling for a deliberate jump to a section, and only for that jump. */
+function smoothOnce() {
+  const root = document.documentElement;
+  root.classList.add("smooth-scroll");
+  window.setTimeout(() => root.classList.remove("smooth-scroll"), 1200);
+}
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection();
@@ -29,6 +36,7 @@ export default function Header() {
             <Link
               key={s.id}
               href={`/#${s.id}`}
+              onClick={smoothOnce}
               aria-current={active === s.id ? "true" : undefined}
               className={`no-underline -skew-x-[7deg] px-3 py-1.5 semi uppercase tracking-wider transition-colors ${
                 active === s.id ? "bg-accent text-accent-ink" : "hover:bg-ink/15"
@@ -70,7 +78,10 @@ export default function Header() {
               <li key={s.id} className="rise" style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
                 <Link
                   href={`/#${s.id}`}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    smoothOnce();
+                  }}
                   className="flex gap-3 py-3 font-semibold no-underline num border-b border-ink/20"
                 >
                   <span className="w-5 opacity-70">{i + 1}</span>
