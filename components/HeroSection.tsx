@@ -33,8 +33,24 @@ export default function HeroSection() {
   const revision = (i: number) => String.fromCharCode(64 + experience.length - i);
   return (
     <section aria-labelledby="doc-title" className="first-screen flip overflow-hidden">
-      {/* One small patch of halftone behind the seal; never a full-screen texture */}
-      <div aria-hidden="true" className="halftone hidden xl:block top-0 right-0 w-[22rem] h-[15rem]" />
+      {/* Background art. Decorative only; sits behind the content and stays put while the content recedes. */}
+      <div aria-hidden="true" className="first-art">
+        <svg className="art-chip" viewBox="0 0 400 400" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="70" y="70" width="260" height="260" />
+          <rect x="92" y="92" width="216" height="216" strokeDasharray="3 7" />
+          <circle cx="104" cy="104" r="7" />
+          {Array.from({ length: 11 }, (_, i) => {
+            const t = 88 + i * 22.4;
+            return (
+              <g key={i}>
+                <path d={`M${t} 70V36M${t} 330v34M70 ${t}H36M330 ${t}h34`} />
+                <path d={`M${t - 5} 36h10M${t - 5} 364h10M36 ${t - 5}v10M364 ${t - 5}v10`} strokeWidth="4" />
+              </g>
+            );
+          })}
+          <path d="M150 180h100M150 200h100M150 220h60" strokeWidth="6" />
+        </svg>
+      </div>
 
       <div className="first-body relative w-full max-w-6xl mx-auto px-5 md:px-8">
         <div className="flex items-start justify-between gap-6">

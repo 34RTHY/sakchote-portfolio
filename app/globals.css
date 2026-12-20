@@ -92,39 +92,11 @@
 }
 
 /*
- * ── Type pairings ──
- * Three roles: display (names, titles, tags), text (reading), label (small capitals, dense details).
- * TEMPORARY: several candidate pairings are wired up so they can be compared live with the
- * type picker (components/TypePicker.tsx). Keep one and delete the rest once chosen.
+ * ── Type ──
+ * One family, Saira, at three widths: wide and heavy for display (names, titles, tags),
+ * normal for reading, condensed for labels and dense details.
  */
-:root,
-[data-type="archivo"] {
-  --f-display: var(--font-archivo);
-  --f-text: var(--font-archivo);
-  --f-label: var(--font-archivo);
-  --fv-display: "wdth" 125;
-  --fw-display: 900;
-  --fv-btn: "wdth" 110;
-  --fw-btn: 800;
-  --fv-label: "wdth" 70;
-  --fv-semi: "wdth" 80;
-}
-
-/* Manga magazine: a heavy flared gothic over a signage sans */
-[data-type="manga"] {
-  --f-display: var(--font-dela);
-  --f-text: var(--font-barlow);
-  --f-label: var(--font-barlow-cond);
-  --fv-display: normal;
-  --fw-display: 400;
-  --fv-btn: normal;
-  --fw-btn: 400;
-  --fv-label: normal;
-  --fv-semi: normal;
-}
-
-/* Pit board: one squared, technical family at three widths */
-[data-type="racing"] {
+:root {
   --f-display: var(--font-saira);
   --f-text: var(--font-saira);
   --f-label: var(--font-saira);
@@ -134,19 +106,6 @@
   --fw-btn: 800;
   --fv-label: "wdth" 62;
   --fv-semi: "wdth" 75;
-}
-
-/* Bangkok: two Thai-designed families, a sporty display over a document face */
-[data-type="thai"] {
-  --f-display: var(--font-kanit);
-  --f-text: var(--font-sarabun);
-  --f-label: var(--font-kanit);
-  --fv-display: normal;
-  --fw-display: 800;
-  --fv-btn: normal;
-  --fw-btn: 700;
-  --fv-label: normal;
-  --fv-semi: normal;
 }
 
 :root {
@@ -736,17 +695,6 @@ a.plate:hover,
 
 /* ── Print textures ── */
 
-/* Halftone: one small patch of dots that thins out from its corner. Never a full-screen texture. */
-.halftone {
-  position: absolute;
-  pointer-events: none;
-  background-image: radial-gradient(currentColor 1.7px, transparent 2px);
-  background-size: 12px 12px;
-  opacity: 0.3;
-  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 68%);
-  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 68%);
-}
-
 /* Hatching: marks an intentionally empty slot */
 .hatch {
   background-image: repeating-linear-gradient(-63deg, var(--ink-2) 0 2px, transparent 2px 9px);
@@ -959,6 +907,39 @@ a.plate:hover,
   }
 }
 
+/* Background art for the first screen: a faint line drawing of the part this datasheet documents,
+   tucked into the lower right behind the role card. It leans with everything else and never
+   crosses the name or the signal. */
+.first-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.art-chip {
+  display: none;
+  position: absolute;
+  right: -10rem;
+  bottom: -13rem;
+  width: min(44rem, 58vw);
+  rotate: -7deg;
+  opacity: 0.13;
+}
+
+@media (min-width: 1024px) {
+  .art-chip {
+    display: block;
+  }
+}
+
+.first-body,
+.first-screen .ticker {
+  position: relative;
+  z-index: 1;
+}
+
 .after-hero {
   position: relative;
   z-index: 1;
@@ -966,7 +947,7 @@ a.plate:hover,
 }
 
 /* On screens where the hero fits, it stays pinned while the page slides over it, and recedes as it is covered */
-@media (min-width: 1100px) and (min-height: 740px) {
+@media (min-width: 1100px) and (min-height: 760px) {
   .first-screen {
     position: sticky;
     top: 3.5rem;
@@ -1764,37 +1745,3 @@ html[data-vt="persona"]::view-transition-new(root) {
   }
 }
 
-/* TEMPORARY: the type test panel (development only) */
-.type-picker {
-  position: fixed;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 95;
-  display: grid;
-  gap: 2px;
-  padding: 0.5rem;
-  background: #131211;
-  color: #f4f0e6;
-  border: 2px solid #ff4a1f;
-  font: 600 12px/1.2 system-ui, sans-serif;
-}
-
-.type-picker-title {
-  padding: 0 0.3rem 0.3rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.type-picker button {
-  padding: 0.3rem 0.5rem;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 400;
-}
-
-.type-picker button[aria-pressed="true"] {
-  background: #ff4a1f;
-  color: #131211;
-}
