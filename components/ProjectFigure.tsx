@@ -14,7 +14,7 @@ interface ProjectFigureProps {
   flip?: boolean;
 }
 
-/** A project as a figure: a numbered plate beside its result, summary and stack. */
+/** A project as a figure: a numbered plate beside its result and summary. Role, timeline and stack live on the case-study page. */
 export default function ProjectFigure({ project, label, priority, flip }: ProjectFigureProps) {
   const href = `/projects/${project.slug}`;
   const no = (label.match(/\d+/)?.[0] ?? "").padStart(2, "0");
@@ -61,14 +61,6 @@ export default function ProjectFigure({ project, label, priority, flip }: Projec
           </p>
         )}
         <p className="mt-4 leading-relaxed">{project.tagline}</p>
-        <p className="label mt-5">
-          {project.role} <span aria-hidden="true">/</span> <span className="num">{project.timeline}</span>
-        </p>
-        <ul className="tags mt-2" aria-label="Stack">
-          {project.stack.slice(0, 6).map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
         <Link href={href} className="more mt-5">
           Read the case study <Arrow dir="right" />
         </Link>
