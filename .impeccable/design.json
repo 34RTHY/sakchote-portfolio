@@ -628,8 +628,8 @@
         "section": "shapes"
       },
       {
-        "name": "The Section Band Rule",
-        "body": "Every home-page section opens with a full-width band holding its number tag and title slab (`SectionHeading`, `.sheet-h2`): black on paper sections, vermilion (`tone=\"accent\"`) on a section that is itself a black field. Section grounds alternate between paper and the darker paper tone (`.ground-2`). The user asked for this on 2026-12-20: on one flat paper ground the sections were \"very hard to distinct\". Do not go back to a single uniform ground below the first screen."
+        "name": "The Section Seam Rule",
+        "body": "Sections are told apart quietly. Section grounds alternate between paper and the darker paper tone (`.ground-2`), and each title slab sits across the seam where one tone meets the next (`SectionHeading`, `.sheet-h2.seam`; off for About, which follows the ticker, and Contact, which is a black field). The user asked for clear but subtle separation on 2026-12-20: one flat ground was \"very hard to distinct\", and full-width black title bands were \"too obvious\". They also had the pinned first screen with the page sliding over it removed (\"it looks bad\"); the first screen scrolls away normally. Do not bring back bands or the slide-over."
       }
     ],
     "dos": [

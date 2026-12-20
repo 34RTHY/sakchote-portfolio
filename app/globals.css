@@ -137,7 +137,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  /* room for the header band plus a title slab that sits above its section's top edge */
+  scroll-padding-top: 6.75rem;
 }
 
 body {
@@ -268,30 +269,25 @@ a {
 }
 
 /* Section heading: a number tag and a title slab on an offset vermilion slab */
-/* It sits in a full-width black band, so the start of every section is unmistakable.
-   The band breaks out of the centred column to both screen edges. */
 .sheet-h2 {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: stretch;
   gap: 0.6rem;
-  margin: 0 calc(50% - 50vw) 3.25rem;
-  padding: 1.5rem calc(50vw - 50% + 0.4rem) 1.6rem;
-  border-bottom: 0.5rem solid var(--accent);
+  margin: 3.5rem 0 2.75rem 0.4rem;
 }
 
-/* On a section that is already a black field, the band turns vermilion instead */
-.sheet-h2.band-accent {
-  background: var(--accent);
-  border-bottom-color: var(--ink);
+/* Seam: the title sits across the line where the previous section's ground meets this one,
+   so the change of tone is marked without a band or a rule */
+.sheet-h2.seam {
+  margin-top: -1.35rem;
 }
 
-.sheet-h2.band-accent .n {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.sheet-h2.band-accent .t {
-  box-shadow: 0.45rem 0.45rem 0 var(--paper);
+@media (min-width: 768px) {
+  .sheet-h2.seam {
+    margin-top: -1.9rem;
+  }
 }
 
 /* Section grounds alternate between two paper tones */
@@ -876,7 +872,8 @@ a.plate:hover,
 }
 
 /* ── The first screen ──
- * Exactly one screen tall: the header band above, the ticker on the bottom edge, About below the fold.
+ * At least one screen tall: the header band above, the ticker on the bottom edge, About below the fold.
+ * It scrolls away like any other section; there is no pinning or slide-over.
  * Type and spacing scale with the screen's height as well as its width, so it fits short laptops.
  */
 .first-screen {
@@ -966,43 +963,6 @@ a.plate:hover,
 .first-screen .ticker {
   position: relative;
   z-index: 1;
-}
-
-.after-hero {
-  position: relative;
-  z-index: 1;
-  background: var(--paper);
-}
-
-/* On screens where the hero fits, it stays pinned while the page slides over it, and recedes as it is covered */
-@media (min-width: 1100px) and (min-height: 760px) {
-  .first-screen {
-    position: sticky;
-    top: 3.5rem;
-    z-index: 0;
-    height: calc(100svh - 3.5rem);
-  }
-
-  .after-hero {
-    box-shadow: 0 -0.5rem 0 var(--accent);
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .first-body {
-      animation: hero-recede linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100svh;
-      transform-origin: 50% 30%;
-    }
-  }
-}
-
-@keyframes hero-recede {
-  to {
-    scale: 0.92;
-    translate: 0 -3svh;
-    opacity: 0.25;
-  }
 }
 
 /* ── Persona easter eggs: elements that exist in only one persona ── */
