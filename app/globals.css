@@ -1078,6 +1078,228 @@ button.seal:active {
   cursor: crosshair;
 }
 
+/* ── Diagrams: interactive figures inside case studies ── */
+.qd {
+  padding: 1.1rem 1.1rem 1.2rem;
+  box-shadow: 0.5rem 0.5rem 0 var(--accent);
+}
+
+.qd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+  margin: 0 0.3rem 1.1rem;
+}
+
+.qd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qd-btn {
+  transform: skewX(var(--slant));
+  border: 2px solid var(--accent);
+  padding: 0.2rem 0.7rem;
+  font-variation-settings: "wdth" 70;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.qd-btn:hover:not(:disabled),
+.qd-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.qd-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qd-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+@media (min-width: 640px) {
+  .qd-grid {
+    grid-template-columns: 8.5rem minmax(0, 1fr) 11.5rem;
+    gap: 1.4rem;
+  }
+}
+
+.qd-col {
+  min-width: 0;
+}
+
+.qd-col > .label {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.qd-big {
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.qd-of {
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+.qd-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.qd-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-variation-settings: "wdth" 125;
+  font-size: 0.6rem;
+  font-weight: 900;
+  line-height: 1;
+  border: 2px dashed var(--hair);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.qd-cell.pending {
+  border: 2px solid var(--ink);
+}
+
+.qd-cell.run {
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  animation: qd-claim 0.25s var(--ease-spring);
+}
+
+.qd-cell.run.stuck {
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 4px, transparent 4px 8px);
+  color: var(--ink);
+}
+
+.qd-cell.done {
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.qd-cell.rej {
+  border: 2px solid var(--accent);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 2px, transparent 2px 6px);
+}
+
+.qd-cell.swept {
+  border: 2px dashed var(--ink);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+@keyframes qd-claim {
+  from {
+    scale: 1.5;
+  }
+}
+
+.qd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.8125rem;
+}
+
+.qd-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qd-legend .qd-cell {
+  width: 0.9rem;
+  animation: none;
+}
+
+.qd-pods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.qd-pod {
+  padding: 0.45rem 0.55rem 0.5rem;
+  background: var(--paper-2);
+  border-top: 0.3rem solid var(--ink);
+}
+
+.qd-pod.dead {
+  border-top-color: var(--accent);
+  background: repeating-linear-gradient(-45deg, var(--paper-2) 0 6px, transparent 6px 12px);
+}
+
+.qd-pod.dead p.num {
+  text-decoration: line-through;
+  color: var(--ink-2);
+}
+
+.qd-podstate {
+  margin-left: 0.4rem;
+  padding: 0 0.3rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.qd-down {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  transform: skewX(var(--slant));
+  border: 2px solid var(--ink);
+}
+
+.qd-down.hit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.qd-pace {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 0.9rem);
+  gap: 3px;
+}
+
+.qd-pace i {
+  height: 0.6rem;
+  background: var(--hair);
+  transition: background-color 0.2s ease;
+}
+
+.qd-pace i.on {
+  background: var(--accent);
+}
+
+.qd-note {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--hair);
+  min-height: 3.4em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 /* ── Game UI layer ── */
 
 /* Ticker: a leaning band of scrolling text */

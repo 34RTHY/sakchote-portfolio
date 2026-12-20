@@ -16,6 +16,8 @@ function blocksToText(blocks: ContentBlock[] = []): string {
     .map((b) => {
       if (b.type === "heading") return `### ${b.value}`;
       if (b.type === "text") return b.value;
+      if (b.type === "diagram")
+        return [`[Interactive figure] ${b.caption}`, ...(b.steps ?? []).map((t, i) => `${i + 1}. ${t}`)].join("\n");
       if (b.type === "attachments")
         return b.items.map((i) => `- [${i.label}](${i.href})`).join("\n");
       return "";

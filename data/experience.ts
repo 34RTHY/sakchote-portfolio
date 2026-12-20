@@ -23,6 +23,17 @@ export const experience: ExperienceEntry[] = [
       { type: "text", value: "Built bulk delete, metadata lookup and job monitoring for an internal media back-office tool that Content Operations staff use to manage property images, working across a Kotlin/Ktor backend and a React/TypeScript front end on the Content Enrichment and Media team." },
       { type: "heading", value: "A Postgres-backed batch queue" },
       { type: "text", value: "The flagship piece was the delete worker: jobs of up to 5,000 images had to be sent to a rate-limited downstream service in batches of 20, from several pods, while rolling deploys make old and new pods overlap. The merged design uses the database as the queue. A dispatcher inserts batch rows idempotently in a deterministic order so two pods cannot deadlock, worker loops claim batches with SELECT ... FOR UPDATE SKIP LOCKED, and a sweeper fails batches left running by a pod that died." },
+      {
+        type: "diagram",
+        id: "batch-queue",
+        caption: "A simulation of the queue design, not live data. It plays as you scroll to it; the buttons kill a pod or rate-limit the downstream service.",
+        steps: [
+          "The dispatcher inserts one row per batch of 20 images, always in the same order, so two pods cannot deadlock.",
+          "Worker loops on both pods claim rows with SELECT ... FOR UPDATE SKIP LOCKED, so no row is ever claimed twice.",
+          "When the downstream service answers 429, the rate controller halves the claim rate, then raises it again after clean answers.",
+          "When a pod dies mid-batch, the sweeper fails the rows it left running, and a new pod carries on.",
+        ],
+      },
       { type: "text", value: "It took three iterations to get there. I dropped an earlier advisory-lock design after removing the lock in an integration test made parallel claims collide every time, which showed the lock was hiding a design problem. A load test on staging finished a 5,000-photo job in 32 seconds and also showed the downstream rejecting most batches with 429s, so I added an optional rate controller with backpressure and built a small cooldown model that reproduced the measured reject rate." },
       { type: "heading", value: "APIs, validation and a restructure" },
       { type: "text", value: "Before the worker, I restructured the backend into a layered architecture with no change on the wire, verified by contract and integration tests and approved by staff engineers. I then built the bulk delete endpoints with a validation scheme the team adopted: each check lives where its answer comes from (JSON decoding, controller, validator, service), with identical duplicates collapsed and conflicting ones rejected. A typed metadata lookup API followed, with strict path validation and distinct error causes." },

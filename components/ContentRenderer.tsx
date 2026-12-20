@@ -1,6 +1,9 @@
 import Image from "next/image";
-import type { ContentBlock, AttachmentKind } from "@/data/content";
+import type { ContentBlock, AttachmentKind, DiagramId } from "@/data/content";
 import ImageLightbox from "@/components/ImageLightbox";
+import BatchQueue from "@/components/diagrams/BatchQueue";
+
+const diagrams: Record<DiagramId, React.ComponentType> = { "batch-queue": BatchQueue };
 import Arrow from "@/components/Arrow";
 
 interface ContentRendererProps {
@@ -24,7 +27,7 @@ const kindIcons: Record<AttachmentKind, { icon: string; label: string }> = {
 /** Count the figures a content list will render, so later figures on the page can continue the numbering. */
 export function countFigures(content: ContentBlock[] = []): number {
   return content.reduce(
-    (n, b) => n + (b.type === "image" ? 1 : b.type === "gallery" ? b.images.length : 0),
+    (n, b) => n + (b.type === "image" || b.type === "diagram" ? 1 : b.type === "gallery" ? b.images.length : 0),
     0
   );
 }
@@ -108,6 +111,25 @@ export default function ContentRenderer({ content, figureStart = 1, tableStart =
                 })}
               </div>
             </div>
+          );
+        }
+        if (block.type === "diagram") {
+          const Diagram = diagrams[block.id];
+          const n = ++figure;
+          return (
+            <figure key={i} className="diagram-figure">
+              <Diagram />
+              <figcaption className="mt-3 text-sm text-ink-2">
+                <span className="font-semibold text-ink">Figure {n}.</span> {block.caption}
+              </figcaption>
+              {block.steps && (
+                <ol className="list-decimal marker:text-accent marker:font-bold pl-6 mt-3 space-y-1 text-[0.95rem] leading-snug">
+                  {block.steps.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ol>
+              )}
+            </figure>
           );
         }
         if (block.type === "attachments") {
