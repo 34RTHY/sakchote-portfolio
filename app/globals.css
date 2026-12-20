@@ -137,8 +137,8 @@
 
 html {
   scroll-behavior: smooth;
-  /* room for the header band plus a title slab that sits above its section's top edge */
-  scroll-padding-top: 6.75rem;
+  /* a section's top edge lands just under the header band */
+  scroll-padding-top: 3.5rem;
 }
 
 body {
@@ -269,24 +269,18 @@ a {
 }
 
 /* Section heading: a number tag and a title slab on an offset vermilion slab */
+/* Every title sits the same distance below the top edge of its section */
 .sheet-h2 {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: stretch;
   gap: 0.6rem;
-  margin: 3.5rem 0 2.75rem 0.4rem;
-}
-
-/* Seam: the title sits across the line where the previous section's ground meets this one,
-   so the change of tone is marked without a band or a rule */
-.sheet-h2.seam {
-  margin-top: -1.35rem;
+  margin: 0 0 2.75rem 0.4rem;
+  padding-top: 3.5rem;
 }
 
 @media (min-width: 768px) {
-  .sheet-h2.seam {
-    margin-top: -1.9rem;
+  .sheet-h2 {
+    padding-top: 4.5rem;
   }
 }
 

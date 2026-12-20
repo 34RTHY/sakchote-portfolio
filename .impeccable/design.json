@@ -629,7 +629,7 @@
       },
       {
         "name": "The Section Seam Rule",
-        "body": "Sections are told apart quietly. Section grounds alternate between paper and the darker paper tone (`.ground-2`), and each title slab sits across the seam where one tone meets the next (`SectionHeading`, `.sheet-h2.seam`; off for About, which follows the ticker, and Contact, which is a black field). The user asked for clear but subtle separation on 2026-12-20: one flat ground was \"very hard to distinct\", and full-width black title bands were \"too obvious\". They also had the pinned first screen with the page sliding over it removed (\"it looks bad\"); the first screen scrolls away normally. Do not bring back bands or the slide-over."
+        "body": "Sections are told apart quietly. Section grounds alternate between paper and the darker paper tone (`.ground-2`); the change of tone is the divider. Every title slab sits fully inside its section, the same distance below the seam (`.sheet-h2`), never across it. Inside a section, items (roles, projects) are separated by space alone, with no ruled lines. The user asked for this on 2026-12-20, in steps: one flat ground was \"very hard to distinct\"; full-width black title bands were \"too obvious\"; a title straddling the seam was inconsistent; black rules between projects were to go. They also had the pinned first screen with the page sliding over it removed (\"it looks bad\"). Do not bring back bands, straddled titles, item rules or the slide-over."
       }
     ],
     "dos": [

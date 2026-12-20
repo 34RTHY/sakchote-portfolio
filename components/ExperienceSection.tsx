@@ -20,7 +20,7 @@ export default function ExperienceSection() {
               return (
                 <li
                   key={job.slug}
-                  className={`reveal grid gap-5 md:gap-12 md:grid-cols-[17rem_1fr] py-10 ${i ? "border-t-[3px] border-rule" : "pt-2"}`}
+                  className={`reveal grid gap-5 md:gap-12 md:grid-cols-[17rem_1fr] py-8 md:py-10 ${i ? "" : "pt-2"}`}
                 >
                   <div>
                     {/* The role's tag: its revision letter beside the organisation, as on the hero card */}
