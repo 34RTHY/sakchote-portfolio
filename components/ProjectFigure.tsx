@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import Tilt from "@/components/Tilt";
+import CardLink from "@/components/CardLink";
 import Arrow from "@/components/Arrow";
 
 interface ProjectFigureProps {
@@ -19,7 +20,7 @@ export default function ProjectFigure({ project, label, priority, flip }: Projec
   const href = `/projects/${project.slug}`;
   const no = (label.match(/\d+/)?.[0] ?? "").padStart(2, "0");
   return (
-    <article className="project-item lift reveal grid gap-6 md:grid-cols-2 md:gap-10 items-stretch py-8 md:py-10 first:pt-2 last:pb-2">
+    <CardLink href={href} className="project-item reveal grid gap-6 md:grid-cols-2 md:gap-10 items-stretch py-8 md:py-10 first:pt-2 last:pb-2">
       <figure className={flip ? "md:order-2" : ""}>
         <div className="relative">
           {no && (
@@ -65,6 +66,6 @@ export default function ProjectFigure({ project, label, priority, flip }: Projec
           Read the case study <Arrow dir="right" />
         </Link>
       </div>
-    </article>
+    </CardLink>
   );
 }

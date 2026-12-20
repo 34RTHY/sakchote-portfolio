@@ -836,6 +836,16 @@ a {
   transition: transform 0.6s var(--ease-out);
 }
 
+/* Hovering a block that is clickable as a whole: its title and link respond too, not just the image.
+   .lift is applied only by components/CardLink.tsx, which also handles the click. */
+.lift:hover h3 a {
+  color: var(--accent-text);
+}
+
+.lift:hover .more svg {
+  transform: translateX(6px);
+}
+
 a.plate:hover,
 .lift:hover .plate {
   transform: translate(-0.3rem, -0.3rem);
