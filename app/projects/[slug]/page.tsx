@@ -9,6 +9,7 @@ import ImageLightbox from "@/components/ImageLightbox";
 import RelatedLinks from "@/components/RelatedLinks";
 import Arrow from "@/components/Arrow";
 import BackLink from "@/components/BackLink";
+import DetailHero from "@/components/DetailHero";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -43,67 +44,45 @@ export default async function ProjectPage({ params }: Props) {
   const screenshotStart = contentStart + (project.content ? countFigures(project.content) : 0);
 
   return (
-    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
-        <span aria-hidden="true"> / </span>
-        <BackLink href="/projects" className="hover:text-accent">Projects</BackLink>
-      </nav>
-
-      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]" style={{ viewTransitionName: `project-title-${slug}` }}>
-        {project.title}
-      </h1>
-      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
-      <p className="semi text-xl md:text-2xl font-semibold mt-3 max-w-4xl">{project.tagline}</p>
-      {project.metric && <p className="mt-2 font-semibold text-accent">{project.metric}</p>}
-
-      <table className="spec mt-8 max-w-4xl">
-        <caption>Table 1. Project summary.</caption>
-        <tbody>
-          <tr>
-            <th scope="row">Role</th>
-            <td>{project.role}</td>
-          </tr>
-          <tr>
-            <th scope="row">Timeline</th>
-            <td className="num">{project.timeline}</td>
-          </tr>
-          {project.status && (
-            <tr>
-              <th scope="row">Status</th>
-              <td className="font-semibold text-accent">{project.status}</td>
-            </tr>
-          )}
-          <tr>
-            <th scope="row">Stack</th>
-            <td>{project.stack.join(", ")}</td>
-          </tr>
-          {project.links.length > 0 && (
-            <tr>
-              <th scope="row">Links</th>
-              <td>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                  {project.links.map((link) => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-accent"
-                      >
-                        {link.label} <Arrow dir="out" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-
+    <article>
+      <DetailHero
+        crumbs={[
+          { label: siteConfig.partNumber, href: "/" },
+          { label: "Projects", href: "/projects" },
+        ]}
+        title={project.title}
+        titleStyle={{ viewTransitionName: `project-title-${slug}` }}
+        lead={project.tagline}
+        tag={project.metric}
+        facts={[
+          { label: "Role", value: project.role },
+          { label: "Timeline", value: <span className="num">{project.timeline}</span> },
+          ...(project.status ? [{ label: "Status", value: project.status }] : []),
+          { label: "Stack", value: project.stack.join(", "), wide: true },
+          ...(project.links.length > 0
+            ? [
+                {
+                  label: "Links",
+                  wide: true,
+                  value: (
+                    <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                      {project.links.map((link) => (
+                        <li key={link.href}>
+                          <a href={link.href} target="_blank" rel="noopener noreferrer">
+                            {link.label} <Arrow dir="out" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                },
+              ]
+            : []),
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-2 pb-16">
       {project.image && (
-        <figure className="mt-10" style={{ viewTransitionName: `project-img-${slug}` }}>
+        <figure className="mt-12" style={{ viewTransitionName: `project-img-${slug}` }}>
           <div className="plate relative h-64 md:h-[26rem] overflow-hidden">
             <Image
               src={project.image}
@@ -182,6 +161,7 @@ export default async function ProjectPage({ params }: Props) {
         next={next ? { slug: next.slug, title: next.title } : null}
         basePath="/projects"
       />
+      </div>
     </article>
   );
 }

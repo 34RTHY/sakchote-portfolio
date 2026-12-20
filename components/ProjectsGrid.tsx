@@ -63,6 +63,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
               project={project}
               label={`Figure ${i + 1}`}
               priority={i === 0}
+              flip={i % 2 === 1}
             />
           ))}
         </div>

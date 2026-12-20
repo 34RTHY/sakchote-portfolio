@@ -224,7 +224,9 @@ a {
 /* The title slab bleeds off the left edge of the frame */
 .title-slab {
   position: relative;
-  padding: 0.16em 0.45em 0.2em 0;
+  /* a little room on the left so the lean never clips the first letter at the screen edge */
+  padding: 0.16em 0.45em 0.2em 0.22em;
+  margin-left: -0.22em;
 }
 
 .title-slab::before {
@@ -374,22 +376,38 @@ a {
   transform: skewX(var(--slant));
   display: grid;
   gap: 0.5rem;
+  /* the lean moves the top row right and the bottom row left; keep both inside the column */
+  margin-inline: 1.6rem;
+}
+
+.card-rows.each {
+  margin-inline: 0.4rem;
 }
 
 .card-row {
   position: relative;
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  grid-template-columns: var(--tag-w, 5.5rem) 1fr;
   background: var(--paper-2);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  transition: translate 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 
 .card-row:hover,
 .card-row:focus-visible {
-  transform: translate(-0.3rem, -0.3rem);
+  translate: -0.3rem -0.3rem;
   box-shadow: 0.45rem 0.45rem 0 var(--accent);
+}
+
+/* Long lists lean row by row; leaning a tall block as one piece pushes it far sideways */
+.card-rows.each {
+  transform: none;
+}
+
+.card-rows.each .card-row {
+  height: 100%;
+  transform: skewX(var(--slant));
 }
 
 .card-row .tag {
@@ -421,6 +439,79 @@ a {
 
 .card-row .meta {
   color: var(--ink-2);
+}
+
+/* One step down: a quieter tag for rows that are not the main result */
+.card-row.minor .tag {
+  background: var(--paper);
+  color: var(--ink);
+  border-right-color: var(--ink-2);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* A run of small tags: technologies, stacks */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  font-variation-settings: "wdth" 70;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.tags li:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.6rem 0.08rem;
+  background: var(--accent);
+  transform: skewX(var(--slant));
+}
+
+/* Facts under an inner page's title: a status bar of labelled cells */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem 0.9rem;
+}
+
+.facts > div {
+  padding: 0.65rem 1rem 0.8rem;
+  background: var(--paper-2);
+  border-left: 0.4rem solid var(--accent);
+}
+
+.facts > div.wide {
+  grid-column: 1 / -1;
+}
+
+.facts dd {
+  margin-top: 0.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.facts a {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* A project's index number, stamped on the corner of its plate */
+.plate-no {
+  position: absolute;
+  top: -0.9rem;
+  left: -0.6rem;
+  z-index: 2;
+  padding: 0.15rem 0.7rem 0.2rem;
+  transform: skewX(var(--slant));
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0.3rem 0.3rem 0 var(--ink);
+  pointer-events: none;
 }
 
 .card-row.hero .meta {
@@ -1024,14 +1115,16 @@ button.seal:active {
 /* HUD: stat cells with segmented meters */
 .hud {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* minmax(0, 1fr): cells share the width evenly and never grow past it */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem 0.9rem;
+  margin-inline: 0.6rem;
   transform: skewX(var(--slant));
 }
 
 @media (min-width: 768px) {
   .hud {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

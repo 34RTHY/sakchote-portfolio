@@ -36,7 +36,7 @@ export default function AboutSection() {
         </div>
 
         <table className="spec self-start reveal">
-          <caption>Table 2. Technical specifications.</caption>
+          <caption>Table 1. Technical specifications.</caption>
           <thead>
             <tr>
               <th scope="col">Area</th>

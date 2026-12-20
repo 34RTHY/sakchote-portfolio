@@ -7,6 +7,7 @@ import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
 import BackLink from "@/components/BackLink";
+import DetailHero from "@/components/DetailHero";
 
 export function generateStaticParams() {
   return education.map((e) => ({ slug: e.slug }));
@@ -41,40 +42,21 @@ export default async function EducationPage({ params }: Props) {
   const next = index < education.length - 1 ? education[index + 1] : null;
 
   return (
-    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <BackLink href="/" className="hover:text-accent">{siteConfig.partNumber}</BackLink>
-        <span aria-hidden="true"> / </span>
-        <BackLink href="/#education" className="hover:text-accent">Education</BackLink>
-      </nav>
-
-      <h1 className="cond text-[clamp(1.5rem,6.2vw,4.5rem)] [overflow-wrap:anywhere]">{entry.degree}</h1>
-      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
-      <p className="semi text-xl md:text-2xl font-semibold mt-3">
-        {entry.school} <span className="text-ink-2 font-normal">·</span>{" "}
-        <span className="num">{entry.period}</span>
-      </p>
-
-      <table className="spec mt-8 max-w-4xl">
-        <caption>Table 1. Programme summary.</caption>
-        <tbody>
-          <tr>
-            <th scope="row">School</th>
-            <td>{entry.school}</td>
-          </tr>
-          <tr>
-            <th scope="row">Programme</th>
-            <td>{entry.degree}</td>
-          </tr>
-          <tr>
-            <th scope="row">Period</th>
-            <td className="num">{entry.period}</td>
-          </tr>
-        </tbody>
-      </table>
-
+    <article>
+      <DetailHero
+        crumbs={[
+          { label: siteConfig.partNumber, href: "/" },
+          { label: "Education", href: "/#education" },
+        ]}
+        title={entry.degree}
+        facts={[
+          { label: "School", value: entry.school },
+          { label: "Period", value: <span className="num">{entry.period}</span> },
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-2 pb-16">
       {entry.image && (
-        <figure className="mt-10">
+        <figure className="mt-12">
           <div className="plate relative h-64 md:h-96 overflow-hidden">
             <Image
               src={entry.image}
@@ -117,6 +99,7 @@ export default async function EducationPage({ params }: Props) {
         next={next ? { slug: next.slug, title: `${next.degree} at ${next.school}` } : null}
         basePath="/education"
       />
+      </div>
     </article>
   );
 }

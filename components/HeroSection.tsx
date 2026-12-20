@@ -35,18 +35,18 @@ export default function HeroSection() {
   return (
     <section aria-labelledby="doc-title" className="flip relative overflow-hidden">
       {/* One small patch of halftone behind the seal; never a full-screen texture */}
-      <div aria-hidden="true" className="halftone hidden md:block top-0 right-0 w-[22rem] h-[15rem]" />
+      <div aria-hidden="true" className="halftone hidden xl:block top-0 right-0 w-[22rem] h-[15rem]" />
 
       <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-14 md:pb-20">
         <div className="flex items-start justify-between gap-6">
           <h1
             id="doc-title"
             aria-label={siteConfig.fullName}
-            className="title-slab slab stack wipe cond drop text-[clamp(2.3rem,9.2vw,6rem)]"
+            className="title-slab slab stack wipe cond drop text-[clamp(1.5rem,7.6vw,6rem)]"
           >
             <DroppedName text={siteConfig.fullName} />
           </h1>
-          <div className="relative hidden md:block shrink-0 rise pt-2" style={{ "--d": "500ms" } as React.CSSProperties}>
+          <div className="relative hidden xl:block shrink-0 rise pt-2 pr-3" style={{ "--d": "500ms" } as React.CSSProperties}>
             <Seal revision={revision(0)} />
           </div>
         </div>

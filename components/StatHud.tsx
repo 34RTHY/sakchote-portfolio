@@ -21,8 +21,8 @@ export default function StatHud() {
           <a href={s.href} className="hud-cell" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
             <span className="upright">
               <span className="flex items-baseline justify-between gap-3">
-                <span className="label !text-current opacity-80">{s.label}</span>
-                <span className="cond text-4xl md:text-5xl">
+                <span className="label !text-current opacity-80 !text-[0.75rem] sm:!text-[0.875rem]">{s.label}</span>
+                <span className="cond text-3xl sm:text-4xl lg:text-5xl">
                   <CountUp value={s.value} />
                 </span>
               </span>

@@ -7,7 +7,7 @@ interface ContentRendererProps {
   content: ContentBlock[];
   /** Number of the first figure in this content, so captions continue a page's running count. */
   figureStart?: number;
-  /** Number of the first table in this content; detail pages already show Table 1. */
+  /** Number of the first table in this content; captions count from here. */
   tableStart?: number;
 }
 
@@ -38,7 +38,7 @@ function Caption({ n, text }: { n: number; text?: string }) {
   );
 }
 
-export default function ContentRenderer({ content, figureStart = 1, tableStart = 2 }: ContentRendererProps) {
+export default function ContentRenderer({ content, figureStart = 1, tableStart = 1 }: ContentRendererProps) {
   let figure = figureStart - 1;
 
   return (

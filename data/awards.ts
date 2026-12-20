@@ -3,6 +3,8 @@ import type { ContentBlock } from "./content";
 export interface Award {
   slug: string;
   title: string;
+  /** Short placing for the result tag, when the part of the title before the comma is too long. */
+  tag?: string;
   event: string;
   date: string;
   detail: string;
@@ -16,6 +18,7 @@ export const awards: Award[] = [
   {
     slug: "ieee-tale-macau-2025",
     title: "Paper Presentation & Student Travel Grant, IEEE TALE 2025",
+    tag: "Paper and travel grant",
     event: "IEEE TALE",
     date: "2025",
     detail: "Adaptive Prompt-Based AES: A Teacher-AI Collaborative System for Improving Essay Scoring Accuracy over Time",

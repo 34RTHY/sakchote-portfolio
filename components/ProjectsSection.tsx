@@ -13,7 +13,7 @@ export default function ProjectsSection() {
         <SectionHeading n={4} id="projects-h">Projects</SectionHeading>
         <div>
           {featured.map((project, i) => (
-            <ProjectFigure key={project.slug} project={project} label={`Figure ${i + 1}`} />
+            <ProjectFigure key={project.slug} project={project} label={`Figure ${i + 1}`} flip={i % 2 === 1} />
           ))}
         </div>
         <div className="reveal mt-10 card p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">

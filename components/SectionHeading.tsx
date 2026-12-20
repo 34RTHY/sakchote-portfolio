@@ -3,7 +3,7 @@ export default function SectionHeading({ n, children, id }: { n: number; childre
   return (
     <h2 id={id} className="sheet-h2">
       <span className="n num">{n}</span>
-      <span className="t cond text-3xl md:text-5xl">{children}</span>
+      <span className="t cond text-[clamp(1.2rem,5.6vw,1.875rem)] md:text-5xl">{children}</span>
     </h2>
   );
 }

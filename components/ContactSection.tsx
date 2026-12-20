@@ -45,7 +45,7 @@ export default function ContactSection() {
         <div className="grid gap-12 md:grid-cols-2">
           <div className="reveal">
             <table className="spec">
-              <caption>Table {certifications.length > 0 ? 5 : 4}. Ordering information.</caption>
+              <caption>Table {certifications.length > 0 ? 3 : 2}. Ordering information.</caption>
               <thead>
                 <tr>
                   <th scope="col">Channel</th>
