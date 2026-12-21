@@ -26,6 +26,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build |
 | `npm start` | Start production server |
 | `npm run lint` | Run ESLint |
+| `npm run resume` | Rebuild `public/resume.pdf` from `resume/resume.html` |
 
 ## Project Structure
 
@@ -265,6 +266,16 @@ Entries can reference each other by slug. This renders a "Related" section on th
 | `relatedExperience` | awards, projects | `/experience/{slug}` |
 
 Example: The Ezzay Platform experience page links to the AI Thailand Hackathon award, and vice versa.
+
+## Resume
+
+`public/resume.pdf` is built from `resume/resume.html`, a one-page A4 document. Its facts must match `data/*.ts`, so when an experience, project or award entry changes, change the resume source too and rebuild:
+
+```bash
+npm run resume
+```
+
+The script prints the page with headless Chromium (one on `PATH`, one Playwright downloaded, or `CHROME=/path/to/chrome`). It needs the P052 font (`gsfonts` on Arch, `fonts-urw-base35` on Debian) and stops with a message if the font is missing or the result is not exactly one page.
 
 ## Deployment
 
