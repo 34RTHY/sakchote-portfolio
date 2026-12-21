@@ -5,5 +5,17 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "p052",
+        "createdAt": "2026-12-21T02:45:02.049Z",
+        "reason": "Print resume, not a site surface: the published resume.pdf was already set in Palatino (TeX Gyre Pagella) and the HTML source keeps that face"
+      }
+    ]
   }
 }

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sakchote Khemmarach, Resume</title>
+<meta name="author" content="Sakchote Khemmarach">
+<!--
+  Source of public/resume.pdf. Build it with scripts/build-resume.sh.
+  The facts here must match data/*.ts; when an entry changes there, change it here.
+  One A4 page. The build script fails if the PDF runs to a second page.
+-->
+<style>
+  @page { size: A4; margin: 10mm 12.5mm 9mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "P052", "Palatino Linotype", "Palatino", "Book Antiqua", serif;
+    font-size: 9.15pt;
+    line-height: 1.17;
+    color: #111;
+    hyphens: manual;
+  }
+  a { color: #00468c; text-decoration: none; }
+  header { text-align: center; }
+  h1 {
+    margin: 0 0 1.5pt;
+    font-size: 15.5pt;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  header p { margin: 0; }
+  .sep { padding: 0 0.45em; color: #555; }
+  h2 {
+    margin: 5.5pt 0 3pt;
+    padding: 2pt 4pt 1.2pt;
+    background: #e6e6e6;
+    color: #282828;
+    font-size: 9.15pt;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  p { margin: 0; }
+  .entry + .entry { margin-top: 4pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+  .row .when { white-space: nowrap; }
+  .where { font-style: italic; }
+  ul { margin: 1pt 0 0; padding-left: 1.15em; }
+  li { margin: 0; padding-left: 0.1em; }
+  .tech { margin-top: 0.5pt; }
+  table.skills { border-collapse: collapse; }
+  table.skills th { text-align: left; white-space: nowrap; padding: 0 1.4em 0 0; vertical-align: top; }
+  table.skills td { padding: 0; }
+  .award + .award { margin-top: 2pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sakchote Khemmarach</h1>
+  <p>Bangkok, Thailand<span class="sep">&middot;</span><a href="tel:+66925721426">+66 92 572 1426</a></p>
+  <p>
+    <a href="mailto:Sakchote.khemmarach@gmail.com">Sakchote.khemmarach@gmail.com</a><span class="sep">&middot;</span><a href="https://www.linkedin.com/in/sakchote-khemmarach/">linkedin.com/in/sakchote-khemmarach</a><span class="sep">&middot;</span><a href="https://github.com/34RTHY">github.com/34RTHY</a><span class="sep">&middot;</span><a href="https://sakchote.com">sakchote.com</a>
+  </p>
+</header>
+
+<h2>Summary</h2>
+<p>
+  Software engineer working on backend systems, AI pipelines and production infrastructure. Fullstack
+  engineering intern at Agoda, after an LLM platform internship at Omise. Lead the backend of an AI exam
+  grading platform at Chulalongkorn University that cut manual grading by 39% in a pilot, and co-authored
+  its IEEE TALE 2025 paper. Case studies at <a href="https://sakchote.com"><strong>sakchote.com</strong></a>.
+</p>
+
+<h2>Work Experience</h2>
+
+<div class="entry">
+  <div class="row"><span><strong>Fullstack Software Engineer Intern</strong>, Agoda</span><span class="when">Sep 2026 to present</span></div>
+  <p class="where">Content Enrichment and Media team, Bangkok, Thailand</p>
+  <ul>
+    <li>Designed and shipped a Postgres-backed batch queue for a multi-pod worker that calls a rate-limited service: workers claim batches with SELECT ... FOR UPDATE SKIP LOCKED, rows are inserted in a fixed order so pods cannot deadlock, and a sweeper recovers batches left by a dead pod. A 5,000-item job finished in 32 seconds in a staging load test.</li>
+    <li>Restructured a production Kotlin/Ktor backend into layers with no API change, approved by staff engineers, then built bulk delete and metadata lookup APIs with a validation scheme the team adopted.</li>
+    <li>Built a 26-test end-to-end suite that CI runs on ephemeral environments for every merge request, ran the gated production rollout, and traced a production incident to a cross-environment database migration.</li>
+    <li>Delivered job monitoring from the paged APIs to a React/TypeScript page with 373 unit and 55 component tests.</li>
+  </ul>
+  <p class="tech"><strong>Tech:</strong> Kotlin, Ktor, PostgreSQL, React, TypeScript, Testcontainers, Playwright, GitLab CI, Kubernetes, OpenTelemetry</p>
+</div>
+
+<div class="entry">
+  <div class="row"><span><strong>Fullstack Engineer Intern (AI Project)</strong>, Omise</span><span class="when">Apr 2026 to Aug 2026</span></div>
+  <p class="where">AI/Platform team, Bangkok, Thailand</p>
+  <ul>
+    <li>Owned the evaluation module of an internal LLM agent platform: test cases run in the background against an agent with mocked tools and are scored by an LLM judge, with live progress over server-sent events.</li>
+    <li>Added regression testing for agents (run comparison, reports, CSV import of test cases) and moved chat and evaluation onto one shared invocation core, which is now the production path.</li>
+    <li>Fixed a production outage caused by a vendor model upgrade, then collapsed two model-construction paths into one, proven safe with a mutation-tested characterisation test.</li>
+  </ul>
+  <p class="tech"><strong>Tech:</strong> Python, FastAPI, LangChain, LangGraph, AWS Bedrock, PostgreSQL, Redis, React, TypeScript, pytest</p>
+</div>
+
+<div class="entry">
+  <div class="row"><span><strong>Backend Developer (Lead)</strong>, Chulalongkorn University Language Institute (CULI)</span><span class="when">Aug 2024 to present</span></div>
+  <p class="where">AI exam grading platform, Bangkok, Thailand</p>
+  <ul>
+    <li>Lead the backend of a platform that drafts a grade for each scanned handwritten exam for a teacher to review. It cut manual grading workload by 39% in a pilot with instructors.</li>
+    <li>Replaced in-process background tasks with a job queue in PostgreSQL: a job is written in the same transaction as its paper, workers claim rows with SKIP LOCKED, and failed pages are retried three times.</li>
+    <li>Wrote the model adapters for AWS Bedrock and any OpenAI-compatible endpoint, chosen by configuration separately for OCR and grading. Every graded paper stores its model id and a fingerprint of the grading prompt.</li>
+    <li>Defined the production server in Terraform and Ansible, built by one resumable script that ends with 27 checks, and built OpenTelemetry metrics and Grafana dashboards for the API and workers.</li>
+  </ul>
+  <p class="tech"><strong>Tech:</strong> Python, FastAPI, PostgreSQL, Procrastinate, AWS, Docker, Terraform, Ansible, OpenTelemetry, Grafana, GitHub Actions</p>
+</div>
+
+<h2>Education</h2>
+<div class="row"><span><strong>Chulalongkorn University</strong>, B.Eng. Electrical Engineering (third year)</span><span class="when">2024 to present</span></div>
+
+<h2>Skills</h2>
+<table class="skills">
+  <tr><th>Languages:</th><td>Python, Go, TypeScript, Kotlin, SQL, Java, C/C++</td></tr>
+  <tr><th>Frameworks:</th><td>FastAPI, Gin, React, Next.js</td></tr>
+  <tr><th>Databases:</th><td>PostgreSQL, MongoDB, Redis</td></tr>
+  <tr><th>Cloud &amp; Infrastructure:</th><td>Kubernetes, Docker, AWS, GCP, Terraform, Ansible, Cloudflare, Tailscale, Linux, Proxmox</td></tr>
+  <tr><th>CI/CD &amp; Testing:</th><td>Git, GitHub Actions, GitLab CI, ArgoCD, GitOps, pytest, Testcontainers, Playwright, Vitest</td></tr>
+</table>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <p><strong>Homelab Kubernetes Cluster</strong></p>
+  <p>K3s on a home Proxmox hypervisor, serving <a href="https://sakchote.com">sakchote.com</a> through a Cloudflare Tunnel with no open inbound ports. Built by one resumable Terraform and Ansible script; ArgoCD deploys from Git. It began as a two-node hybrid with an AWS edge.</p>
+  <p class="tech"><strong>Tech:</strong> K3s, Proxmox, Terraform, Ansible, Cloudflare Tunnel, Tailscale, ArgoCD, AWS EC2</p>
+</div>
+
+<div class="entry">
+  <p><strong>Choudai (C2C Marketplace)</strong></p>
+  <p>Go backend for a secondhand marketplace in Thailand, in Clean Architecture. The platform holds each payment in escrow until the buyer confirms delivery. Auth0 login with RS256 JWT validation and compile-time-checked SQL (SQLC).</p>
+  <p class="tech"><strong>Tech:</strong> Go, Gin, PostgreSQL, SQLC, Redis, Auth0, Docker</p>
+</div>
+
+<h2>Awards</h2>
+
+<div class="award">
+  <div class="row"><span><strong>Paper Presentation and Student Travel Grant, IEEE TALE 2025</strong></span><span class="when">Dec 2025</span></div>
+  <p>Co-authored <a href="https://doi.org/10.1109/TALE66047.2025.11346459">"Adaptive Prompt-Based AES"</a>, a teacher-AI system for essay scoring, and presented it in Macao.</p>
+</div>
+<div class="award">
+  <div class="row"><span><strong>1st Runner Up, AI Thailand Hackathon 2024 EP2</strong>, NECTEC</span><span class="when">Nov 2024</span></div>
+  <p>Exam generator from course PDFs with Elo-based adaptive difficulty. 36-hour build, 28 teams in the final.</p>
+</div>
+<div class="award">
+  <div class="row"><span><strong>Top 10 Finalist, Thailand Cyber Top Talent 2025 Senior Qualifier</strong>, NCSA</span><span class="when">Aug 2025</span></div>
+</div>
+<div class="award">
+  <div class="row"><span><strong>2nd Runner Up, MEDCHIC Health Data Hackathon 2024</strong>, Chiang Mai University</span><span class="when">Mar 2024</span></div>
+</div>
+
+</body>
+</html>
