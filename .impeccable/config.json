@@ -15,6 +15,15 @@
         "value": "p052",
         "createdAt": "2026-12-21T02:45:02.049Z",
         "reason": "Print resume, not a site surface: the published resume.pdf was already set in Palatino (TeX Gyre Pagella) and the HTML source keeps that face"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "resume/resume.html"
+        ],
+        "createdAt": "2026-12-21T02:48:55.924Z",
+        "reason": "One-page print resume: 1.17 leading is close to the 1.2 of the LaTeX resume it replaces, and web body leading of 1.5 would push it to two pages"
       }
     ]
   }
