@@ -13,6 +13,7 @@ export const skillCategories: SkillCategory[] = [
       "SQL",
       "C/C++",
       "Java",
+      "Kotlin",
       "FastAPI",
       "Gin",
       "React",
@@ -65,7 +66,6 @@ export const skillCategories: SkillCategory[] = [
     name: "AI & Machine Learning",
     skills: [
       "LLM Integration",
-      "OpenAI API",
       "NLP",
       "Computer Vision",
       "CNNs",

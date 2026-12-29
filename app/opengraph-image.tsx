@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/config";
 import { experience } from "@/data/experience";
 
-export const alt = `${siteConfig.fullName} — Datasheet ${siteConfig.partNumber}`;
+export const alt = `${siteConfig.fullName}, datasheet ${siteConfig.partNumber}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,66 +15,51 @@ const companies = experience
   })
   .join(" · ");
 
-// Static Archivo instances (OFL), bundled so the image matches the site's type.
+// Static Saira instances (OFL), bundled so the image matches the site's type.
 // next.config.ts traces this folder into the standalone build.
 const fontDir = join(process.cwd(), "app/_og-fonts");
 
 export default async function Image() {
   const [first, ...rest] = siteConfig.fullName.split(" ");
-  const [heavy, semi, display] = await Promise.all([
-    readFile(join(fontDir, "archivo-xcond-800.ttf")),
-    readFile(join(fontDir, "archivo-600.ttf")),
-    readFile(join(fontDir, "archivo-display-800.ttf")),
+  const [semi, display] = await Promise.all([
+    readFile(join(fontDir, "saira-600.ttf")),
+    readFile(join(fontDir, "saira-display-900.ttf")),
   ]);
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          backgroundColor: "#ffffff",
-          color: "#141414",
-          fontFamily: "Archivo",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            backgroundColor: "#D0122F",
-            color: "#ffffff",
-            padding: "20px 64px",
-            fontSize: 44,
-            fontFamily: "Archivo Condensed",
-            fontWeight: 800,
-          }}
-        >
-          <span>{siteConfig.partNumber}</span>
-          <span style={{ fontSize: 24, fontFamily: "Archivo", fontWeight: 600 }}>{siteConfig.revisionDate}</span>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", backgroundColor: "#131211", color: "#f4f0e6", fontFamily: "Saira" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "36px 64px 0" }}>
+          <div style={{ display: "flex", backgroundColor: "#ff4a1f", color: "#131211", padding: "6px 18px", fontSize: 34, fontFamily: "Saira Display", fontWeight: 900, transform: "skewX(-7deg)" }}>
+            {siteConfig.partNumber}
+          </div>
+          <span style={{ fontSize: 24, fontWeight: 600 }}>{siteConfig.revisionDate}</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", padding: "34px 64px 0" }}>
+        <div style={{ display: "flex", marginTop: 26 }}>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 138,
-              fontFamily: "Archivo Display",
-              fontWeight: 800,
+              backgroundColor: "#f4f0e6",
+              color: "#131211",
+              padding: "18px 56px 22px 64px",
+              fontSize: 110,
+              fontFamily: "Saira Display",
+              fontWeight: 900,
               lineHeight: 1,
-              letterSpacing: -5,
+              letterSpacing: -3,
+              textTransform: "uppercase",
+              transform: "skewX(-7deg)",
+              marginLeft: -24,
+              boxShadow: "14px 14px 0 #ff4a1f",
             }}
           >
             <span>{first}</span>
             <span>{rest.join(" ")}</span>
           </div>
-          <div style={{ display: "flex", height: 6, backgroundColor: "#141414", marginTop: 24 }} />
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 600, marginTop: 20, maxWidth: 1060 }}>
-            {siteConfig.summary}
-          </div>
-          <div style={{ display: "flex", fontSize: 40, fontFamily: "Archivo Display", fontWeight: 800, color: "#D0122F", marginTop: 14, letterSpacing: -1 }}>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", padding: "30px 64px 0" }}>
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 600, maxWidth: 1060 }}>{siteConfig.summary}</div>
+          <div style={{ display: "flex", fontSize: 38, fontFamily: "Saira Display", fontWeight: 900, color: "#ff4a1f", marginTop: 14, textTransform: "uppercase" }}>
             {companies}
           </div>
         </div>
@@ -83,9 +68,8 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Archivo Condensed", data: heavy, weight: 800, style: "normal" },
-        { name: "Archivo", data: semi, weight: 600, style: "normal" },
-        { name: "Archivo Display", data: display, weight: 800, style: "normal" },
+        { name: "Saira", data: semi, weight: 600, style: "normal" },
+        { name: "Saira Display", data: display, weight: 900, style: "normal" },
       ],
     }
   );

@@ -9,7 +9,7 @@ export interface Certification {
 export const certifications: Certification[] = [
   // Example:
   // {
-  //   name: "AWS Solutions Architect – Associate",
+  //   name: "AWS Solutions Architect, Associate",
   //   issuer: "Amazon Web Services",
   //   date: "2025",
   //   credentialUrl: "https://www.credly.com/badges/...",

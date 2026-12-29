@@ -6,6 +6,8 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
+import DetailHero from "@/components/DetailHero";
 
 export function generateStaticParams() {
   return education.map((e) => ({ slug: e.slug }));
@@ -20,7 +22,8 @@ export async function generateMetadata({
   const entry = education.find((e) => e.slug === slug);
   if (!entry) return {};
   return {
-    title: `${entry.degree} at ${entry.school} — ${siteConfig.name}`,
+    title: `${entry.degree} at ${entry.school} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/education/${slug}` },
     description: entry.content.find((b) => b.type === "text")?.value,
   };
 }
@@ -39,40 +42,21 @@ export default async function EducationPage({ params }: Props) {
   const next = index < education.length - 1 ? education[index + 1] : null;
 
   return (
-    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
-        <span aria-hidden="true"> / </span>
-        <Link href="/#education" className="hover:text-accent">Education</Link>
-      </nav>
-
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]">{entry.degree}</h1>
-      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
-      <p className="semi text-xl md:text-2xl font-semibold mt-3">
-        {entry.school} <span className="text-ink-2 font-normal">·</span>{" "}
-        <span className="num">{entry.period}</span>
-      </p>
-
-      <table className="spec mt-8 max-w-4xl">
-        <caption>Table 1. Programme summary.</caption>
-        <tbody>
-          <tr>
-            <th scope="row">School</th>
-            <td>{entry.school}</td>
-          </tr>
-          <tr>
-            <th scope="row">Programme</th>
-            <td>{entry.degree}</td>
-          </tr>
-          <tr>
-            <th scope="row">Period</th>
-            <td className="num">{entry.period}</td>
-          </tr>
-        </tbody>
-      </table>
-
+    <article>
+      <DetailHero
+        crumbs={[
+          { label: siteConfig.partNumber, href: "/" },
+          { label: "Education", href: `/#school-${slug}` },
+        ]}
+        title={entry.degree}
+        facts={[
+          { label: "School", value: entry.school },
+          { label: "Period", value: <span className="num">{entry.period}</span> },
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-2 pb-16">
       {entry.image && (
-        <figure className="mt-10">
+        <figure className="mt-12">
           <div className="plate relative h-64 md:h-96 overflow-hidden">
             <Image
               src={entry.image}
@@ -115,6 +99,7 @@ export default async function EducationPage({ params }: Props) {
         next={next ? { slug: next.slug, title: `${next.degree} at ${next.school}` } : null}
         basePath="/education"
       />
+      </div>
     </article>
   );
 }

@@ -74,7 +74,7 @@ export default function ImageLightbox({ src, alt, children }: ImageLightboxProps
         </button>
 
         <div
-          className="relative w-full h-full max-w-6xl max-h-[82vh] rounded-2xl overflow-hidden border border-hair bg-paper-2"
+          className="relative w-full h-full max-w-6xl max-h-[82vh] overflow-hidden border border-hair bg-paper-2"
           onClick={(e) => e.stopPropagation()}
         >
           {isOpen && (

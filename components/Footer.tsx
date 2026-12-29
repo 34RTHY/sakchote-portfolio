@@ -5,7 +5,7 @@ import PersonaSwitch from "@/components/PersonaSwitch";
 
 export default function Footer() {
   return (
-    <footer className="border-t-[3px] border-rule mt-8">
+    <footer className="flip border-t border-hair">
       <div className="max-w-6xl mx-auto px-5 md:px-8 py-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end text-sm">
         <div className="space-y-2">
           <p className="font-semibold">
@@ -30,6 +30,17 @@ export default function Footer() {
           </p>
         </div>
         <PersonaSwitch compact />
+      </div>
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pb-8 text-xs text-ink-2">
+        <p className="only-datasheet">Specifications subject to change without notice. Handle with curiosity.</p>
+        <p className="only-night-shift">Filed after midnight. If this page is down, the pager already knows.</p>
+        <div className="only-blueprint title-block num">
+          <span><b>Drawn</b> S. Khemmarach</span>
+          <span><b>Dwg no.</b> {siteConfig.partNumber}</span>
+          <span><b>Sheet</b> 1 of 1</span>
+          <span><b>Units</b> rem</span>
+          <span><b>Tolerance</b> ±1 px</span>
+        </div>
       </div>
     </footer>
   );

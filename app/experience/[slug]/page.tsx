@@ -6,6 +6,8 @@ import { siteConfig } from "@/data/config";
 import DetailNav from "@/components/DetailNav";
 import RelatedLinks from "@/components/RelatedLinks";
 import ContentRenderer from "@/components/ContentRenderer";
+import BackLink from "@/components/BackLink";
+import DetailHero from "@/components/DetailHero";
 
 export function generateStaticParams() {
   return experience.map((e) => ({ slug: e.slug }));
@@ -20,10 +22,13 @@ export async function generateMetadata({
   const entry = experience.find((e) => e.slug === slug);
   if (!entry) return {};
   return {
-    title: `${entry.role} at ${entry.company} — ${siteConfig.name}`,
+    title: `${entry.role} at ${entry.company} | ${siteConfig.fullName}`,
+    alternates: { canonical: `/experience/${slug}` },
     description: entry.content.find((b) => b.type === "text")?.value,
   };
 }
+
+const firstText = (blocks: { type: string; value?: string }[]) => blocks.find((b) => b.type === "text")?.value;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,46 +44,25 @@ export default async function ExperiencePage({ params }: Props) {
   const next = index < experience.length - 1 ? experience[index + 1] : null;
 
   return (
-    <article className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-2 mb-6">
-        <Link href="/" className="hover:text-accent">{siteConfig.partNumber}</Link>
-        <span aria-hidden="true"> / </span>
-        <Link href="/#experience" className="hover:text-accent">Experience</Link>
-      </nav>
-
-      <h1 className="cond text-[clamp(2.5rem,7vw,5rem)]">{entry.role}</h1>
-      <div className="draw h-[3px] bg-rule mt-4" aria-hidden="true" />
-      <p className="semi text-xl md:text-2xl font-semibold mt-3">
-        {entry.company} <span className="text-ink-2 font-normal">·</span>{" "}
-        <span className="num">{entry.period}</span>
-      </p>
-
-      <table className="spec mt-8 max-w-4xl">
-        <caption>Table 1. Role summary.</caption>
-        <tbody>
-          <tr>
-            <th scope="row">Organisation</th>
-            <td>{entry.company}</td>
-          </tr>
-          <tr>
-            <th scope="row">Period</th>
-            <td className="num">{entry.period}</td>
-          </tr>
-          <tr>
-            <th scope="row">Role</th>
-            <td>{entry.role}</td>
-          </tr>
-          {entry.technologies.length > 0 && (
-            <tr>
-              <th scope="row">Technologies</th>
-              <td>{entry.technologies.join(", ")}</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-
+    <article>
+      <DetailHero
+        crumbs={[
+          { label: siteConfig.partNumber, href: "/" },
+          { label: "Experience", href: `/#role-${slug}` },
+        ]}
+        title={entry.role}
+        lead={firstText(entry.content)}
+        facts={[
+          { label: "Organisation", value: entry.company },
+          { label: "Period", value: <span className="num">{entry.period}</span> },
+          ...(entry.technologies.length > 0
+            ? [{ label: "Technologies", value: entry.technologies.join(", "), wide: true }]
+            : []),
+        ]}
+      />
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-2 pb-16">
       {entry.image && (
-        <figure className="mt-10">
+        <figure className="mt-12">
           <div className="plate relative h-64 md:h-96 overflow-hidden">
             <Image
               src={entry.image}
@@ -97,7 +81,11 @@ export default async function ExperiencePage({ params }: Props) {
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,68ch)_1fr]">
         <div className="min-w-0">
-          <ContentRenderer content={entry.content} figureStart={entry.image ? 2 : 1} />
+          {/* The first paragraph is the header's lead */}
+          <ContentRenderer
+            content={entry.content.filter((b, i) => i !== entry.content.findIndex((c) => c.type === "text"))}
+            figureStart={entry.image ? 2 : 1}
+          />
         </div>
 
         {entry.highlights.length > 0 && (
@@ -121,6 +109,7 @@ export default async function ExperiencePage({ params }: Props) {
         next={next ? { slug: next.slug, title: `${next.role} at ${next.company}` } : null}
         basePath="/experience"
       />
+      </div>
     </article>
   );
 }
