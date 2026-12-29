@@ -16,8 +16,8 @@ export default function AboutSection() {
           <p>
             I build <strong className="ink-line">backend systems, AI pipelines, and production infrastructure</strong>.
             My work includes an AI exam grading platform processing thousands of
-            handwritten exams for Chulalongkorn University and a hybrid Kubernetes
-            cluster spanning home servers and cloud edge nodes with zero open ports.
+            handwritten exams for Chulalongkorn University and a self-hosted Kubernetes
+            platform that serves this site from home with zero open ports.
           </p>
           <p className="text-ink-2">
             I am a fullstack engineering intern at Agoda, after an internship at Omise
