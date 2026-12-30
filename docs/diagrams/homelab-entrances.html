@@ -9,15 +9,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Saira', system-ui, sans-serif; background: #f4f0e6; color: #131211; padding: 3rem 2rem; }
     .frame { max-width: 1040px; margin: 0 auto; }
-    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #55524a; margin-bottom: 0.5rem; }
     h1 { font-family: 'Saira', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1.5rem; }
     svg { width: 100%; display: block; }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">Access · sakchote.com</p>
-    <h1>Two entrances</h1>
+    <h1>Homelab platform: two entrances</h1>
     <svg viewBox="0 0 1040 836" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="homelab-entrances-title homelab-entrances-desc">
       <title id="homelab-entrances-title">Homelab platform: the public and the private entrance</title>
       <desc id="homelab-entrances-desc">Two ways into a home Kubernetes cluster with no open inbound ports, both running on the always-on VM. Visitors reach Cloudflare, which is joined to a public Traefik by a tunnel that the cluster opens outward; that Traefik reads routes from one namespace only and serves the public site. A phone or laptop signed in to the Tailscale network reaches a second, private Traefik, which admits Tailscale addresses only, holds a certificate that cert-manager gets from Let's Encrypt, and serves the start page, Grafana, ArgoCD and the Proxmox page.</desc>
