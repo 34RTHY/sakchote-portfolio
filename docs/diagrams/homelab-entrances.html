@@ -18,7 +18,7 @@
     <h1>Homelab platform: two entrances</h1>
     <svg viewBox="0 0 1040 836" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="homelab-entrances-title homelab-entrances-desc">
       <title id="homelab-entrances-title">Homelab platform: the public and the private entrance</title>
-      <desc id="homelab-entrances-desc">Two ways into a home Kubernetes cluster with no open inbound ports, both running on the always-on VM. Visitors reach Cloudflare, which is joined to a public Traefik by a tunnel that the cluster opens outward; that Traefik reads routes from one namespace only and serves the public site. A phone or laptop signed in to the Tailscale network reaches a second, private Traefik, which admits Tailscale addresses only, holds a certificate that cert-manager gets from Let's Encrypt, and serves the start page, Grafana, ArgoCD and the Proxmox page.</desc>
+      <desc id="homelab-entrances-desc">Two ways into a home Kubernetes cluster with no open inbound ports, both running on the always-on VM. Visitors reach Cloudflare, which is joined to a public Traefik by a tunnel that the cluster opens outward; that Traefik reads routes from one namespace only and serves any app in that namespace. A phone or laptop signed in to the Tailscale network reaches a second, private Traefik, which admits Tailscale addresses only, holds a certificate that cert-manager gets from Let's Encrypt, and serves any tool in an internal namespace, such as the start page, Grafana and ArgoCD.</desc>
       <defs>
         <style>
           .host { font-family: 'Saira', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
@@ -78,7 +78,7 @@
       <rect x="72" y="192" width="44" height="16" fill="#55524a"/>
       <text x="94" y="204" class="tag" fill="#f4f0e6" text-anchor="middle">EDGE</text>
       <text x="276" y="226" class="name" fill="#131211" text-anchor="middle">Cloudflare</text>
-      <text x="276" y="244" class="sub" fill="#55524a" text-anchor="middle">DNS, WAF, TLS for sakchote.com</text>
+      <text x="276" y="244" class="sub" fill="#55524a" text-anchor="middle">DNS, WAF, TLS for public sites</text>
 
       <rect x="552" y="184" width="424" height="72" fill="#f4f0e6"/>
       <rect x="552" y="184" width="424" height="72" fill="rgba(19,18,17,0.03)" stroke="#55524a" stroke-width="1.2"/>
@@ -134,15 +134,15 @@
       <rect x="64" y="592" width="424" height="72" fill="#fbf9f3" stroke="#131211" stroke-width="1.2"/>
       <rect x="72" y="600" width="48" height="16" fill="#131211"/>
       <text x="96" y="612" class="tag" fill="#f4f0e6" text-anchor="middle">APPS</text>
-      <text x="276" y="634" class="name" fill="#131211" text-anchor="middle">sakchote.com</text>
-      <text x="276" y="652" class="sub" fill="#55524a" text-anchor="middle">this site, on the worker VM</text>
+      <text x="276" y="634" class="name" fill="#131211" text-anchor="middle">Public apps</text>
+      <text x="276" y="652" class="sub" fill="#55524a" text-anchor="middle">any app in the public namespace</text>
 
       <rect x="552" y="592" width="424" height="72" fill="#f4f0e6"/>
       <rect x="552" y="592" width="424" height="72" fill="#fbf9f3" stroke="#131211" stroke-width="1.2"/>
       <rect x="560" y="600" width="56" height="16" fill="#131211"/>
       <text x="588" y="612" class="tag" fill="#f4f0e6" text-anchor="middle">TOOLS</text>
-      <text x="764" y="634" class="name" fill="#131211" text-anchor="middle">Start page · Grafana · ArgoCD · Proxmox</text>
-      <text x="764" y="652" class="sub" fill="#55524a" text-anchor="middle">private names under the same domain</text>
+      <text x="764" y="634" class="name" fill="#131211" text-anchor="middle">Private tools</text>
+      <text x="764" y="652" class="sub" fill="#55524a" text-anchor="middle">start page, Grafana, ArgoCD, and any new tool</text>
 
       <!-- tested -->
       <text x="40" y="732" class="zone" fill="#55524a" text-anchor="start">TESTED</text>
