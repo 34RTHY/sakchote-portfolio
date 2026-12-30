@@ -1,0 +1,31 @@
+# Words a keyword screen must still find on the resume.
+# They came from the per-job "Tech:" lines that were removed on 2026-12-30.
+# One per line, matched exactly. Remove a line only when the skill should go.
+Kotlin
+Ktor
+PostgreSQL
+React
+TypeScript
+Testcontainers
+Playwright
+GitLab CI
+Kubernetes
+Python
+FastAPI
+LangChain
+LangGraph
+AWS Bedrock
+Redis
+Procrastinate
+Docker
+Terraform
+Ansible
+OpenTelemetry
+Grafana
+K3s
+Proxmox
+ArgoCD
+Cloudflare Tunnel
+Tailscale
+Gin
+Auth0

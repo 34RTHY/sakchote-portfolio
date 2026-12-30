@@ -10,13 +10,13 @@
   One A4 page. The build script fails if the PDF runs to a second page.
 -->
 <style>
-  @page { size: A4; margin: 11mm 14.5mm 9mm; }
+  @page { size: A4; margin: 10.5mm 14.5mm 8.5mm; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0;
     font-family: "P052", "Palatino Linotype", "Palatino", "Book Antiqua", serif;
-    font-size: 9.5pt;
+    font-size: 10pt;
     line-height: 1.28;
     color: #111;
     hyphens: manual;
@@ -28,29 +28,33 @@
     font-size: 19pt;
     line-height: 1.1;
     letter-spacing: 0.03em;
+    /* Kerning plus letter-spacing made the PDF text read "KHEMMAR ACH". */
+    font-kerning: none;
     text-transform: uppercase;
   }
   header p { margin: 0; }
+  /* Student id beside the name; only present in the copy built with STUDENT_ID. */
+  .sid { margin-left: 0.5em; font-size: 0.6em; font-weight: 400; letter-spacing: 0.04em; }
   .sep { padding: 0 0.5em; color: #555; }
   h2 {
-    margin: 8.5pt 0 4.5pt;
+    margin: 7.5pt 0 4.5pt;
     padding: 2.4pt 5pt 1.4pt;
     background: #e6e6e6;
     color: #282828;
-    font-size: 9.5pt;
+    font-size: 10pt;
     line-height: 1.2;
     letter-spacing: 0.04em;
+    font-kerning: none;
     text-transform: uppercase;
   }
   p { margin: 0; }
-  .entry + .entry { margin-top: 7.5pt; }
+  .entry + .entry { margin-top: 6.5pt; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
   .row .when { white-space: nowrap; }
   .where { font-style: italic; color: #333; }
   ul { margin: 2pt 0 0; padding-left: 1.2em; }
   li { margin: 0; padding-left: 0.15em; }
   li + li { margin-top: 1.6pt; }
-  .tech { margin-top: 2pt; color: #333; }
   table.skills { border-collapse: collapse; }
   table.skills th { text-align: left; white-space: nowrap; padding: 0 1.6em 1pt 0; vertical-align: top; }
   table.skills td { padding: 0 0 1pt; }
@@ -69,9 +73,9 @@
 </header>
 
 <h2>Summary</h2>
-<p>
-  Software engineer working on backend systems, AI pipelines and production infrastructure. Fullstack intern at
-  Agoda, previously at Omise, and backend lead of an AI exam grading platform that cut manual grading by 39%.
+<p data-claim="summary">
+  Backend and platform engineer experienced in job queues, API design and infrastructure as code. Fullstack intern
+  at Agoda, previously at Omise, and backend lead of an AI grading platform that cut manual grading by 39% in a pilot.
 </p>
 
 <h2>Work Experience</h2>
@@ -79,69 +83,67 @@
 <div class="entry">
   <div class="row"><span><strong>Fullstack Software Engineer Intern</strong>, Agoda <span class="where">(Content Enrichment and Media team)</span></span><span class="when">Sep 2026 to present</span></div>
   <ul>
-    <li>Designed and shipped a Postgres-backed batch queue for a multi-pod worker behind a rate-limited service: SKIP LOCKED claims, a fixed insert order so pods cannot deadlock, and a sweeper for batches left by a dead pod.</li>
-    <li>Restructured a production Kotlin/Ktor backend into layers with no API change, approved by staff engineers, then built bulk delete and metadata lookup APIs with a validation scheme the team adopted.</li>
-    <li>Built a 26-test end-to-end suite that CI runs on ephemeral environments for every merge request, ran the gated production rollout, and delivered a React monitoring page with 373 unit and 55 component tests.</li>
+    <li data-claim="agoda-queue"><strong>Concurrency-safe batch queue.</strong> Made bulk deletes run across pods without double-sends or deadlocks, using a Postgres queue with SKIP LOCKED claims, a fixed insert order, and a sweeper for stalled batches.</li>
+    <li data-claim="agoda-refactor"><strong>Backend refactoring.</strong> Restructured a production Kotlin/Ktor backend into layers with no API change, approved by staff engineers, then built bulk delete and lookup APIs with a validation scheme the team adopted.</li>
+    <li data-claim="agoda-rollout"><strong>Production rollout.</strong> Shipped the worker through a gated rollout with probe-job checks and a documented rollback, and traced a production incident to a cross-environment database migration.</li>
   </ul>
-  <p class="tech"><strong>Tech:</strong> Kotlin, Ktor, PostgreSQL, React, TypeScript, Testcontainers, Playwright, GitLab CI, Kubernetes</p>
 </div>
 
 <div class="entry">
   <div class="row"><span><strong>Fullstack Engineer Intern (AI Project)</strong>, Omise <span class="where">(AI/Platform team)</span></span><span class="when">Apr 2026 to Aug 2026</span></div>
   <ul>
-    <li>Owned the evaluation module of an internal LLM agent platform: test cases run in the background against an agent with mocked tools and are scored by an LLM judge, with live progress over server-sent events.</li>
-    <li>Added regression testing for agents (run comparison, reports, CSV import) and moved chat and evaluation onto one shared invocation core, which is now the production path.</li>
-    <li>Fixed a production outage caused by a vendor model upgrade, then merged two model-construction paths into one, proven safe with a mutation-tested characterisation test.</li>
+    <li data-claim="omise-eval"><strong>Agent evaluation.</strong> Owned the module teams use to measure agent quality on an internal LLM platform (FastAPI, LangGraph): test cases run against an agent with mocked tools, scored by an LLM judge.</li>
+    <li data-claim="omise-regression"><strong>Regression testing.</strong> Made regressions visible before release with run comparison, reports and CSV import, and moved chat and evaluation onto one invocation core, now the production path.</li>
+    <li data-claim="omise-outage"><strong>Outage resolution.</strong> Restored production after a vendor model upgrade on AWS Bedrock, then merged two model-construction paths into one, proven safe with a mutation-tested characterisation test.</li>
   </ul>
-  <p class="tech"><strong>Tech:</strong> Python, FastAPI, LangChain, LangGraph, AWS Bedrock, PostgreSQL, Redis, React, TypeScript</p>
 </div>
 
 <div class="entry">
   <div class="row"><span><strong>Backend Developer (Lead)</strong>, Chulalongkorn University Language Institute <span class="where">(CULI)</span></span><span class="when">Aug 2024 to present</span></div>
   <ul>
-    <li>Lead the backend of a platform that drafts a grade for each scanned handwritten exam for a teacher to review. It cut manual grading workload by 39% in a pilot with instructors.</li>
-    <li>Replaced in-process background tasks with a job queue in PostgreSQL: a job is written in the same transaction as its paper, workers claim rows with SKIP LOCKED, and failed pages are retried three times.</li>
-    <li>Wrote the model adapters for AWS Bedrock and any OpenAI-compatible endpoint, and defined the production server in Terraform and Ansible, with OpenTelemetry metrics and Grafana dashboards.</li>
+    <li data-claim="culi-lead"><strong>AI exam grading platform.</strong> Lead the backend (FastAPI, PostgreSQL) of a system that drafts a grade for each scanned handwritten exam for teacher review, cutting manual grading workload by 39% in a pilot.</li>
+    <li data-claim="culi-queue"><strong>Fault-tolerant job queue.</strong> Moved grading onto a PostgreSQL job queue (Procrastinate) that survives worker crashes: same-transaction enqueue, SKIP LOCKED claims, three retries per failed page, a recovery sweep.</li>
+    <li data-claim="culi-models"><strong>LLM adapters and infrastructure as code.</strong> Wrote adapters for AWS Bedrock and OpenAI-compatible endpoints, and built the production server from Terraform and Ansible with 27 checks.</li>
   </ul>
-  <p class="tech"><strong>Tech:</strong> Python, FastAPI, PostgreSQL, Procrastinate, AWS, Docker, Terraform, Ansible, OpenTelemetry, Grafana</p>
 </div>
+
+<h2>Education</h2>
+<div class="row" data-claim="education"><span><strong>Chulalongkorn University</strong>, B.Eng. Electrical Engineering</span><span class="when">2024 to present</span></div>
+
+<h2>Skills</h2>
+<table class="skills" data-claim="skills">
+  <tr><th>Languages</th><td>Python, Go, TypeScript, Kotlin, SQL, Java, C/C++</td></tr>
+  <tr><th>Backend &amp; Data</th><td>FastAPI, Ktor, Gin, React, Next.js, PostgreSQL, MongoDB, Redis</td></tr>
+  <tr><th>AI</th><td>LLM integration, LangChain, LangGraph, AWS Bedrock</td></tr>
+  <tr><th>Infrastructure</th><td>Kubernetes, Docker, Linux, AWS, Terraform, Ansible, Prometheus, Grafana, OpenTelemetry</td></tr>
+  <tr><th>CI/CD &amp; Testing</th><td>GitHub Actions, GitLab CI, ArgoCD, pytest, Testcontainers, Playwright, Vitest</td></tr>
+</table>
 
 <h2>Projects</h2>
 
 <div class="entry">
   <div class="row"><span><strong>Homelab Kubernetes Platform</strong></span><span class="when">2024 to present</span></div>
-  <p>K3s on a Proxmox cluster at home, built from code (Ansible, Terraform, ArgoCD) so that a new host, VM or app is one entry in a file. No open inbound ports: public sites enter through a Cloudflare Tunnel, private tools over Tailscale.</p>
+  <p data-claim="homelab">GitOps Kubernetes platform on a Proxmox cluster, built from code (Ansible, Terraform, K3s, ArgoCD) so adding a host, VM or app is a configuration change. No open inbound ports: a Cloudflare Tunnel for public sites, Tailscale for private tools. Deny-by-default network policies, tested alert rules, VM reboot recovery in under 90 seconds.</p>
 </div>
 
 <div class="entry">
-  <div class="row"><span><strong>Choudai (C2C Marketplace)</strong></span><span class="when">2024 to present</span></div>
-  <p>Go (Gin) backend for a secondhand marketplace in Thailand, in Clean Architecture on PostgreSQL and Redis. Each payment is held in escrow until the buyer confirms delivery. Auth0 login with RS256 JWT validation.</p>
+  <div class="row"><span><strong>Choudai</strong>, C2C marketplace <span class="where">(in development)</span></span><span class="when">2024 to present</span></div>
+  <p data-claim="choudai">Go backend (Gin) for a secondhand marketplace in Thailand, in Clean Architecture. Escrow holds each payment until the buyer confirms delivery. Type-safe SQL from SQLC with no ORM, Redis caching, Auth0 PKCE login with RS256 JWT validation against JWKS, and graceful shutdown with request draining.</p>
 </div>
-
-<h2>Education</h2>
-<div class="row"><span><strong>Chulalongkorn University</strong>, B.Eng. Electrical Engineering (third year)</span><span class="when">2024 to present</span></div>
-
-<h2>Skills</h2>
-<table class="skills">
-  <tr><th>Languages</th><td>Python, Go, TypeScript, Kotlin, SQL, Java, C/C++</td></tr>
-  <tr><th>Backend &amp; Data</th><td>FastAPI, Gin, React, Next.js, PostgreSQL, MongoDB, Redis</td></tr>
-  <tr><th>Cloud &amp; Infrastructure</th><td>Kubernetes, Docker, AWS, GCP, Terraform, Ansible, Cloudflare, Tailscale, Linux, Proxmox</td></tr>
-  <tr><th>CI/CD &amp; Testing</th><td>GitHub Actions, GitLab CI, ArgoCD, pytest, Testcontainers, Playwright, Vitest</td></tr>
-</table>
 
 <h2>Awards</h2>
 
 <div class="award">
-  <div class="row"><span><strong>Paper Presentation and Student Travel Grant, IEEE TALE 2025</strong><span class="note">, <a href="https://doi.org/10.1109/TALE66047.2025.11346459">co-authored paper</a></span></span><span class="when">Dec 2025</span></div>
+  <div class="row" data-claim="award-ieee"><span><strong>Paper Presentation and Student Travel Grant</strong>, IEEE TALE 2025, <a href="https://doi.org/10.1109/TALE66047.2025.11346459">co-authored paper</a></span><span class="when">Dec 2025</span></div>
 </div>
 <div class="award">
-  <div class="row"><span><strong>1st Runner Up, AI Thailand Hackathon 2024 EP2</strong><span class="note">, NECTEC, 28 teams in the final</span></span><span class="when">Nov 2024</span></div>
+  <div class="row" data-claim="award-ai-thailand"><span><strong>1st Runner Up</strong>, AI Thailand Hackathon 2024 EP2, NECTEC, 28 teams in the final</span><span class="when">Nov 2024</span></div>
 </div>
 <div class="award">
-  <div class="row"><span><strong>Top 10 Finalist, Thailand Cyber Top Talent 2025 Senior Qualifier</strong><span class="note">, NCSA</span></span><span class="when">Aug 2025</span></div>
+  <div class="row" data-claim="award-security"><span><strong>Top 10</strong>, Thailand Cyber Top Talent 2025 Senior Qualifier; <strong>1st Runner Up</strong>, NCSA CTF Boot Camp 2024</span><span class="when">2025, 2024</span></div>
 </div>
 <div class="award">
-  <div class="row"><span><strong>2nd Runner Up, MEDCHIC Health Data Hackathon 2024</strong><span class="note">, Chiang Mai University</span></span><span class="when">Mar 2024</span></div>
+  <div class="row" data-claim="award-medchic"><span><strong>2nd Runner Up</strong>, MEDCHIC Health Data Hackathon 2024, Chiang Mai University</span><span class="when">Mar 2024</span></div>
 </div>
 
 </body>

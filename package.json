@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "resume": "./scripts/build-resume.sh"
+    "resume": "./scripts/build-resume.sh",
+    "resume:check": "./scripts/check-resume.sh && ./scripts/test-check-resume.sh"
   },
   "dependencies": {
     "next": "^15.2.0",
