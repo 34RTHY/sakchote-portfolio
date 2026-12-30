@@ -1,12 +1,14 @@
 {
   "name": "sakchote-portfolio",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "resume": "./scripts/build-resume.sh",
+    "resume:check": "./scripts/check-resume.sh && ./scripts/test-check-resume.sh"
   },
   "dependencies": {
     "next": "^15.2.0",
