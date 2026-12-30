@@ -150,9 +150,9 @@ export const projects: Project[] = [
     title: "Homelab Kubernetes Platform",
     metric: "Zero open ports · built to add hosts",
     tagline:
-      "A K3s platform on Proxmox at home, built from code so that a new host, VM or app is one entry in a file, serving public sites through a Cloudflare Tunnel with no open inbound ports.",
+      "A K3s platform on Proxmox at home, built from code so that adding a host, VM or app is a configuration change, serving public sites through a Cloudflare Tunnel with no open inbound ports.",
     description: [
-      "A home platform built in layers: Ansible sets up the Proxmox hosts, Terraform creates the VMs, Ansible installs K3s, and Git with ArgoCD runs everything inside the cluster. Hosts, VMs and apps are each a list in a file, so the platform grows by one entry at a time. Public sites come in through a Cloudflare Tunnel, private tools are reached over Tailscale, and the house has no open inbound ports.",
+      "A home platform built in layers: Ansible sets up the Proxmox hosts, Terraform creates the VMs, Ansible installs K3s, and Git with ArgoCD runs everything inside the cluster. Hosts, VMs and apps are each a list in a file, so the platform grows by editing a list, not by hand. Public sites come in through a Cloudflare Tunnel, private tools are reached over Tailscale, and the house has no open inbound ports.",
     ],
     content: [
       { type: "heading", value: "The Problem" },
