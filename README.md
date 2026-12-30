@@ -277,6 +277,20 @@ npm run resume
 
 The script prints the page with headless Chromium (one on `PATH`, one Playwright downloaded, or `CHROME=/path/to/chrome`). It needs the P052 font (`gsfonts` on Arch, `fonts-urw-base35` on Debian) and stops with a message if the font is missing or the result is not exactly one page.
 
+Before it prints, the build runs the text checks, which CI also runs:
+
+```bash
+npm run resume:check
+```
+
+They refuse a long dash, a ruled-out word, a per-job "Tech:" line, a bullet with no `data-claim` id, a keyword listed in `resume/keywords.txt` that is no longer on the page, and more than 605 words (the page reads as a wall of text beyond that). Every statement carries a `data-claim` id. The owner keeps a private ledger, outside this repo, with the source of each claim; on a machine that has it, the checks also refuse a claim that has no cleared row. After printing, the build stops if the name or a section heading does not come out of the PDF text as written.
+
+To build a copy with a student id beside the name, pass the id and a path outside this repo:
+
+```bash
+STUDENT_ID=1234567890 OUT=~/Documents/resume-with-id.pdf ./scripts/build-resume.sh
+```
+
 ## Deployment
 
 ### Docker
