@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homelab platform · Two entrances</title>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Saira', system-ui, sans-serif; background: #f4f0e6; color: #131211; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; margin: 0 auto; }
+    h1 { font-family: 'Saira', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1.5rem; }
+    svg { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Homelab platform: two entrances</h1>
+    <svg viewBox="0 0 1040 836" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="homelab-entrances-title homelab-entrances-desc">
+      <title id="homelab-entrances-title">Homelab platform: the public and the private entrance</title>
+      <desc id="homelab-entrances-desc">Two ways into a home Kubernetes cluster with no open inbound ports, both running on the always-on VM. Visitors reach Cloudflare, which is joined to a public Traefik by a tunnel that the cluster opens outward; that Traefik reads routes from one namespace only and serves any app in that namespace. A phone or laptop signed in to the Tailscale network reaches a second, private Traefik, which admits Tailscale addresses only, holds a certificate that cert-manager gets from Let's Encrypt, and serves any tool in an internal namespace, such as the start page, Grafana and ArgoCD.</desc>
+      <defs>
+        <style>
+          .host { font-family: 'Saira', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+          .name { font-family: 'Saira', sans-serif; font-weight: 700; font-size: 16px; }
+          .chip { font-family: 'Saira', sans-serif; font-weight: 600; font-size: 12px; }
+          .leg  { font-family: 'Saira', sans-serif; font-weight: 500; font-size: 12px; }
+          .sub  { font-family: 'Geist Mono', monospace; font-weight: 400; font-size: 12px; }
+          .ver  { font-family: 'Geist Mono', monospace; font-weight: 400; font-size: 12px; }
+          .meta { font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; }
+          .tag  { font-family: 'Saira', sans-serif; font-stretch: 62%; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; }
+          .lbl  { font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; }
+          .zone { font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; }
+        </style>
+        <marker id="e-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#55524a"/></marker>
+        <marker id="e-arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#131211"/></marker>
+        <marker id="e-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ff4a1f"/></marker>
+      </defs>
+      <rect width="1040" height="836" fill="#f4f0e6"/>
+
+      <!-- home LAN zone -->
+      <rect x="40" y="320" width="960" height="368" fill="rgba(255,74,31,0.04)" stroke="#ff4a1f" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="6,4"/>
+      <rect x="56" y="312" width="292" height="16" fill="#f4f0e6"/>
+      <text x="64" y="324" class="zone" fill="#c22d0a" text-anchor="start">HOME LAN · NO OPEN INBOUND PORTS</text>
+
+      <!-- arrows -->
+      <path d="M 276,112 V 184" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#e-arrow-ink)"/>
+      <path d="M 764,112 V 184" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#e-arrow-ink)"/>
+
+      <!-- arrow labels -->
+      <rect x="288" y="140" width="56" height="16" fill="#f4f0e6"/>
+      <text x="316" y="152" class="lbl" fill="#131211" text-anchor="middle">HTTPS</text>
+      <rect x="776" y="140" width="112" height="16" fill="#f4f0e6"/>
+      <text x="832" y="152" class="lbl" fill="#131211" text-anchor="middle">ENCRYPTED VPN</text>
+      <rect x="384" y="280" width="136" height="16" fill="#f4f0e6"/>
+      <text x="452" y="292" class="lbl" fill="#c22d0a" text-anchor="middle">TUNNEL, OUTBOUND</text>
+      <rect x="776" y="280" width="136" height="16" fill="#f4f0e6"/>
+      <text x="844" y="292" class="lbl" fill="#131211" text-anchor="middle">TAILNET ADDRESS</text>
+
+      <!-- people -->
+      <rect x="64" y="40" width="424" height="72" fill="#f4f0e6"/>
+      <rect x="64" y="40" width="424" height="72" fill="rgba(85,82,74,0.10)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="72" y="48" width="52" height="16" fill="#55524a"/>
+      <text x="98" y="60" class="tag" fill="#f4f0e6" text-anchor="middle">USERS</text>
+      <text x="276" y="82" class="name" fill="#131211" text-anchor="middle">Visitors</text>
+      <text x="276" y="100" class="sub" fill="#55524a" text-anchor="middle">anyone on the internet</text>
+
+      <rect x="552" y="40" width="424" height="72" fill="#f4f0e6"/>
+      <rect x="552" y="40" width="424" height="72" fill="rgba(85,82,74,0.10)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="560" y="48" width="56" height="16" fill="#55524a"/>
+      <text x="588" y="60" class="tag" fill="#f4f0e6" text-anchor="middle">ADMIN</text>
+      <text x="764" y="82" class="name" fill="#131211" text-anchor="middle">Phone / laptop</text>
+      <text x="764" y="100" class="sub" fill="#55524a" text-anchor="middle">signed in to my tailnet</text>
+
+      <!-- managed services -->
+      <rect x="64" y="184" width="424" height="72" fill="#f4f0e6"/>
+      <rect x="64" y="184" width="424" height="72" fill="rgba(19,18,17,0.03)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="72" y="192" width="44" height="16" fill="#55524a"/>
+      <text x="94" y="204" class="tag" fill="#f4f0e6" text-anchor="middle">EDGE</text>
+      <text x="276" y="226" class="name" fill="#131211" text-anchor="middle">Cloudflare</text>
+      <text x="276" y="244" class="sub" fill="#55524a" text-anchor="middle">DNS, WAF, TLS for public sites</text>
+
+      <rect x="552" y="184" width="424" height="72" fill="#f4f0e6"/>
+      <rect x="552" y="184" width="424" height="72" fill="rgba(19,18,17,0.03)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="560" y="192" width="36" height="16" fill="#55524a"/>
+      <text x="578" y="204" class="tag" fill="#f4f0e6" text-anchor="middle">VPN</text>
+      <text x="764" y="226" class="name" fill="#131211" text-anchor="middle">Tailscale</text>
+      <text x="764" y="244" class="sub" fill="#55524a" text-anchor="middle">private network between my devices</text>
+
+      <!-- the VM that holds both entrances -->
+      <rect x="64" y="344" width="912" height="176" fill="#f4f0e6"/>
+      <rect x="64" y="344" width="912" height="176" fill="#fbf9f3" stroke="#131211" stroke-width="1.6"/>
+      <rect x="76" y="356" width="32" height="16" fill="#131211"/>
+      <text x="92" y="368" class="tag" fill="#f4f0e6" text-anchor="middle">VM</text>
+      <text x="120" y="372" class="host" fill="#131211" text-anchor="start">k3s-server-1</text>
+      <text x="568" y="369" class="meta" fill="#55524a" text-anchor="middle">ALWAYS ON · BOTH ENTRANCES RUN HERE</text>
+      <path d="M 372,392 V 256" fill="none" stroke="#ff4a1f" stroke-width="1.8" marker-end="url(#e-arrow-accent)"/>
+      <path d="M 764,256 V 392" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#e-arrow-ink)"/>
+      <path d="M 276,504 V 592" fill="none" stroke="#55524a" stroke-width="1.4" marker-end="url(#e-arrow)"/>
+      <path d="M 764,504 V 592" fill="none" stroke="#55524a" stroke-width="1.4" marker-end="url(#e-arrow)"/>
+
+      <!-- public entrance -->
+      <rect x="80" y="392" width="392" height="112" fill="#f4f0e6"/>
+      <rect x="80" y="392" width="392" height="112" fill="#f4f0e6" stroke="#131211" stroke-width="1.2"/>
+      <rect x="88" y="400" width="60" height="16" fill="#131211"/>
+      <text x="118" y="412" class="tag" fill="#f4f0e6" text-anchor="middle">PUBLIC</text>
+      <text x="156" y="414" class="name" fill="#131211" text-anchor="start">Public entrance</text>
+      <rect x="88" y="432" width="184" height="56" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="96" y="450" class="chip" fill="#131211" text-anchor="start">Traefik</text>
+      <text x="96" y="466" class="ver" fill="#55524a" text-anchor="start">reads routes from</text>
+      <text x="96" y="480" class="ver" fill="#55524a" text-anchor="start">namespace apps only</text>
+      <rect x="280" y="432" width="184" height="56" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="288" y="450" class="chip" fill="#131211" text-anchor="start">cloudflared</text>
+      <text x="288" y="466" class="ver" fill="#55524a" text-anchor="start">dials out, so the</text>
+      <text x="288" y="480" class="ver" fill="#55524a" text-anchor="start">router forwards nothing</text>
+
+      <!-- private entrance -->
+      <rect x="568" y="392" width="392" height="112" fill="#f4f0e6"/>
+      <rect x="568" y="392" width="392" height="112" fill="#f4f0e6" stroke="#131211" stroke-width="1.2"/>
+      <rect x="576" y="400" width="68" height="16" fill="#131211"/>
+      <text x="610" y="412" class="tag" fill="#f4f0e6" text-anchor="middle">PRIVATE</text>
+      <text x="652" y="414" class="name" fill="#131211" text-anchor="start">Private entrance</text>
+      <rect x="576" y="432" width="184" height="56" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="584" y="450" class="chip" fill="#131211" text-anchor="start">Traefik</text>
+      <text x="584" y="466" class="ver" fill="#55524a" text-anchor="start">admits Tailscale</text>
+      <text x="584" y="480" class="ver" fill="#55524a" text-anchor="start">addresses only</text>
+      <rect x="768" y="432" width="184" height="56" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="776" y="450" class="chip" fill="#131211" text-anchor="start">cert-manager</text>
+      <text x="776" y="466" class="ver" fill="#55524a" text-anchor="start">real certificate from</text>
+      <text x="776" y="480" class="ver" fill="#55524a" text-anchor="start">Let's Encrypt</text>
+
+      <!-- what each entrance serves -->
+      <rect x="64" y="592" width="424" height="72" fill="#f4f0e6"/>
+      <rect x="64" y="592" width="424" height="72" fill="#fbf9f3" stroke="#131211" stroke-width="1.2"/>
+      <rect x="72" y="600" width="48" height="16" fill="#131211"/>
+      <text x="96" y="612" class="tag" fill="#f4f0e6" text-anchor="middle">APPS</text>
+      <text x="276" y="634" class="name" fill="#131211" text-anchor="middle">Public apps</text>
+      <text x="276" y="652" class="sub" fill="#55524a" text-anchor="middle">any app in the public namespace</text>
+
+      <rect x="552" y="592" width="424" height="72" fill="#f4f0e6"/>
+      <rect x="552" y="592" width="424" height="72" fill="#fbf9f3" stroke="#131211" stroke-width="1.2"/>
+      <rect x="560" y="600" width="56" height="16" fill="#131211"/>
+      <text x="588" y="612" class="tag" fill="#f4f0e6" text-anchor="middle">TOOLS</text>
+      <text x="764" y="634" class="name" fill="#131211" text-anchor="middle">Private tools</text>
+      <text x="764" y="652" class="sub" fill="#55524a" text-anchor="middle">start page, Grafana, ArgoCD, and any new tool</text>
+
+      <!-- tested -->
+      <text x="40" y="732" class="zone" fill="#55524a" text-anchor="start">TESTED</text>
+      <rect x="200" y="712" width="388" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="200" y="712" width="24" height="32" fill="#131211"/>
+      <text x="212" y="734" class="chip" fill="#f4f0e6" text-anchor="middle" style="font-size:16px;font-weight:800">1</text>
+      <text x="232" y="726" class="chip" fill="#131211" text-anchor="start">A private name asked at the public entrance</text>
+      <text x="232" y="739" class="ver" fill="#55524a" text-anchor="start">404, never served</text>
+      <rect x="600" y="712" width="388" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="600" y="712" width="24" height="32" fill="#131211"/>
+      <text x="612" y="734" class="chip" fill="#f4f0e6" text-anchor="middle" style="font-size:16px;font-weight:800">2</text>
+      <text x="632" y="726" class="chip" fill="#131211" text-anchor="start">The private entrance called from the home LAN</text>
+      <text x="632" y="739" class="ver" fill="#55524a" text-anchor="start">connection refused</text>
+
+      <!-- legend -->
+      <line x1="40" y1="768" x2="1000" y2="768" stroke="#d5cfbf" stroke-width="1"/>
+      <text x="40" y="796" class="zone" fill="#55524a" text-anchor="start">LEGEND</text>
+      <line x1="120" y1="792" x2="152" y2="792" stroke="#ff4a1f" stroke-width="1.8" marker-end="url(#e-arrow-accent)"/>
+      <text x="160" y="796" class="leg" fill="#55524a" text-anchor="start">The only public path: an outbound tunnel</text>
+      <line x1="412" y1="792" x2="444" y2="792" stroke="#131211" stroke-width="1.4" marker-end="url(#e-arrow-ink)"/>
+      <text x="452" y="796" class="leg" fill="#55524a" text-anchor="start">Over the internet</text>
+      <line x1="572" y1="792" x2="604" y2="792" stroke="#55524a" stroke-width="1.4" marker-end="url(#e-arrow)"/>
+      <text x="612" y="796" class="leg" fill="#55524a" text-anchor="start">Inside the LAN</text>
+    </svg>
+  </div>
+</body>
+</html>
