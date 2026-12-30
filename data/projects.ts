@@ -152,7 +152,7 @@ export const projects: Project[] = [
     tagline:
       "A two-node K3s platform on Proxmox at home, built from code layer by layer and serving this site through a Cloudflare Tunnel with no open inbound ports.",
     description: [
-      "A home platform built in layers: Ansible sets up the Proxmox hosts, Terraform creates the VMs, Ansible installs K3s, and Git with ArgoCD runs everything inside the cluster. Public sites come in through a Cloudflare Tunnel, and the house has no open inbound ports.",
+      "A home platform built in layers: Ansible sets up the Proxmox hosts, Terraform creates the VMs, Ansible installs K3s, and Git with ArgoCD runs everything inside the cluster. Public sites come in through a Cloudflare Tunnel, private tools are reached over Tailscale, and the house has no open inbound ports.",
     ],
     content: [
       { type: "heading", value: "The Problem" },
@@ -160,25 +160,36 @@ export const projects: Project[] = [
       { type: "text", value: "The goal is production practice, not production availability. Everything is rebuilt from code, monitored, limited and documented. One internet line, one power source and consumer disks rule out real high availability at home, and the plan lists that as an accepted risk." },
 
       { type: "heading", value: "Where Everything Runs" },
-      { type: "text", value: "Two machines run Proxmox as one cluster: pve1, a small PC that is always on, and pve2, an old laptop. Terraform creates three VMs on them. On pve1, k3s-server-1 holds the control plane and everything that must stay up: the public entrance, ArgoCD and monitoring. On pve2, k3s-worker-1 runs general apps, including this site. A third VM on pve1 runs always-on AI agents, kept outside the cluster with no cluster admin keys." },
-      { type: "image", src: "/projects/homelab-kubernetes/platform.png", caption: "Where everything runs. Visitors reach the cluster only through an outbound Cloudflare Tunnel. The host pve1 carries the K3s server VM (control plane, entrances, ArgoCD, monitoring) and the agents VM, and pve2 carries the worker VM and on-demand sandbox VMs. Dashed parts are planned: the admin entrance over Tailscale, the main PC as a part-time GPU node, and a link to a second cluster in Japan." },
+      { type: "text", value: "Two machines run Proxmox as one cluster: pve1, a small PC that is always on, and pve2, an old laptop. Terraform creates three VMs on them. On pve1, k3s-server-1 holds the control plane and everything that must stay up: both entrances, ArgoCD and monitoring. On pve2, k3s-worker-1 runs general apps, including this site. A third VM on pve1 runs always-on AI agents, kept outside the cluster with no cluster admin keys." },
+      { type: "image", src: "/projects/homelab-kubernetes/platform-2.png", caption: "Where everything runs. Visitors reach the cluster only through an outbound Cloudflare Tunnel, and my own devices reach the private tools over Tailscale. The host pve1 carries the K3s server VM (control plane, both entrances, ArgoCD, monitoring, certificates, the start page) and the agents VM, and pve2 carries the worker VM. Dashed parts are planned: secrets and databases, on-demand sandbox VMs, the main PC as a part-time GPU node, and a link to a second cluster in Japan." },
 
-      { type: "heading", value: "No Open Ports" },
-      { type: "text", value: "Public traffic enters only through a Cloudflare Tunnel that the cluster opens outward, so Cloudflare's WAF sits in front and the home router forwards nothing. The public Traefik reads routes from one namespace only, so a route created anywhere else is never served to the internet, whatever it says. Private tools will get a second entrance that is reachable only over Tailscale. Node-to-node traffic stays on the home LAN." },
+      { type: "heading", value: "Two Entrances, No Open Ports" },
+      { type: "text", value: "Public traffic enters only through a Cloudflare Tunnel that the cluster opens outward, so Cloudflare's WAF sits in front and the home router forwards nothing. The public Traefik reads routes from one namespace only, so a route created anywhere else is never served to the internet, whatever it says. Node-to-node traffic stays on the home LAN." },
+      { type: "text", value: "Private tools have a second entrance. Grafana, ArgoCD, the Proxmox page and a start page each have a name under my own domain. The names resolve to the Tailscale address of the always-on VM, which only my own devices can reach. A second Traefik listens there, and a network rule admits Tailscale addresses only. cert-manager gets one wildcard certificate from Let's Encrypt through a DNS challenge, so the browser shows a valid certificate and nothing has to be opened for the check." },
+      { type: "image", src: "/projects/homelab-kubernetes/entrances.png", caption: "The two entrances, both on the always-on VM. Visitors reach Cloudflare, which is joined to the public Traefik by a tunnel that the cluster opens outward. A phone or laptop on my Tailscale network reaches the private Traefik, which admits Tailscale addresses only and holds a Let's Encrypt certificate from cert-manager. Two tests are listed: the public entrance answers 404 for a private name, and the private entrance refuses a connection from the home LAN." },
+
+      { type: "heading", value: "A Front Door for the Lab" },
+      { type: "text", value: "The start page is the first thing I open: one tile per app and tool, with a lamp that shows whether each one answers. It is a small static page served by a stock Caddy image, and its tile list is a JSON file in Git. Every 30 seconds the page asks its own server to check each app from inside the cluster, and a lamp turns green only for a 200. The page holds only links: no login, no secret and no permission in the cluster." },
+      { type: "text", value: "The checks refuse an internal route or a workload that has no tile, so the page cannot fall behind what the cluster runs." },
+      { type: "image", src: "/projects/homelab-kubernetes/start-page.png", caption: "The lab's start page, reachable only over Tailscale. Private tools, public sites and outside accounts each have a tile, and each green lamp is a live check made from inside the cluster." },
 
       { type: "heading", value: "One Tool and One Contract per Layer" },
       { type: "text", value: "The lab is built in six layers: Proxmox hosts, VMs, VM system, Kubernetes, platform and apps. Each layer has one folder, one tool and a written contract with its neighbours. Terraform hands Ansible nothing but an inventory file, for example, so the hypervisor could be swapped without touching the layers above. Every layer can report what it would change before it changes anything (Ansible check mode, a saved Terraform plan, an ArgoCD diff), and a second run changes nothing." },
       { type: "text", value: "Mistakes become checks. My first VM sizes left Proxmox itself no memory, so the VM list now has a RAM-budget validation with tests, and a plan that would overfill a host is refused." },
 
-      { type: "heading", value: "Guardrails and Monitoring" },
+      { type: "heading", value: "Guardrails" },
       { type: "text", value: "One runaway app must not take the rest down. The apps namespace has default limits, a quota, pod security rules and deny-by-default network rules. Each node keeps memory back for the system, priority classes evict batch jobs before the entrances and monitoring, and the hosts do not overcommit RAM, so a VM can never starve Proxmox." },
-      { type: "text", value: "Prometheus, Grafana, Alertmanager and Loki run on the always-on node and cover the cluster and both Proxmox hosts. In the first restart drill I rebooted each VM and touched nothing else. The worker VM had all pods ready again in 27 seconds and the control-plane VM in 88 seconds, and the public site was down for about a minute at worst." },
+
+      { type: "heading", value: "Monitoring and Alerts" },
+      { type: "text", value: "Prometheus, Grafana, Alertmanager and Loki run on the always-on node and cover the cluster and both Proxmox hosts. The dashboards are files in Git, applied by ArgoCD. Grafana opens on a page built for diagnosis: status tiles first, then what changed and when, then every machine side by side, then a row for each Proxmox host. No query names a host, so a new host gets its row from a label. The first version shipped false \"NO DATA\" tiles beside healthy numbers. The fix became a lint rule, and that rule fails on the version that shipped." },
+      { type: "text", value: "Thirteen alert rules written for this lab go to Telegram: critical ones at once, warnings grouped and silent. The rules are tested with made-up measurements, and each case has a moment the alert must fire and a moment it must stay quiet. The routing and the message layout are tested too. For a real drill I unplugged the laptop's charger. The on-battery alert arrived 74 seconds later, and a fixed message followed when the power came back." },
+      { type: "text", value: "In the first restart drill I rebooted each VM and touched nothing else. The worker VM had all pods ready again in 27 seconds and the control-plane VM in 88 seconds, and the public site was down for about a minute at worst." },
 
       { type: "heading", value: "From an AWS Edge to No Cloud at All" },
       { type: "text", value: "The first version, in 2024, was a hybrid: a Proxmox VM at home for compute and an AWS EC2 instance as the public edge, joined over a Tailscale mesh and built by one six-phase script. It later became a single home node behind a Cloudflare Tunnel. In December 2026 I rebuilt it on two machines with no cloud nodes, and replaced the one script with the layers above." },
 
       { type: "heading", value: "What Comes Next" },
-      { type: "text", value: "The design leaves room to grow. My main PC will join as a part-time worker for heavy CI and GPU jobs, tainted so that nothing that must stay up is scheduled on it. The pod and service ranges were chosen away from the K3s defaults so a second cluster in Japan can be linked later. Still to build: the internal entrance, Vault for secrets, a PostgreSQL operator, and backups to a second place." },
+      { type: "text", value: "The design leaves room to grow. My main PC will join as a part-time worker for heavy CI and GPU jobs, tainted so that nothing that must stay up is scheduled on it. The pod and service ranges were chosen away from the K3s defaults so a second cluster in Japan can be linked later. The alerts are sent from the machines they watch, so a dead server or a power cut sends nothing today. An outside watcher that expects a regular signal is the next step. Still to build after that: Vault for secrets, a PostgreSQL operator, and backups to a second place." },
     ],
     stack: [
       "K3s",
@@ -189,6 +200,7 @@ export const projects: Project[] = [
       "Cloudflare Tunnel",
       "Traefik",
       "Tailscale",
+      "cert-manager",
       "Prometheus",
       "Grafana",
       "Loki",
@@ -200,14 +212,16 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Zero open inbound ports: public traffic enters only through an outbound Cloudflare Tunnel",
+      "A private entrance over Tailscale for internal tools, with a wildcard certificate from cert-manager",
       "Six layers, each with one tool and a written contract: Ansible, Terraform, K3s and ArgoCD",
       "Every layer can preview its changes, and a second run changes nothing",
       "Guardrails on the apps namespace: default limits, a quota, pod security and deny-by-default network rules",
-      "Prometheus, Grafana, Alertmanager and Loki covering the cluster and both Proxmox hosts",
+      "Prometheus, Grafana, Alertmanager and Loki covering the cluster and both Proxmox hosts, with dashboards kept as files in Git",
+      "Thirteen alert rules sent to Telegram, tested with made-up measurements and proven by unplugging a charger",
       "Restart drill: all pods ready 27 to 88 seconds after a VM reboot, with nothing done by hand",
       "A RAM-budget check in Terraform, with tests, refuses a plan that would overfill a host",
     ],
-    image: "/projects/homelab-kubernetes/platform.png",
+    image: "/projects/homelab-kubernetes/platform-2.png",
     categories: ["Infrastructure"],
     featured: true,
   },

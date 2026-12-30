@@ -20,7 +20,7 @@
     <h1>Homelab platform</h1>
     <svg viewBox="0 0 1040 892" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="homelab-platform-title homelab-platform-desc">
       <title id="homelab-platform-title">Homelab platform: where everything runs</title>
-      <desc id="homelab-platform-desc">Deployment diagram of a home Kubernetes platform with no open inbound ports: visitors reach it through an outbound Cloudflare Tunnel and admins over Tailscale; a k3s server VM and an agents VM run on the always-on host pve1, a worker VM and on-demand sandbox VMs on the laptop host pve2, and a part-time main PC node and a partner cluster in Japan are planned.</desc>
+      <desc id="homelab-platform-desc">Deployment diagram of a home Kubernetes platform with no open inbound ports: visitors reach it through an outbound Cloudflare Tunnel, and private tools are reached over Tailscale through a second entrance; a k3s server VM and an agents VM run on the always-on host pve1, a worker VM and on-demand sandbox VMs on the laptop host pve2, and a part-time main PC node and a partner cluster in Japan are planned.</desc>
       <defs>
         <style>
           .host { font-family: 'Saira', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
@@ -47,7 +47,7 @@
       <path d="M 192,76 H 328" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
       <path d="M 400,252 V 112" fill="none" stroke="#ff4a1f" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
       <path d="M 556,252 V 112" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
-      <path d="M 708,112 V 252" fill="none" stroke="#55524a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <path d="M 708,112 V 252" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
       <path d="M 908,112 V 140 Q 908,148 900,148 H 760 Q 752,148 752,156 V 252" fill="none" stroke="#55524a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
       <path d="M 264,400 H 328" fill="none" stroke="#55524a" stroke-width="1.4" marker-end="url(#arrow)"/>
       <path d="M 840,400 H 776" fill="none" stroke="#55524a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
@@ -58,7 +58,7 @@
       <rect x="564" y="124" width="76" height="16" fill="#f4f0e6"/>
       <text x="602.0" y="136" class="lbl" fill="#131211" text-anchor="middle">GIT PULL</text>
       <rect x="588" y="176" width="112" height="16" fill="#f4f0e6"/>
-      <text x="644.0" y="188" class="lbl" fill="#55524a" text-anchor="middle">TAILSCALE VPN</text>
+      <text x="644.0" y="188" class="lbl" fill="#131211" text-anchor="middle">TAILSCALE VPN</text>
       <rect x="780" y="156" width="104" height="16" fill="#f4f0e6"/>
       <text x="832.0" y="168" class="lbl" fill="#55524a" text-anchor="middle">CLUSTER LINK</text>
       <rect x="276" y="376" width="40" height="16" fill="#f4f0e6"/>
@@ -116,9 +116,9 @@
       <rect x="352" y="388" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
       <text x="360" y="404" class="chip" fill="#131211" text-anchor="start">GitOps</text>
       <text x="360" y="420" class="ver" fill="#55524a" text-anchor="start">ArgoCD 3.6</text>
-      <rect x="560" y="388" width="192" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
-      <text x="568" y="404" class="chip" fill="#55524a" text-anchor="start">Internal entrance</text>
-      <text x="568" y="420" class="ver" fill="#8a8577" text-anchor="start">over Tailscale, planned</text>
+      <rect x="560" y="388" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="568" y="404" class="chip" fill="#131211" text-anchor="start">Private entrance</text>
+      <text x="568" y="420" class="ver" fill="#55524a" text-anchor="start">Traefik, tailnet only</text>
       <rect x="352" y="436" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
       <text x="360" y="452" class="chip" fill="#131211" text-anchor="start">Metrics and alerts</text>
       <text x="360" y="468" class="ver" fill="#55524a" text-anchor="start">Prometheus, Grafana</text>
@@ -128,11 +128,15 @@
       <rect x="352" y="484" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
       <text x="360" y="500" class="chip" fill="#131211" text-anchor="start">Guardrails</text>
       <text x="360" y="516" class="ver" fill="#55524a" text-anchor="start">quotas, limits, net rules</text>
-      <rect x="560" y="484" width="192" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
-      <text x="568" y="500" class="chip" fill="#55524a" text-anchor="start">Secrets and databases</text>
-      <text x="568" y="516" class="ver" fill="#8a8577" text-anchor="start">Vault, Postgres, planned</text>
-      <text x="352" y="548" class="ver" fill="#55524a" text-anchor="start">Pod range 10.52.0.0/16, service range 10.53.0.0/16:</text>
-      <text x="352" y="564" class="ver" fill="#55524a" text-anchor="start">not the defaults, so a second cluster can be linked.</text>
+      <rect x="560" y="484" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="568" y="500" class="chip" fill="#131211" text-anchor="start">Certificates</text>
+      <text x="568" y="516" class="ver" fill="#55524a" text-anchor="start">cert-manager</text>
+      <rect x="352" y="532" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="360" y="548" class="chip" fill="#131211" text-anchor="start">Start page</text>
+      <text x="360" y="564" class="ver" fill="#55524a" text-anchor="start">Caddy, status lamps</text>
+      <rect x="560" y="532" width="192" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="568" y="548" class="chip" fill="#55524a" text-anchor="start">Secrets and databases</text>
+      <text x="568" y="564" class="ver" fill="#8a8577" text-anchor="start">Vault, Postgres, planned</text>
       <rect x="344" y="600" width="416" height="76" fill="#f4f0e6"/>
       <rect x="344" y="600" width="416" height="76" fill="#f4f0e6" stroke="#131211" stroke-width="1.2"/>
       <rect x="352" y="608" width="32" height="16" fill="#131211"/>
