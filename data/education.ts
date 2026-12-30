@@ -25,7 +25,7 @@ export const education: EducationEntry[] = [
       "Co-authored and presented a peer-reviewed paper at IEEE TALE 2025 with Student Travel Grant",
       "Top 10 Finalist, Thailand Cyber Top Talent 2025 (national cybersecurity competition)",
       "1st Runner Up, AI Thailand Hackathon 2024 and NCSA CTF Boot Camp 2024",
-      "Built and deployed a hybrid Kubernetes cluster spanning on-premises and cloud infrastructure",
+      "Built a self-hosted Kubernetes platform at home that serves this site with no open inbound ports",
       "Lead backend developer on CULI, an AI exam grading platform for Chulalongkorn University",
     ],
     relatedProjects: ["homelab-kubernetes", "ezzay-platform"],

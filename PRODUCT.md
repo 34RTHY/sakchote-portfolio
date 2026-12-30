@@ -24,7 +24,7 @@ Success, in priority order:
 
 ## Positioning
 
-A student engineer with real production work to show: two internships (Agoda, Omise), a lead backend role on an AI exam grading platform at Chulalongkorn University Language Institute, a co-authored IEEE TALE 2025 paper, and a self-run hybrid Kubernetes cluster that hosts this site.
+A student engineer with real production work to show: two internships (Agoda, Omise), a lead backend role on an AI exam grading platform at Chulalongkorn University Language Institute, a co-authored IEEE TALE 2025 paper, and a self-run Kubernetes platform at home that hosts this site.
 
 ## Operating Context
 

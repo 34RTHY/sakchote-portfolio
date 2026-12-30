@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homelab platform · Deployment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Saira', system-ui, sans-serif; background: #f4f0e6; color: #131211; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; margin: 0 auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #55524a; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Saira', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1.5rem; }
+    svg { width: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Deployment · sakchote.com</p>
+    <h1>Homelab platform</h1>
+    <svg viewBox="0 0 1040 940" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="homelab-platform-title homelab-platform-desc">
+      <title id="homelab-platform-title">Homelab platform: where everything runs</title>
+      <desc id="homelab-platform-desc">Deployment diagram of a home Kubernetes platform with no open inbound ports: visitors reach it through an outbound Cloudflare Tunnel, and private tools are reached over Tailscale through a second entrance; a k3s server VM and an agents VM run on the always-on host pve1, a worker VM and on-demand sandbox VMs on the laptop host pve2, and a part-time main PC node and a partner cluster in Japan are planned. A strip at the bottom shows that a host, a VM or an app is added with one entry in a list.</desc>
+      <defs>
+        <style>
+          .host { font-family: 'Saira', sans-serif; font-stretch: 112%; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+          .name { font-family: 'Saira', sans-serif; font-weight: 700; font-size: 16px; }
+          .chip { font-family: 'Saira', sans-serif; font-weight: 600; font-size: 12px; }
+          .note { font-family: 'Saira', sans-serif; font-weight: 400; font-size: 12px; }
+          .leg  { font-family: 'Saira', sans-serif; font-weight: 500; font-size: 12px; }
+          .stepn { font-family: 'Saira', sans-serif; font-weight: 800; font-size: 16px; }
+          .sub  { font-family: 'Geist Mono', monospace; font-weight: 400; font-size: 12px; }
+          .ver  { font-family: 'Geist Mono', monospace; font-weight: 400; font-size: 12px; }
+          .meta { font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; }
+          .tag  { font-family: 'Saira', sans-serif; font-stretch: 62%; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; }
+          .lbl  { font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.04em; }
+          .zone { font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; }
+        </style>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#55524a"/></marker>
+        <marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#131211"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ff4a1f"/></marker>
+      </defs>
+      <rect width="1040" height="940" fill="#f4f0e6"/>
+      <rect x="40" y="208" width="960" height="508" fill="rgba(255,74,31,0.04)" stroke="#ff4a1f" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="6,4"/>
+      <rect x="56" y="200" width="292" height="16" fill="#f4f0e6"/>
+      <text x="64" y="212" class="zone" fill="#c22d0a" text-anchor="start">HOME LAN · NO OPEN INBOUND PORTS</text>
+      <rect x="56" y="708" width="476" height="16" fill="#f4f0e6"/>
+      <text x="64" y="720" class="zone" fill="#c22d0a" text-anchor="start">PROXMOX CLUSTER · 2 HOSTS TODAY, ANY NUMBER BY DESIGN</text>
+      <path d="M 192,76 H 328" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+      <path d="M 400,252 V 112" fill="none" stroke="#ff4a1f" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+      <path d="M 556,252 V 112" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+      <path d="M 708,112 V 252" fill="none" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+      <path d="M 908,112 V 140 Q 908,148 900,148 H 760 Q 752,148 752,156 V 252" fill="none" stroke="#55524a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <path d="M 264,400 H 328" fill="none" stroke="#55524a" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M 840,400 H 776" fill="none" stroke="#55524a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <rect x="232" y="52" width="56" height="16" fill="#f4f0e6"/>
+      <text x="260.0" y="64" class="lbl" fill="#131211" text-anchor="middle">HTTPS</text>
+      <rect x="408" y="152" width="136" height="16" fill="#f4f0e6"/>
+      <text x="476.0" y="164" class="lbl" fill="#c22d0a" text-anchor="middle">TUNNEL, OUTBOUND</text>
+      <rect x="564" y="124" width="76" height="16" fill="#f4f0e6"/>
+      <text x="602.0" y="136" class="lbl" fill="#131211" text-anchor="middle">GIT PULL</text>
+      <rect x="588" y="176" width="112" height="16" fill="#f4f0e6"/>
+      <text x="644.0" y="188" class="lbl" fill="#131211" text-anchor="middle">TAILSCALE VPN</text>
+      <rect x="780" y="156" width="104" height="16" fill="#f4f0e6"/>
+      <text x="832.0" y="168" class="lbl" fill="#55524a" text-anchor="middle">CLUSTER LINK</text>
+      <rect x="276" y="376" width="40" height="16" fill="#f4f0e6"/>
+      <text x="296.0" y="388" class="lbl" fill="#55524a" text-anchor="middle">K3S</text>
+      <rect x="788" y="376" width="40" height="16" fill="#f4f0e6"/>
+      <text x="808.0" y="388" class="lbl" fill="#55524a" text-anchor="middle">K3S</text>
+      <rect x="64" y="40" width="128" height="72" fill="#f4f0e6"/>
+      <rect x="64" y="40" width="128" height="72" fill="rgba(85,82,74,0.10)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="72" y="48" width="52" height="16" fill="#55524a"/>
+      <text x="98.0" y="60" class="tag" fill="#f4f0e6" text-anchor="middle">USERS</text>
+      <text x="128.0" y="86" class="name" fill="#131211" text-anchor="middle">Visitors</text>
+      <text x="128.0" y="102" class="sub" fill="#55524a" text-anchor="middle">the internet</text>
+      <rect x="328" y="40" width="144" height="72" fill="#f4f0e6"/>
+      <rect x="328" y="40" width="144" height="72" fill="rgba(19,18,17,0.03)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="336" y="48" width="44" height="16" fill="#55524a"/>
+      <text x="358.0" y="60" class="tag" fill="#f4f0e6" text-anchor="middle">EDGE</text>
+      <text x="400.0" y="86" class="name" fill="#131211" text-anchor="middle">Cloudflare</text>
+      <text x="400.0" y="102" class="sub" fill="#55524a" text-anchor="middle">WAF + Tunnel</text>
+      <rect x="496" y="40" width="120" height="72" fill="#f4f0e6"/>
+      <rect x="496" y="40" width="120" height="72" fill="rgba(19,18,17,0.03)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="504" y="48" width="36" height="16" fill="#55524a"/>
+      <text x="522.0" y="60" class="tag" fill="#f4f0e6" text-anchor="middle">GIT</text>
+      <text x="556.0" y="86" class="name" fill="#131211" text-anchor="middle">GitHub</text>
+      <text x="556.0" y="102" class="sub" fill="#55524a" text-anchor="middle">source of truth</text>
+      <rect x="640" y="40" width="136" height="72" fill="#f4f0e6"/>
+      <rect x="640" y="40" width="136" height="72" fill="rgba(85,82,74,0.10)" stroke="#55524a" stroke-width="1.2"/>
+      <rect x="648" y="48" width="56" height="16" fill="#55524a"/>
+      <text x="676.0" y="60" class="tag" fill="#f4f0e6" text-anchor="middle">ADMIN</text>
+      <text x="708.0" y="86" class="name" fill="#131211" text-anchor="middle">Phone / laptop</text>
+      <text x="708.0" y="102" class="sub" fill="#55524a" text-anchor="middle">Tailscale client</text>
+      <rect x="840" y="40" width="136" height="72" fill="#f4f0e6"/>
+      <rect x="840" y="40" width="136" height="72" fill="none" stroke="#8a8577" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <rect x="848" y="48" width="72" height="16" fill="none" stroke="#8a8577" stroke-width="0.8"/>
+      <text x="884.0" y="60" class="tag" fill="#55524a" text-anchor="middle">PLANNED</text>
+      <text x="908.0" y="86" class="name" fill="#55524a" text-anchor="middle">Japan cluster</text>
+      <text x="908.0" y="102" class="sub" fill="#55524a" text-anchor="middle">partner site</text>
+      <rect x="328" y="252" width="448" height="440" fill="#f4f0e6"/>
+      <rect x="328" y="252" width="448" height="440" fill="#fbf9f3" stroke="#131211" stroke-width="1.6"/>
+      <rect x="340" y="264" width="44" height="16" fill="#131211"/>
+      <text x="362.0" y="276" class="tag" fill="#f4f0e6" text-anchor="middle">HOST</text>
+      <text x="396" y="280" class="host" fill="#131211" text-anchor="start">pve1</text>
+      <text x="764" y="277" class="meta" fill="#55524a" text-anchor="end">ALWAYS ON · PROXMOX VE 9.3</text>
+      <rect x="344" y="300" width="416" height="284" fill="#f4f0e6"/>
+      <rect x="344" y="300" width="416" height="284" fill="#f4f0e6" stroke="#131211" stroke-width="1.2"/>
+      <rect x="352" y="308" width="32" height="16" fill="#131211"/>
+      <text x="368.0" y="320" class="tag" fill="#f4f0e6" text-anchor="middle">VM</text>
+      <text x="392" y="322" class="name" fill="#131211" text-anchor="start">k3s-server-1</text>
+      <text x="752" y="321" class="ver" fill="#55524a" text-anchor="end">8 GB · 6 vCPU</text>
+      <rect x="352" y="340" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="360" y="356" class="chip" fill="#131211" text-anchor="start">Control plane</text>
+      <text x="360" y="372" class="ver" fill="#55524a" text-anchor="start">k3s 1.37, embedded etcd</text>
+      <rect x="560" y="340" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="568" y="356" class="chip" fill="#131211" text-anchor="start">Public entrance</text>
+      <text x="568" y="372" class="ver" fill="#55524a" text-anchor="start">Traefik + cloudflared</text>
+      <rect x="352" y="388" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="360" y="404" class="chip" fill="#131211" text-anchor="start">GitOps</text>
+      <text x="360" y="420" class="ver" fill="#55524a" text-anchor="start">ArgoCD 3.6</text>
+      <rect x="560" y="388" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="568" y="404" class="chip" fill="#131211" text-anchor="start">Private entrance</text>
+      <text x="568" y="420" class="ver" fill="#55524a" text-anchor="start">Traefik, tailnet only</text>
+      <rect x="352" y="436" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="360" y="452" class="chip" fill="#131211" text-anchor="start">Metrics and alerts</text>
+      <text x="360" y="468" class="ver" fill="#55524a" text-anchor="start">Prometheus, Grafana</text>
+      <rect x="560" y="436" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="568" y="452" class="chip" fill="#131211" text-anchor="start">Logs</text>
+      <text x="568" y="468" class="ver" fill="#55524a" text-anchor="start">Loki, Alloy</text>
+      <rect x="352" y="484" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="360" y="500" class="chip" fill="#131211" text-anchor="start">Guardrails</text>
+      <text x="360" y="516" class="ver" fill="#55524a" text-anchor="start">quotas, limits, net rules</text>
+      <rect x="560" y="484" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="568" y="500" class="chip" fill="#131211" text-anchor="start">Certificates</text>
+      <text x="568" y="516" class="ver" fill="#55524a" text-anchor="start">cert-manager</text>
+      <rect x="352" y="532" width="192" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="360" y="548" class="chip" fill="#131211" text-anchor="start">Start page</text>
+      <text x="360" y="564" class="ver" fill="#55524a" text-anchor="start">Caddy, status lamps</text>
+      <rect x="560" y="532" width="192" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="568" y="548" class="chip" fill="#55524a" text-anchor="start">Secrets and databases</text>
+      <text x="568" y="564" class="ver" fill="#8a8577" text-anchor="start">Vault, Postgres, planned</text>
+      <rect x="344" y="600" width="416" height="76" fill="#f4f0e6"/>
+      <rect x="344" y="600" width="416" height="76" fill="#f4f0e6" stroke="#131211" stroke-width="1.2"/>
+      <rect x="352" y="608" width="32" height="16" fill="#131211"/>
+      <text x="368.0" y="620" class="tag" fill="#f4f0e6" text-anchor="middle">VM</text>
+      <text x="392" y="622" class="name" fill="#131211" text-anchor="start">agents</text>
+      <text x="752" y="621" class="ver" fill="#55524a" text-anchor="end">4 GB · 4 vCPU</text>
+      <text x="352" y="646" class="note" fill="#55524a" text-anchor="start">Always-on AI agents. Kept outside the cluster,</text>
+      <text x="352" y="662" class="note" fill="#55524a" text-anchor="start">with no cluster admin keys.</text>
+      <rect x="64" y="252" width="200" height="440" fill="#f4f0e6"/>
+      <rect x="64" y="252" width="200" height="440" fill="#fbf9f3" stroke="#131211" stroke-width="1.6"/>
+      <rect x="76" y="264" width="44" height="16" fill="#131211"/>
+      <text x="98.0" y="276" class="tag" fill="#f4f0e6" text-anchor="middle">HOST</text>
+      <text x="132" y="280" class="host" fill="#131211" text-anchor="start">pve2</text>
+      <text x="76" y="302" class="meta" fill="#55524a" text-anchor="start">LAPTOP · PROXMOX VE 9.3</text>
+      <rect x="76" y="316" width="176" height="196" fill="#f4f0e6"/>
+      <rect x="76" y="316" width="176" height="196" fill="#f4f0e6" stroke="#131211" stroke-width="1.2"/>
+      <rect x="84" y="324" width="32" height="16" fill="#131211"/>
+      <text x="100.0" y="336" class="tag" fill="#f4f0e6" text-anchor="middle">VM</text>
+      <text x="124" y="338" class="name" fill="#131211" text-anchor="start">k3s-worker-1</text>
+      <text x="84" y="360" class="ver" fill="#55524a" text-anchor="start">9 GB · 8 vCPU</text>
+      <rect x="84" y="372" width="160" height="40" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <text x="92" y="388" class="chip" fill="#131211" text-anchor="start">Public apps</text>
+      <text x="92" y="404" class="ver" fill="#55524a" text-anchor="start">apps namespace</text>
+      <rect x="84" y="420" width="160" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="92" y="436" class="chip" fill="#55524a" text-anchor="start">CI fallback</text>
+      <text x="92" y="452" class="ver" fill="#8a8577" text-anchor="start">planned</text>
+      <text x="84" y="484" class="note" fill="#55524a" text-anchor="start">Apps land on worker VMs,</text>
+      <text x="84" y="500" class="note" fill="#55524a" text-anchor="start">away from the control plane.</text>
+      <rect x="76" y="528" width="176" height="148" fill="#f4f0e6"/>
+      <rect x="76" y="528" width="176" height="148" fill="none" stroke="#8a8577" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <rect x="84" y="536" width="32" height="16" fill="none" stroke="#8a8577" stroke-width="0.8"/>
+      <text x="100.0" y="548" class="tag" fill="#55524a" text-anchor="middle">VM</text>
+      <text x="124" y="550" class="name" fill="#55524a" text-anchor="start">sandbox-*</text>
+      <text x="84" y="572" class="ver" fill="#8a8577" text-anchor="start">4 GB · on demand</text>
+      <text x="84" y="600" class="note" fill="#55524a" text-anchor="start">Throwaway VMs, made and</text>
+      <text x="84" y="616" class="note" fill="#55524a" text-anchor="start">destroyed by Terraform.</text>
+      <text x="84" y="632" class="note" fill="#55524a" text-anchor="start">Internet only: no LAN</text>
+      <text x="84" y="648" class="note" fill="#55524a" text-anchor="start">and no cluster access.</text>
+      <rect x="840" y="252" width="136" height="440" fill="#f4f0e6"/>
+      <rect x="840" y="252" width="136" height="440" fill="none" stroke="#8a8577" stroke-width="1.4" stroke-dasharray="5,4"/>
+      <rect x="852" y="264" width="72" height="16" fill="none" stroke="#8a8577" stroke-width="0.8"/>
+      <text x="888.0" y="276" class="tag" fill="#55524a" text-anchor="middle">PLANNED</text>
+      <text x="852" y="308" class="host" fill="#55524a" text-anchor="start">Main PC</text>
+      <text x="852" y="328" class="meta" fill="#8a8577" text-anchor="start">PART-TIME NODE</text>
+      <rect x="852" y="424" width="112" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="860" y="440" class="chip" fill="#55524a" text-anchor="start">k3s worker</text>
+      <text x="860" y="456" class="ver" fill="#8a8577" text-anchor="start">bare Linux</text>
+      <rect x="852" y="472" width="112" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="860" y="488" class="chip" fill="#55524a" text-anchor="start">Heavy CI</text>
+      <text x="860" y="504" class="ver" fill="#8a8577" text-anchor="start">when online</text>
+      <rect x="852" y="520" width="112" height="40" fill="none" stroke="#8a8577" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <text x="860" y="536" class="chip" fill="#55524a" text-anchor="start">AI jobs</text>
+      <text x="860" y="552" class="ver" fill="#8a8577" text-anchor="start">RTX GPU</text>
+      <text x="852" y="584" class="note" fill="#55524a" text-anchor="start">Tainted, so nothing</text>
+      <text x="852" y="600" class="note" fill="#55524a" text-anchor="start">that must stay up</text>
+      <text x="852" y="616" class="note" fill="#55524a" text-anchor="start">is ever scheduled</text>
+      <text x="852" y="632" class="note" fill="#55524a" text-anchor="start">here. Jobs wait or</text>
+      <text x="852" y="648" class="note" fill="#55524a" text-anchor="start">move to pve2 when</text>
+      <text x="852" y="664" class="note" fill="#55524a" text-anchor="start">it is switched off.</text>
+      <text x="40" y="760" class="zone" fill="#55524a" text-anchor="start">BUILT FROM CODE</text>
+      <rect x="200" y="740" width="148" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="200" y="740" width="24" height="32" fill="#131211"/>
+      <text x="212" y="762" class="stepn" fill="#f4f0e6" text-anchor="middle">1</text>
+      <text x="232" y="754" class="chip" fill="#131211" text-anchor="start">Hosts</text>
+      <text x="232" y="767" class="ver" fill="#55524a" text-anchor="start">Ansible</text>
+      <rect x="360" y="740" width="148" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="360" y="740" width="24" height="32" fill="#131211"/>
+      <text x="372" y="762" class="stepn" fill="#f4f0e6" text-anchor="middle">2</text>
+      <text x="392" y="754" class="chip" fill="#131211" text-anchor="start">VMs</text>
+      <text x="392" y="767" class="ver" fill="#55524a" text-anchor="start">Terraform</text>
+      <rect x="520" y="740" width="148" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="520" y="740" width="24" height="32" fill="#131211"/>
+      <text x="532" y="762" class="stepn" fill="#f4f0e6" text-anchor="middle">3</text>
+      <text x="552" y="754" class="chip" fill="#131211" text-anchor="start">System + k3s</text>
+      <text x="552" y="767" class="ver" fill="#55524a" text-anchor="start">Ansible</text>
+      <rect x="680" y="740" width="148" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="680" y="740" width="24" height="32" fill="#131211"/>
+      <text x="692" y="762" class="stepn" fill="#f4f0e6" text-anchor="middle">4</text>
+      <text x="712" y="754" class="chip" fill="#131211" text-anchor="start">Platform</text>
+      <text x="712" y="767" class="ver" fill="#55524a" text-anchor="start">Git + ArgoCD</text>
+      <rect x="840" y="740" width="148" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="840" y="740" width="24" height="32" fill="#131211"/>
+      <text x="852" y="762" class="stepn" fill="#f4f0e6" text-anchor="middle">5</text>
+      <text x="872" y="754" class="chip" fill="#131211" text-anchor="start">Apps</text>
+      <text x="872" y="767" class="ver" fill="#55524a" text-anchor="start">Git + ArgoCD</text>
+      <text x="40" y="808" class="zone" fill="#55524a" text-anchor="start">GROWS BY ONE ENTRY</text>
+      <rect x="200" y="788" width="254" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="200" y="788" width="24" height="32" fill="#ff4a1f"/>
+      <text x="212" y="810" class="stepn" fill="#131211" text-anchor="middle">+</text>
+      <text x="232" y="802" class="chip" fill="#131211" text-anchor="start">A Proxmox host</text>
+      <text x="232" y="815" class="ver" fill="#55524a" text-anchor="start">inventory + node list</text>
+      <rect x="467" y="788" width="254" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="467" y="788" width="24" height="32" fill="#ff4a1f"/>
+      <text x="479" y="810" class="stepn" fill="#131211" text-anchor="middle">+</text>
+      <text x="499" y="802" class="chip" fill="#131211" text-anchor="start">A VM</text>
+      <text x="499" y="815" class="ver" fill="#55524a" text-anchor="start">VM list, RAM budget checked</text>
+      <rect x="734" y="788" width="254" height="32" fill="rgba(19,18,17,0.05)" stroke="#55524a" stroke-width="0.8"/>
+      <rect x="734" y="788" width="24" height="32" fill="#ff4a1f"/>
+      <text x="746" y="810" class="stepn" fill="#131211" text-anchor="middle">+</text>
+      <text x="766" y="802" class="chip" fill="#131211" text-anchor="start">An app</text>
+      <text x="766" y="815" class="ver" fill="#55524a" text-anchor="start">one Git repo in the app list</text>
+      <line x1="40" y1="844" x2="1000" y2="844" stroke="#d5cfbf" stroke-width="1"/>
+      <text x="40" y="872" class="zone" fill="#55524a" text-anchor="start">LEGEND</text>
+      <rect x="120" y="862" width="20" height="12" fill="#fbf9f3" stroke="#131211" stroke-width="1.2"/>
+      <text x="148" y="872" class="leg" fill="#55524a" text-anchor="start">Running today</text>
+      <rect x="244" y="862" width="20" height="12" fill="none" stroke="#8a8577" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <text x="272" y="872" class="leg" fill="#55524a" text-anchor="start">Dashed: planned or on demand</text>
+      <line x1="448" y1="868" x2="480" y2="868" stroke="#ff4a1f" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+      <text x="488" y="872" class="leg" fill="#55524a" text-anchor="start">The only public path: an outbound tunnel</text>
+      <line x1="724" y1="868" x2="756" y2="868" stroke="#131211" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+      <text x="764" y="872" class="leg" fill="#55524a" text-anchor="start">Over the internet</text>
+      <line x1="872" y1="868" x2="904" y2="868" stroke="#55524a" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <text x="912" y="872" class="leg" fill="#55524a" text-anchor="start">Inside the LAN</text>
+    </svg>
+  </div>
+</body>
+</html>
