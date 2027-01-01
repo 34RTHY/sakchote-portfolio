@@ -6,6 +6,13 @@ metadata:
   namespace: apps
 spec:
   replicas: 1
+  # One copy: start the new pod and wait until it answers before the old one
+  # stops, so a deploy or a move never leaves the site without a pod.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: portfolio
@@ -14,8 +21,12 @@ spec:
       labels:
         app: portfolio
     spec:
+      # The public site must stay up when the laptop is off, so it runs on the
+      # always-on machine, next to the public entrance that serves it. Before
+      # this its only copy ran on the laptop's VM (restart drill, 2026-12-29).
       nodeSelector:
         location: home
+        role: always-on
       containers:
         - name: portfolio
           image: ghcr.io/34rthy/sakchote-portfolio:f58dfa8cbc8dd26e25af48a0345a25c0e0dccc01
@@ -41,6 +52,17 @@ spec:
             limits:
               cpu: 200m
               memory: 256Mi
+          # The image already runs as the unprivileged user 1001 (see the
+          # Dockerfile). Saying so here lets the cluster check it, and meets
+          # the namespace's "restricted" pod security level.
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
 
 ---
 apiVersion: v1
