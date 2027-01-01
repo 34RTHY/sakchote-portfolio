@@ -357,8 +357,9 @@ kubectl apply -f k8s/portfolio.yaml
 
 **Key configuration:**
 
-- Image: `ghcr.io/34rthy/sakchote-portfolio:latest` with `imagePullPolicy: Always`
-- Node selector: `location: home` (runs on the home node, not cloud)
+- Image: `ghcr.io/34rthy/sakchote-portfolio:<commit sha>`, pinned in the manifest and changed by a deploy pull request
+- Node selector: `location: home` and `role: always-on`, so the one copy runs on the always-on machine and the site stays up when the laptop host is off
+- Rollout: the new pod must answer before the old one stops (`maxUnavailable: 0`)
 - Resource limits: 200m CPU / 256Mi memory
 - Health checks: liveness and readiness probes on `/` port 3000
 - Ingress: Traefik IngressRoute matching `Host(\`sakchote.com\`)` on the `web` entrypoint
